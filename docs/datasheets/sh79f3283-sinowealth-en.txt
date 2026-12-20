@@ -9,12 +9,12 @@ text layer. It follows the source line by line, so wrapped sentences may break
 mid-line, and tables, formulas (superscripts flattened) and signal overlines are
 in the PDF's text-extraction order, which is sometimes jumbled. Register, pin and
 bit names, addresses and numeric values are carried over unchanged. Source typos
-and inconsistencies were translated as-is, not corrected.
+and inconsistencies were translated as-is, not corrected. Text in [square brackets]
+is a translator's note, not part of the datasheet.
 
 This is an aid to reading the original, not a substitute for it. For anything
 critical, check the Chinese PDF (and, where the part is only inferred, the real
 board). The 143 pages below are split into the eight translation batches.
-
 
 ======================================================================
 PAGES 1-18
@@ -9529,7 +9529,7 @@ An overflow of Timer 2 causes the value in the RCAP2H and RCAP2L registers to be
 If EXEN2 is set to 1, a falling edge on the T2EX pin will set EXF2 but will not cause a reload. Therefore, when Timer 2 is used as a baud rate generator, T2EX can be used
 as an additional external interrupt.
 The baud rate in EUART modes 1 and 3 is determined by the overflow rate of Timer 2 according to the following equations.
-
+[Translator's note, formula reassembled from the scattered fragments below: BaudRate = 1/(2 × 16) × fSYS/(65536 − [RCAP2H, RCAP2L]) when C/T2 = 0; BaudRate = 1/16 × fT2/(65536 − [RCAP2H, RCAP2L]) when C/T2 = 1]
 1
 
 BaudRate =
@@ -9632,7 +9632,7 @@ T2 (P0.5) can be programmed to output a clock period with a 50% duty cycle. Clea
 the timer.
 In this mode, T2 outputs a clock with a 50% duty cycle:
 Clock Out Frequency =
-
+[Translator's note, formula reassembled from the scattered fragments below: Clock Out Frequency = 1/(2 × 2) × fSYS/(65536 − [RCAP2H, RCAP2L])]
 fSYS
 1
 ×
@@ -10548,7 +10548,7 @@ This mode is similar to the auto-reload mode. An overflow of Timer 4 causes soft
 interrupt is generated.
 The baud rate for EUART modes 1 and 3 is calculated by the following formula:
 BaudRate =
-
+[Translator's note, formula reassembled from the scattered fragments below: BaudRate = 2^SMOD/(2 × 16) × (fT4/PRESCALER)/(65536 − [TH4, TL4])]
 2
 
 SMOD
@@ -19028,7 +19028,7 @@ In Mode 0, the baud rate is programmable as 1/12 or 1/4 of the system clock, as 
 In Mode 1 and Mode 3, the baud rate can be selected to come from the overflow rate of Timer 4 or Timer 2.
 Set the TCLK (T2CON.4) and RCLK (T2CON.5) bits to 1 respectively to select Timer 2 as the baud clock source for TX and RX (see the Timer section for details). Whenever either TCLK or RCLK is logic 1, Timer 2 is in baud rate generator mode. If TCLK and RCLK are logic 0, Timer 4 serves as the baud clock source for Tx and Rx.
 The baud rate formulas for Mode 1 and Mode 3 are shown below, where [RCAP2H, RCAP2L] is the 16-bit auto-reload register of Timer 2, SMOD is the EUART baud rate doubler (PCON.7), and [TH4, TL4] is the 16-bit auto-reload register of Timer 4.
-
+[Translator's note, formula reassembled from the scattered fragments below: (1) BaudRate = 1/(2 × 16) × fSYS/(65536 − [RCAP2H, RCAP2L]), using Timer 2 with the system clock; (2) BaudRate = 1/16 × fT2/(65536 − [RCAP2H, RCAP2L]), using Timer 2 with the T2 pin clock; (3) BaudRate = 2^SMOD/(2 × 16) × (fT4/PRESCALER)/(65536 − [TH4, TL4]), using Timer 4 in Mode 1]
 1
 f SYS
 , using Timer 2 as the baud rate generator, with the system clock as the Timer 2 clock source
@@ -19052,7 +19052,7 @@ In Mode 2, the baud rate is fixed at 1/32 or 1/64 of the system clock, as determ
 f
 BaudRate = 2SMOD × ( SYS )
 64
-
+[Translator's note, formula reassembled from the fragments above: BaudRate = 2^SMOD × (fSYS/64)]
 Multiprocessor Communication
 Software Address Recognition
 Mode 2 and Mode 3 have a special function suited to multiprocessor communication. In these two modes, 9 data bits are received; the 9th bit is shifted into RB8, and then a stop bit follows. The EUART can be configured so that, when the stop bit is received, the serial port interrupt is activated (the request flag RI is set to 1) only if RB8 = 1.
@@ -19136,7 +19136,7 @@ SBRTH[14:8], SBRTL7:0]
 Baudrate Generator for EUART
 
 From the figure, the overflow rate of the baud rate generator is SBRToverflowrate =
-
+[Translator's note, formula reassembled from the scattered fragments below: SBRToverflowrate = Fsys/(32768 − SBRT), where SBRT = [SBRTH, SBRTL]]
 Fsys
 , SBRT = [ SBRTH , SBRTL]
 32768 − SBRT
@@ -19147,7 +19147,7 @@ EUART1 operates in the same way as EUART0; the baud rate is programmable as 1/12
 Mode 1 and Mode 3:
 EUART1 operates in a way similar to EUART0; the baud rate can be fine-tuned with a precision of one system clock, and the formula is as follows:
 BaudRate =
-
+[Translator's note, formula reassembled from the scattered fragments below: BaudRate = Fsys/(16 × (32768 − SBRT) + BFINE)]
 Fsys
 16 × (32768 - SBRT ) + BFINE
 
@@ -19160,7 +19160,7 @@ The actual baud rate calculated with this fine-tuning method is 115942, an error
 Mode 2:
 EUART1 operates in the same way as EUART0; the baud rate is fixed at 1/32 or 1/64 of the system clock, as determined by the SMOD bit (PCON.7). When the SMOD bit is 0, the EUART runs at 1/64 of the system clock. When the SMOD bit is 1, the EUART runs at 1/32 of the system clock.
 BaudRate = 2 SMOD × (
-
+[Translator's note, formula reassembled from the scattered fragments below: BaudRate = 2^SMOD × (FSYS/64)]
 FSYS
 )
 64
@@ -20205,7 +20205,7 @@ SH79F3283
  Master mode fault error flag with MCU interrupt
  Write collision flag protection
  Selectable LSB-first or MSB-first transfer
- SPI function on the 32-pin package
+ 32-pin package SPI function [sic: the source line omits the word "no"; everywhere else the datasheet says the 32-pin package has no SPI function]
 The Serial Peripheral Interface (SPI) is a high-speed serial communication interface that allows the MCU to carry out full-duplex, synchronous serial communication with peripheral devices (including other MCUs).
 The figure below shows a typical SPI bus network consisting of one master device and several slave peripheral devices. The master device is connected to all the slave devices by 3 lines, and the master device controls 4 parallel ports connected to the
 ———
@@ -21507,7 +21507,7 @@ Sampling time select bits
 2 tAD ≤ sampling time = (TS[3:0]+1) * tAD ≤ 15 tAD
 
 Note:
-(1) Please make sure the ADC clock period tAD ≧ 1µs;
+(1) Please make sure the ADC clock period tAD ≥ 1µs;
 (2) Even if TS[3:0] = 0000, the minimum sampling time is 2tAD; even if TS[3:0] = 1111, the maximum sampling time is 15tAD;
 (3) Before setting TS[3:0], please estimate the series resistance connected to the ADC input pin;
 (4) When 2*tAD is selected as the sampling time, please make sure the series resistance connected to the ADC input pin is less than 10kΩ;
@@ -22504,10 +22504,10 @@ SH79F3283
 8.12 CRC Check Module
 8.12.1 Features
  CRC check of FLASH contents; the Flash ROM range to check and the initial value are configurable
- The CRC generator polynomial uses the CRC-CCITT standard: X16+X12+X5+1, MSB first
+ The CRC generator polynomial uses the CRC-CCITT standard: X^16+X^12+X^5+1, MSB first
  2 modes: high-speed CRC mode and normal CRC mode
 To improve system reliability, the SH79F3283 has 1 built-in CRC check module, which can be used to generate the CRC checksum of the code in real time. The generator polynomial used follows
-the CRC-CCITT standard: X16+X12+X5+1. The user can compare this checksum with the theoretical value to monitor whether the Flash contents have changed. The theoretical CRC value can be stored in the last two bytes of the selected
+the CRC-CCITT standard: X^16+X^12+X^5+1. The user can compare this checksum with the theoretical value to monitor whether the Flash contents have changed. The theoretical CRC value can be stored in the last two bytes of the selected
 ROM range (which do not take part in the CRC check), or elsewhere (for example the EEPROM-like area, the serial number area, the user ID code area, etc.).
 Setting the CRCADR[3:0] control bits selects the size of the checked space; setting the CRC_GO bit starts the CRC module. After the check completes, CRC_GO is automatically cleared to 0 and
 the CRCIF flag is set. If the interrupt enable bits ESCM_LPD_CRC and ECRC are both 1, the CPU generates a CRC interrupt, and after the program responds to the interrupt this flag bit is automatically
@@ -25931,7 +25931,7 @@ Table of Contents
 1.
 Features .......................................................................................................................................................................................................... 1
 2.
-Overview .......................................................................................................................................................................................................... 1
+General Description .......................................................................................................................................................................................................... 1
 3.
 Block Diagram ....................................................................................................................................................................................................... 2
 4.
@@ -25942,14 +25942,14 @@ Pin Configuration ..............................................................
 5.
 Pin Description ................................................................................................................................................................................................... 8
 6.
-SFR Mapping ................................................................................................................................................................................................. 10
+SFR Map ................................................................................................................................................................................................. 10
 7.
 Standard Functions ................................................................................................................................................................................................. 21
 7.1 CPU ..................................................................................................................................................................................................................................... 21
 7.1.1 CPU Core Special Function Registers ........................................................................................................................................................................................ 21
 7.1.2 CPU Enhanced Core Special Function Registers ................................................................................................................................................................................ 22
 7.1.3 Registers ......................................................................................................................................................................................................................... 22
-7.2 Random Access Data Memory (RAM) ............................................................................................................................................................................................... 23
+7.2 Random Access Memory (RAM) ............................................................................................................................................................................................... 23
 7.2.1 Features ............................................................................................................................................................................................................................. 23
 7.2.2 Registers ......................................................................................................................................................................................................................... 23
 7.3 Flash Program Memory ............................................................................................................................................................................................................. 24
@@ -25957,9 +25957,9 @@ Standard Functions .............................................................
 7.3.2 Flash Operation in ICP Mode ............................................................................................................................................................................................. 26
 7.4 Sector Self-Programming (SSP) Function ................................................................................................................................................................................................. 27
 7.4.1 Registers ......................................................................................................................................................................................................................... 27
-7.4.2 Flash Control Flowchart ....................................................................................................................................................................................................... 30
-7.4.3 SSP Programming Notes ...................................................................................................................................................................................................... 31
-7.5 System Clock and Oscillator ............................................................................................................................................................................................................ 32
+7.4.2 Flash Control Flow Chart ....................................................................................................................................................................................................... 30
+7.4.3 Notes on SSP Programming ...................................................................................................................................................................................................... 31
+7.5 System Clock and Oscillators ............................................................................................................................................................................................................ 32
 7.5.1 Features ............................................................................................................................................................................................................................. 32
 7.5.2 Clock Definitions ..................................................................................................................................................................................................................... 32
 7.5.3 Overview ............................................................................................................................................................................................................................. 32
@@ -25967,12 +25967,12 @@ Standard Functions .............................................................
 7.5.5 Oscillator Types ................................................................................................................................................................................................................ 34
 7.5.6 Resonator Load Capacitor Selection ................................................................................................................................................................................................ 35
 7.6 System Clock Monitor (SCM) .................................................................................................................................................................................................... 36
-7.7 I/O ports ............................................................................................................................................................................................................................... 37
+7.7 I/O Ports ............................................................................................................................................................................................................................... 37
 7.7.1 Features ............................................................................................................................................................................................................................. 37
 7.7.2 Registers ......................................................................................................................................................................................................................... 37
 7.7.3 Port Block Diagram ................................................................................................................................................................................................................ 39
 7.7.4 Port Sharing ..................................................................................................................................................................................................................... 39
-7.8 Timer ................................................................................................................................................................................................................................ 45
+7.8 Timers ................................................................................................................................................................................................................................ 45
 7.8.1 Features ............................................................................................................................................................................................................................. 45
 7.8.2 Timer 2....................................................................................................................................................................................................................... 45
 7.8.3 Timer 3....................................................................................................................................................................................................................... 51
@@ -26020,7 +26020,7 @@ Enhanced Functions .............................................................
 8.6.1 Features ........................................................................................................................................................................................................................... 104
 8.6.2 Signal Description ................................................................................................................................................................................................................... 104
 8.6.3 Baud Rate ....................................................................................................................................................................................................................... 105
-8.6.4 Function Description ................................................................................................................................................................................................................... 105
+8.6.4 Functional Description ................................................................................................................................................................................................................... 105
 8.6.5 Operating Modes ................................................................................................................................................................................................................... 106
 8.6.6 Transfer Formats ................................................................................................................................................................................................................... 107
 8.6.7 Error Detection ................................................................................................................................................................................................................... 108
@@ -26038,7 +26038,7 @@ Enhanced Functions .............................................................
 8.9.2 Registers ....................................................................................................................................................................................................................... 117
 8.10 Low Voltage Reset (LVR) .................................................................................................................................................................................................... 118
 8.10.1 Features ......................................................................................................................................................................................................................... 118
-8.11 Watchdog Timer (WDT), Program Overrange Overflow (OVL) Reset and Other Reset States .......................................................................................................... 119
+8.11 Watchdog Timer (WDT), Program Overrange Overflow (OVL) Reset and Other Reset Status .......................................................................................................... 119
 8.11.1 Features ......................................................................................................................................................................................................................... 119
 8.11.2 Registers ..................................................................................................................................................................................................................... 120
 8.12 CRC Check Module ................................................................................................................................................................................................................ 121
@@ -26046,8 +26046,8 @@ Enhanced Functions .............................................................
 8.12.2 Registers ..................................................................................................................................................................................................................... 121
 8.13 Power Management ........................................................................................................................................................................................................................ 123
 8.13.1 Features ......................................................................................................................................................................................................................... 123
-8.13.2 Idle Mode (Idle) .................................................................................................................................................................................................. 123
-8.13.3 Power-Down Mode (Power-Down) ................................................................................................................................................................................... 123
+8.13.2 Idle Mode .................................................................................................................................................................................................. 123
+8.13.3 Power-Down Mode ................................................................................................................................................................................... 123
 8.13.4 Registers ..................................................................................................................................................................................................................... 124
 8.14 Warm-up Counter .................................................................................................................................................................................................................... 125
 8.14.1 Features ......................................................................................................................................................................................................................... 125
