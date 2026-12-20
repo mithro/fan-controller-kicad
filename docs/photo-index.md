@@ -8,11 +8,11 @@ order. The album itself is not public; the photos in `docs/photos/` and
 
 | # | Taken | Subject | Shows | Used for |
 |---|---|---|---|---|
-| 1 | 19:34:59 | Fan | Sunon EF40201BX-Q110-S99, four fans, labels | Fans page photo |
-| 2 | 19:35:02 | Fan | Sunon EF40201BX-Q110-S99, 4-pin connectors | Fan wiring |
-| 3 | 19:35:12 | Fan | Y.S. Tech FD122510LL-N, 3-pin connector | Fans page photo |
-| 4 | 19:35:18 | Fan | Delta FFB0412SHN-CX25, label | Fans page photo |
-| 5 | 19:35:24 | Fan | Delta FFB0412SHN-CX25, label closer | Fan label |
+| 1 | 19:34:59 | Other fan | A 12 V DC fan that can't run from this controller | Not used |
+| 2 | 19:35:02 | Other fan | A 12 V DC fan that can't run from this controller | Not used |
+| 3 | 19:35:12 | Other fan | A 12 V DC fan that can't run from this controller | Not used |
+| 4 | 19:35:18 | Other fan | A 12 V DC fan that can't run from this controller | Not used |
+| 5 | 19:35:24 | Other fan | A 12 V DC fan that can't run from this controller | Not used |
 | 6 | 19:47:20 | Controller | Power board, solder side | Same view as photo 9 |
 | 7 | 19:47:22 | Controller | Power board, solder side | Same view as photo 9 |
 | 8 | 19:47:24 | Controller | Power board, solder side | Same view as photo 9 |
@@ -61,8 +61,8 @@ order. The album itself is not public; the photos in `docs/photos/` and
 | 51 | 19:53:23 | Fan | Jinyuda FD1238A1HS, whole fan | Fans page photo |
 | 52 | 19:53:33 | Fan | Jinyuda FD1238A1HS, side: sticker CHECK KA2021B2, airflow and rotation arrows | Fan details |
 | 53 | 19:53:36 | Fan | Jinyuda FD1238A1HS, side (same view) | Same view as photo 52 |
-| 54 | 19:57:07 | Fan | Cooler Master A12025-12CB-3BN-F1, label | Fan label |
-| 55 | 19:57:11 | Fan | Cooler Master A12025-12CB-3BN-F1, label (clearest) | Fans page photo |
-| 56 | 19:57:16 | Fan | Cooler Master A12025-12CB-3BN-F1, label | Fan label |
-| 57 | 19:57:45 | Fan | Jamicon KF1225S1LSBR, label | Fan label |
-| 58 | 19:57:50 | Fan | Jamicon KF1225S1LSBR, label (clearest) | Fans page photo |
+| 54 | 19:57:07 | Other fan | A 12 V DC fan that can't run from this controller | Not used |
+| 55 | 19:57:11 | Other fan | A 12 V DC fan that can't run from this controller | Not used |
+| 56 | 19:57:16 | Other fan | A 12 V DC fan that can't run from this controller | Not used |
+| 57 | 19:57:45 | Other fan | A 12 V DC fan that can't run from this controller | Not used |
+| 58 | 19:57:50 | Other fan | A 12 V DC fan that can't run from this controller | Not used |

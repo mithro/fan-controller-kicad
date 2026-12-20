@@ -222,12 +222,10 @@ photos, especially of the display board's underside.
 
 ## Fans
 
-The album also shows six types of fan: four Sunon 40 mm fans, a Y.S. Tech
-25 mm, a Delta 40 mm, a Jinyuda 120 mm 110 VAC fan, a Cooler Master 120 mm and
-a Jamicon 120 mm. [docs/fans.md](docs/fans.md) gives each one's label ratings,
-size, wiring, performance figures and where those figures come from, with a
-photo of each. Only the Jinyuda runs from 110 VAC, like this controller's fan
-output.
+P4 switches 110 V AC, so the fan it drives is a 110-120 V AC fan: the Jinyuda
+(Kingsky) FD1238A1HS, 120 mm, 0.19 A. [docs/fans.md](docs/fans.md) has its
+label ratings and a photo, and says what the photos don't settle (the wiring
+and how many fans share P4).
 
 ## Photo overlays
 
@@ -279,7 +277,7 @@ for. The album is not public; the photos used most are in `docs/photos/`:
 | `docs/netlist.md` | Every net and part, with how it was established |
 | `docs/cross-check.md` | PCB vs schematic vs photos, with the open questions |
 | `docs/trace-log.md` | How each connection was found, photo by photo |
-| `docs/fans.md`, `docs/fans/` | The fans in the album, with their specs and photos |
+| `docs/fans.md`, `docs/fans/` | The fan this controller drives, with its specs and photo |
 | `docs/photo-index.md` | Every photo in the album and what it was used for |
 | `docs/sinowealth-debug-protocol.md` | The SH79F3283's debug and programming interface, and how to read its flash |
 | `docs/datasheets/` | Datasheets for the identifiable parts (with an English translation of the SH79F3283's), and links for the rest |
@@ -324,6 +322,8 @@ short a net.
 
 ## Changelog
 
+- **E, fans** (21 Dec 2026): the fans page now covers only the fan this controller
+  drives (the 110 V AC Jinyuda FD1238A1HS); the album's 12 V DC fans were removed.
 - **E, update** (21 Dec 2026): every album photo checked. P1 and P2 are unfitted
   (their holes are empty), so J10 is the only link between the boards. R104
   reads 103 (10k). P5's wires are grey. Added the fans page and the photo
