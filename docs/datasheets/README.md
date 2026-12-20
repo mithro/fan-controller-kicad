@@ -17,6 +17,15 @@ left out.
 | [`mb10f-diodes-bridge-rectifier.pdf`](mb10f-diodes-bridge-rectifier.pdf) | BD1 | Diodes Inc MB10F (0.8 A, 1000 V glass-passivated bridge rectifier, MBF SMD) | Read (marking low confidence) — "MB10F?" | [Diodes Incorporated](https://www.diodes.com), document DS39046 |
 | [`78l05-ti-ua78l05.pdf`](78l05-ti-ua78l05.pdf) | U2 | 78L05 100 mA 5 V regulator, TO-92 (TI UA78L series; exact maker unknown) | Inferred — TO-92 package labelled "78L05?" | [Texas Instruments](https://www.ti.com/lit/ds/symlink/ua78l.pdf) |
 
+## Translations
+
+The SH79F3283 datasheet is only published in Chinese. An unofficial English
+machine translation (Claude Fable 5.2, page by page from the PDF's text layer)
+is in [`sh79f3283-sinowealth-en.txt`](sh79f3283-sinowealth-en.txt). It follows
+the source line by line, so tables and formulas are in the PDF's
+text-extraction order and source typos are carried over; it is an aid to reading
+the original, not a replacement for it.
+
 ## Parts with no datasheet found
 
 - **T1** — transformer "TDB-1-10 110V:12V 1W" by Cixi City Xiangshun Electric
