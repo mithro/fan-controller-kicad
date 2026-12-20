@@ -196,7 +196,8 @@ The main ones, with the details in [docs/cross-check.md](docs/cross-check.md):
 - R6 is marked 101 (100 ohm), which is low for feeding an NTC probe. A meter
   reading of R6 and of the probe would settle it.
 - The display board's wiring: a photo of its underside would replace most of
-  the inferred nets. R103 and R104 in particular could not be placed exactly.
+  the inferred nets. C102's leads are hidden under its body, so its pads are
+  not placed.
 - The microcontroller: a photo of U101 from straight above in low-angle light
   might show a faint marking. The two photos of it disagree on its angle by a
   few degrees, so the PCB assumes 45°.
@@ -295,9 +296,10 @@ short a net.
 ## Changelog
 
 - **E** (20 Dec 2026): the microcontroller is moved about 2 mm to where its
-  leads are in the photos, and the display board overlays are registered on
-  its leads. D101, Q101, R101 and R102 are placed and turned as photographed,
-  and R101 and R102 are 1206 parts.
+  leads are in the photos, and the display board overlays are mapped on more
+  points with a correction for lens distortion, so pads land on the
+  photographed leads. D101, Q101 and R101 to R104 are placed and turned as
+  photographed, and R101 to R104 are 1206 parts.
 - **D** (20 Dec 2026): the power board's solder-side copper is traced from the
   photo as copper areas. The connections around BD1, R7, C1 and R6 are
   corrected, the wire link JP2 is added, and the photo overlays are added.

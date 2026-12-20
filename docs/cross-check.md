@@ -87,15 +87,13 @@ round the buzzer to Q3's emitter, under R4 and D4, to U2's middle lead.
 
 | What | Revision D | Photos show | Now |
 |---|---|---|---|
-| U101 position | Centre at (62.5, 12.0) on the display board, from a rough mapping | Fitting the LQFP-44 lead pattern to the visible leads in photos 27 and 28 puts the centre about 2 mm lower | Centre (62.8, 13.65). The photos give angles of 39-50 degrees, so 45 degrees is kept |
-| Display overlays | Mapped from J101 and the LCD pins only, so pads away from those two rows drifted (U101's pads sat off its leads) | U101's corner leads are clear in both photos | U101's corner leads are added to the mapping |
+| U101 position | Centre at (62.5, 12.0) on the display board, from a rough mapping | The leads at the ends of each visible row, picked by hand in photos 27 and 28, put the centre about 2 mm lower | Centre (62.8, 13.65), at 45 degrees |
+| Display overlays | Mapped with a plain homography from J101 and the LCD pins only, so pads away from those two rows drifted by up to a pin spacing (U101's pads sat off its leads) | Lens distortion and the board's slight bend make one homography too stiff | The mapping also uses U101's row-end leads (both photos) and the Q101, R103 and R104 pads (photo 27), with a thin-plate-spline correction on top of the homography |
 | D101 | Pads along the board's length | Its two round pads lie across the board (photo 27) | Turned 90 degrees and moved onto the pads |
-| Q101 | Long side along the board | The body's long side runs across the board (photo 27) | Turned 90 degrees and moved onto the body |
-| R101, R102 | 0805 footprints | Both are 1206 parts; R102 is marked 680 (photo 27) | 1206 footprints at the photographed positions |
-
-R103 and R104 (silkscreen R3 and R4) sit in a row with a via between them, and
-the photos do not show clearly which pads belong to which, so their positions
-are still approximate.
+| Q101 | Pin 3 on the wrong side | One pad on one side, two on the other (photo 27) | Turned so that pin 3 is the single pad |
+| R101, R102, R103, R104 | 0805 footprints; R103 and R104 about 1 mm off | All four are 1206 parts (photos 27 and 28) | 1206 footprints at the photographed positions |
+| C102 | Pads drawn on bare board | It lies on its side and its leads are hidden (photos 27 and 28) | Left as a placeholder, with no pads drawn on the photos |
+| J101 value | "ISP G K I O S V" | Left to right from pin 1 the letters read V S O I K G | "ISP V S O I K G" |
 
 ## 3. Open questions
 

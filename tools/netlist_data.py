@@ -176,7 +176,7 @@ part("U101", "fan-controller", "MCU_LCD_44_Unmarked", 434.34, 116.84, "SH79F3283
 part("DS101", "fan-controller", "LCD_Segment_15pin", 528.32, 116.84, "segment LCD",
      {str(i): f"LCD{i}" for i in range(1, 16)}, "Read (15 pins counted); nets inferred",
      silk="(glass)", photos="14, 30, 32, 44", notes="Silkscreen under the glass shows JET, CLOCK and digit outlines (photo 44).", board=DB)
-part("J101", "Connector_Generic", "Conn_01x06", 424.18, 205.74, "ISP G K I O S V",
+part("J101", "Connector_Generic", "Conn_01x06", 424.18, 205.74, "ISP V S O I K G",
      {"1": "VDD", "2": "ISP_S", "3": "ISP_O", "4": "ISP_I", "5": "ISP_K", "6": "GND"},
      "Read (labels, V is the square pad); G traced towards Q1; others inferred",
      silk="G K I O S V", photos="27-29", notes="Pin 1 = V (square pad).", board=DB)

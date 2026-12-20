@@ -1,7 +1,7 @@
 (export (version "E")
   (design
     (source "/w/fan-controller.kicad_sch")
-    (date "2026-12-20T21:26:19+0000")
+    (date "2026-12-20T21:36:47+0000")
     (tool "Eeschema 9.0.9")
     (sheet (number "1") (name "/") (tstamps "/")
       (title_block
@@ -879,7 +879,7 @@
       (sheetpath (names "/Display board/") (tstamps "/34550beb-3f50-5dde-8610-a846dc2d5d06/"))
       (tstamps "3d032fc1-970a-5c18-9adc-fd1c87f5f086"))
     (comp (ref "J101")
-      (value "ISP G K I O S V")
+      (value "ISP V S O I K G")
       (footprint "Connector_PinHeader_2.54mm:PinHeader_1x06_P2.54mm_Vertical")
       (fields
         (field (name "Evidence") "[R T I]")
@@ -983,7 +983,7 @@
       (tstamps "375b0998-6702-5731-a326-470feb5a73e5"))
     (comp (ref "R103")
       (value "47k (473)")
-      (footprint "Resistor_SMD:R_0805_2012Metric")
+      (footprint "Resistor_SMD:R_1206_3216Metric")
       (fields
         (field (name "Evidence") "[R I]")
         (field (name "Silkscreen") "R3")
@@ -991,7 +991,7 @@
         (field (name "Board") "Display board")
         (field (name "Photos") "27, 29, 31")
         (field (name "Notes") "Series resistor into the ADC pin (inferred).")
-        (field (name "Footprint") "Resistor_SMD:R_0805_2012Metric")
+        (field (name "Footprint") "Resistor_SMD:R_1206_3216Metric")
         (field (name "Datasheet"))
         (field (name "Description")))
       (libsource (lib "Device") (part "R") (description "Resistor"))
@@ -1009,7 +1009,7 @@
       (tstamps "7f292459-a92c-567f-8be5-8f0671545f68"))
     (comp (ref "R104")
       (value "10k (103)")
-      (footprint "Resistor_SMD:R_0805_2012Metric")
+      (footprint "Resistor_SMD:R_1206_3216Metric")
       (fields
         (field (name "Evidence") "[R I]")
         (field (name "Silkscreen") "R4")
@@ -1017,7 +1017,7 @@
         (field (name "Board") "Display board")
         (field (name "Photos") "29, 31")
         (field (name "Notes") "Pull-up for the NTC divider (inferred).")
-        (field (name "Footprint") "Resistor_SMD:R_0805_2012Metric")
+        (field (name "Footprint") "Resistor_SMD:R_1206_3216Metric")
         (field (name "Datasheet"))
         (field (name "Description")))
       (libsource (lib "Device") (part "R") (description "Resistor"))

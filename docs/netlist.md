@@ -90,11 +90,11 @@ Transistor pins: 1 = base, 2 = emitter, 3 = collector (SOT-23 order).
 | JP2 | Power board LF5390B | not read | wire link | LF5390B_JP2_link | R T | Read (wire link beside U2); both pads traced | 9, 10 | Vertical wire next to U2 on the component side. Joins the U2 input / E3 + land to the K1 coil feed. |
 | U101 | Display board | IC1 | SH79F3283? (inferred) | LQFP-44_10x10mm_P0.8mm | R I | Read (44 leads, no marking); part number and all pin functions inferred | 15, 27-33 | Unmarked LQFP-44, mounted at 45 degrees. Best guess Sino Wealth SH79F3283 (8051 with LCD driver): the ISP header G K I O S V matches its 4-wire debug port TCK/TDI/TDO/TMS (P1.3/P1.2/P1.0/P1.1). Pin numbers follow its LQFP-44 pinout; see U101_PINS for which are placeholders. |
 | DS101 | Display board | (glass) | segment LCD | PinHeader_1x15_P2.54mm_Vertical | R I | Read (15 pins counted); nets inferred | 14, 30, 32, 44 | Silkscreen under the glass shows JET, CLOCK and digit outlines (photo 44). |
-| J101 | Display board | G K I O S V | ISP G K I O S V | PinHeader_1x06_P2.54mm_Vertical | R T I | Read (labels, V is the square pad); G traced towards Q1; others inferred | 27-29 | Pin 1 = V (square pad). |
+| J101 | Display board | G K I O S V | ISP V S O I K G | PinHeader_1x06_P2.54mm_Vertical | R T I | Read (labels, V is the square pad); G traced towards Q1; others inferred | 27-29 | Pin 1 = V (square pad). |
 | C102 | Display board | (none seen) | 470uF 10V | CP_Radial_D6.3mm_P2.50mm | R I | Read (sleeve); nets inferred | 27, 30 |  |
 | C101 | Display board | C1 | not read | C_0805_2012Metric | R I | Read (label); nets inferred | 30, 33 |  |
-| R104 | Display board | R4 | 10k (103) | R_0805_2012Metric | R I | Read (marking 103); nets inferred | 29, 31 | Pull-up for the NTC divider (inferred). |
-| R103 | Display board | R3 | 47k (473) | R_0805_2012Metric | R I | Read (marking 473); nets inferred | 27, 29, 31 | Series resistor into the ADC pin (inferred). |
+| R104 | Display board | R4 | 10k (103) | R_1206_3216Metric | R I | Read (marking 103); nets inferred | 29, 31 | Pull-up for the NTC divider (inferred). |
+| R103 | Display board | R3 | 47k (473) | R_1206_3216Metric | R I | Read (marking 473); nets inferred | 27, 29, 31 | Series resistor into the ADC pin (inferred). |
 | SW101 | Display board | (front panel) | 1 CLOCK SET | SW_PUSH_6mm | R I | Read (front panel label); nets inferred | 9, 45-49 |  |
 | SW102 | Display board | (front panel) | 2. TEMP SET | SW_PUSH_6mm | R I | Read (front panel label); nets inferred | 9, 45-49 |  |
 | SW103 | Display board | (front panel) | 3. UP | SW_PUSH_6mm | R I | Read (front panel label); nets inferred | 9, 45-49 |  |
