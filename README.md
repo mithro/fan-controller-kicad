@@ -1,41 +1,62 @@
 # LF5390B fan controller
 
-A reverse-engineered KiCad 9 schematic and PCB of a mains relay thermostat,
-the kind sold to switch cabinet or greenhouse fans on and off by temperature.
-Everything here was worked out from photos of the unit; nothing was measured
-with a meter.
+A reverse-engineered KiCad 9 schematic and PCB of a mains relay thermostat, the
+kind sold to switch cabinet or greenhouse fans on and off by temperature. It was
+worked out from photos of one unit; nothing has been measured with a meter yet.
+
+| Front panel | Inside: power board with the display board in front |
+|---|---|
+| ![Front panel with the LCD and the CLOCK SET, TEMP SET, UP and DOWN buttons](docs/photos/photo-45-front-panel.jpg) | ![Power board with relay, transformer and screw terminals, display board in front](docs/photos/photo-37-assembly.jpg) |
+
+**Status:** revision D, 20 Dec 2026. The power board is traced from photos and
+is fairly complete. The display board's underside was not photographed, so most
+of its wiring is inferred. See [Open questions](#open-questions).
+
+> **Warning:** parts of both boards carry 110 VAC mains. See [Safety](#safety).
+
+## What it is
 
 The controller reads a temperature probe and switches its 110 VAC fan output
 fully on or fully off through a 10 A relay. It does not vary fan speed. It has
 two boards:
 
-- **Power board** "LF5390B 1405 V1.0 20150302" (Laifa Electron): mains
-  terminals, a 110-130 VAC to 12 VAC transformer, a bridge rectifier, a 78L05
-  regulator, a Ni-MH backup cell, the relay, a buzzer and the probe input.
+- **Power board**, silkscreen "LF5390B 1405 V1.0 20150302" (Laifa Electron):
+  mains terminals, a 110-130 VAC to 12 VAC transformer, a bridge rectifier, a
+  78L05 regulator, a Ni-MH backup cell, the relay, a buzzer and the probe input.
 - **Display board** (front panel): an unmarked 44-lead microcontroller,
   probably a Sino Wealth SH79F3283, driving a 15-pin segment LCD, four buttons
   and an unfitted 6-pin programming header.
 
-![Solder side of the power board with every copper area named by net](docs/overlay/power-solder-side.png)
+## Schematic
 
-Revision D, 20 Dec 2026.
+![Power board schematic](docs/images/schematic-power.png)
 
-## Contents
+The power board sheet is above. The [display board sheet](docs/images/schematic-display.png)
+and an overview sheet are in [fan-controller.pdf](fan-controller.pdf), and the
+KiCad sources are `fan-controller.kicad_sch`, `power.kicad_sch` and
+`display.kicad_sch`.
 
-| Path | What it is |
+## PCB
+
+| Both boards, component side | Power board, solder side (traced copper) |
 |---|---|
-| `fan-controller.kicad_pro` | KiCad 9 project |
-| `fan-controller.kicad_sch`, `power.kicad_sch`, `display.kicad_sch` | Schematic: overview sheet and one sheet per board |
-| `fan-controller.kicad_pcb` | Both boards as photographed |
-| `fan-controller.kicad_sym`, `fan-controller.pretty/` | Project symbols (MCU, LCD) and footprints drawn from the measured pads |
-| `fan-controller.pdf`, `fan-controller-pcb.pdf`, `docs/svg/` | Plots of the schematic and PCB |
-| `docs/overlay/` | The PCB overlaid on the photos, with every visible track and part named |
-| `docs/photos/` | The photos the work is based on, straightened where needed |
-| `docs/netlist.md` | Every net and part with how it was established |
-| `docs/cross-check.md` | PCB vs schematic vs photos, with the open questions |
-| `docs/trace-log.md` | How each connection was found, photo by photo |
-| `docs/erc.rpt`, `docs/drc.rpt`, `docs/fan-controller.net` | KiCad ERC and DRC reports and the exported netlist |
-| `tools/` | Python scripts that generate the schematic, PCB and overlays |
+| ![Both boards from the component side](docs/images/pcb-top.png) | ![Power board solder side with the copper traced from the photo](docs/images/pcb-power-solder-side.png) |
+
+### How the PCB was made
+
+The power board is about 88 x 52 mm (+-5 %, scaled from part spacings). Its
+pads were measured on the straightened photo 9, and its solder-side copper is
+the copper traced in that photo: each copper area is a KiCad zone on its net
+(`tools/photo_trace.py`). Through-hole parts are on the component side, SMD
+parts on the solder side, and the wire links are drawn as component-side
+tracks. The routed isolation slot round the relay is in the outline.
+
+The display board is about 125 x 32 mm. Its MCU end is measured from photos
+27 and 28; the far end, C101 and the buttons are placeholders. No copper is
+drawn, so its connections are ratsnest lines.
+
+Schematic parity is clean and DRC finds no copper errors. See
+[docs/cross-check.md](docs/cross-check.md) for the details.
 
 ## How it works
 
@@ -133,36 +154,64 @@ U2's type and pinout, D4's direction, the capacitor values, and two joins
 hidden at a silkscreen edge or a narrow neck. On the display board only the
 MCU end of the component side was photographed, so most of its connections
 are inferred. [docs/netlist.md](docs/netlist.md) gives the confidence for
-every net, and [docs/cross-check.md](docs/cross-check.md) lists the open
-questions, the main one being that R6 reads as 100 ohm.
+every net, and [Open questions](#open-questions) lists
+what is still uncertain.
 
-## The PCB
+## Photo overlays
 
-The power board is about 88 x 52 mm (+-5 %, scaled from part spacings). Its
-pads were measured on the straightened photo 9, and its solder-side copper is
-the copper traced in that photo: each copper area is a KiCad zone on its net
-(`tools/photo_trace.py`). Through-hole parts are on the component side, SMD
-parts on the solder side, and the wire links are drawn as component-side
-tracks. The routed isolation slot round the relay is in the outline.
+`docs/overlay/` has the PCB laid over the photos, with each visible copper area
+named by its net and each part by its reference and value. These are the best
+way to check the work against the real board.
 
-The display board is about 125 x 32 mm. Its MCU end is measured from photos
-27 and 28; the far end, C101 and the buttons are placeholders. No copper is
-drawn, so its connections are ratsnest lines.
+![Solder side of the power board with every copper area named by net](docs/overlay/power-solder-side.png)
 
-Schematic parity is clean and DRC finds no copper errors. See
-[docs/cross-check.md](docs/cross-check.md) for the details.
+- [power-solder-side.png](docs/overlay/power-solder-side.png) and four zoomed
+  crops (`power-solder-side-zoom-1.png` to `-4.png`): every copper area by net.
+- [power-component-side.png](docs/overlay/power-component-side.png): parts and
+  wire links.
+- [display-photo-27.png](docs/overlay/display-photo-27.png) and
+  [display-photo-28.png](docs/overlay/display-photo-28.png): display board pads
+  by net.
+
+## Open questions
+
+The main ones, with the details in [docs/cross-check.md](docs/cross-check.md):
+
+- R6 is marked 101 (100 ohm), which is low for feeding an NTC probe. A meter
+  reading of R6 and of the probe would settle it.
+- The display board's wiring: a photo of its underside would replace most of
+  the inferred nets.
+- The microcontroller's identity: U101 from straight above in low-angle light
+  might show a faint marking.
+- U2's type: a photo of its flat face.
+- Scale: a ruler beside the power board would firm up the board size.
 
 ## Photos
 
-The work is based on a 58-photo album of the unit taken on 20 Dec 2026.
-Photos 6-22 show the power board, 15 and 27-49 the display board and front
-panel. The ones used most are in `docs/photos/`: photo 9 (solder side,
-straightened to 12 px per mm), photo 10 (component side, straightened), and
-photos 27 and 28 (display board).
+The work is based on a 58-photo album of the unit taken on 20 Dec 2026, numbered
+here in album order. Photos 6-22 show the power board, 15 and 27-49 the display
+board and front panel. The ones used most are in `docs/photos/`: photo 9 (solder
+side, straightened to 12 px per mm), photo 10 (component side, straightened),
+photos 27 and 28 (display board), photo 37 (the assembly) and photo 45 (front
+panel).
 
-Photos that would settle the open points: the display board's underside; U101
-from straight above in low-angle light (for any faint marking); U2 from its
-flat face; and a ruler beside the power board for scale.
+## Repository layout
+
+| Path | What it is |
+|---|---|
+| `fan-controller.kicad_pro` | KiCad 9 project |
+| `fan-controller.kicad_sch`, `power.kicad_sch`, `display.kicad_sch` | Schematic: overview sheet and one sheet per board |
+| `fan-controller.kicad_pcb` | Both boards as photographed |
+| `fan-controller.kicad_sym`, `fan-controller.pretty/` | Project symbols (MCU, LCD) and footprints drawn from the measured pads |
+| `fan-controller.pdf`, `fan-controller-pcb.pdf`, `docs/svg/` | Plots of the schematic and PCB |
+| `docs/overlay/` | The PCB overlaid on the photos, with every visible track and part named |
+| `docs/photos/` | The photos the work is based on, straightened where needed |
+| `docs/images/` | Schematic and PCB images used in this README |
+| `docs/netlist.md` | Every net and part with how it was established |
+| `docs/cross-check.md` | PCB vs schematic vs photos, with the open questions |
+| `docs/trace-log.md` | How each connection was found, photo by photo |
+| `docs/erc.rpt`, `docs/drc.rpt`, `docs/fan-controller.net` | KiCad ERC and DRC reports and the exported netlist |
+| `tools/` | Python scripts that generate the schematic, PCB and overlays |
 
 ## Regenerating
 
@@ -171,7 +220,7 @@ The schematic, PCB and overlays are generated from `tools/netlist_data.py`
 positions). Change connections there, not in KiCad, or edit in KiCad and treat
 the scripts as a one-off.
 
-Needs KiCad 9 (for example the `kicad/kicad:9.0` Docker image) and Python 3
+You need KiCad 9 (for example the `kicad/kicad:9.0` Docker image) and Python 3
 with numpy, scipy, Pillow, scikit-image and shapely.
 
 ```sh
@@ -194,6 +243,10 @@ or short a net.
 
 ## Safety
 
-The relay pads, P4, P5 and the transformer primary carry mains voltage.
-Unplug the unit before handling the boards. The transformer is rated 110-130
-VAC, so the unit is for 110 V mains.
+The relay pads, P4, P5 and the transformer primary carry mains voltage. Unplug
+the unit before handling the boards. The transformer is rated 110-130 VAC, so
+the unit is for 110 V mains only.
+
+## Licence
+
+No licence has been chosen yet.
