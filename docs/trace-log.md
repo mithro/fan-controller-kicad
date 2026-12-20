@@ -11,7 +11,7 @@ image of photo 10 (component side). Both have the screw terminals along the
 top edge and the joint to the display board along the bottom edge. Photo 10
 shows the silkscreen upside down.
 
-## Things Tim stated (not inferred)
+## Things the owner stated (not inferred)
 
 - The screw terminals connect to the temperature sensor (red/blue wires),
   the fans and mains power.
@@ -24,7 +24,7 @@ shows the silkscreen upside down.
 |---|---|---|
 | P5 (black mains cable) | One pin sits on the left arm of a large U-shaped copper area. That area also holds one transformer primary pin and runs, as a wide track with a tinned (solder-mask-free) strip, to a relay pin at the far end from the COM pin. The other P5 pin sits on a second area that also holds the other transformer primary pin and one P4 pin. | Traced |
 | P4 (brown/blue wires) | One pin on the area shared with P5 and the transformer (MAINS_N). The other pin's copper runs down the right of the relay to the relay pin inside the routed isolation slot (COM). | Traced |
-| Conclusion | The transformer is wired straight across P5, so P5 is the mains input; the relay switches one P5 conductor through to P4, so P4 is the switched fan output. This is the reverse of the earlier write-up, which guessed P4 was mains in. | Traced |
+| Conclusion | The transformer is wired straight across P5, so P5 is the mains input; the relay switches one P5 conductor through to P4, so P4 is the switched fan output. | Traced |
 | Relay K1 | Four pins used. COM in the slot; the two coil pins either side of the slot; the contact pin at the other end goes to MAINS_L. No NC pin is used (SL-A is a make-only relay). | Traced |
 | Relay coil | Coil pin right of the slot (as seen on photo 9) shares copper with Q3's collector and one end of D5. D5's other end runs to a through-hole pad that was not identified. The coil pin left of the slot is on a track that runs towards the U2/E3 area. | Partly traced |
 | Q3 | SOT-23. Base pad joins R4's top pad. Emitter runs onto a wide track towards the buzzer area (taken as GND). | Partly traced |
@@ -34,7 +34,7 @@ shows the silkscreen upside down.
 | Q4, R5 | R5 (marked 502) joins Q4's base. R5's other end runs to header pad 4 (B). | Traced |
 | P3 (sensor) | One pin's thermal spoke joins R6 (marked 101). R6's other end joins wire link J1, whose far end joins C4. The other P3 pin is on the wide copper frame that also holds C4's other end and the battery's minus pad (GND). | Traced |
 | Loop round P3 | A thin track loops round the sensor pad, passes between R6's pads and heads down towards the header. Not followed to its end. | Unknown |
-| Battery | The solder-side silkscreen shows a battery symbol between two pads. The clear part sealed with blue glue at the board corner is the cell's top lead, not an LED (the earlier write-up called it an LED). Minus pad on the GND frame. Plus pad on a short copper stub towards PR. | Partly traced |
+| Battery | The solder-side silkscreen shows a battery symbol between two pads. The clear part sealed with blue glue at the board corner is the cell's top lead, not an LED. Minus pad on the GND frame. Plus pad on a short copper stub towards PR. | Partly traced |
 | E5, PR, P2 tab | E5's two legs: one on the GND frame, one on a copper area that also holds PR's lower lead and the large tab where the display board is soldered (P2). | Traced |
 | E3 | Its two legs are at the lower right of BD1 on photo 9; one is on the large copper area that also holds header pad 1 (+). Polarity not seen. | Partly traced |
 | Board-to-board joint | 7 pads. Silkscreen on the top side reads "+ R N B" over pads 1-4 and "G" over pad 7; pads 5 and 6 are unlabelled. Pad 1 is wide and sits on a large copper area. Pad 4 runs to R5. Pads 2, 3 run towards R4 and the sensor network; pads 5, 6, 7 run towards the battery/E5 side. Only pad 4 was followed to its end. | Partly traced |

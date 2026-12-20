@@ -424,7 +424,7 @@ LAYERS = '''(layers (0 "F.Cu" signal) (2 "B.Cu" signal) (9 "F.Adhes" user "F.Adh
  (31 "F.CrtYd" user "F.Courtyard") (29 "B.CrtYd" user "B.Courtyard") (35 "F.Fab" user) (33 "B.Fab" user))'''
 hdr = ['(kicad_pcb (version 20241229) (generator "pcbnew") (generator_version "9.0")',
        '(general (thickness 1.6) (legacy_teardrops no))', '(paper "A3")',
-       '(title_block (title "LF5390B fan controller boards, as photographed") (date "2026-12-20") (rev "D") '
+       '(title_block (title "LF5390B fan controller boards, as photographed") (date "2026-12-20") (rev "E") '
        '(company "Tim \'mithro\' Ansell") (comment 1 "Pads measured on photos 9, 27 and 28. Solder-side copper traced from photo 9.") '
        '(comment 2 "Reverse-engineered from photos; not measured with calipers or checked with a meter."))',
        LAYERS, '(setup (pad_to_mask_clearance 0) (allow_soldermask_bridges_in_footprints no) (tenting front back))',

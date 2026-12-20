@@ -1,0 +1,6 @@
+# Python packages for the scripts in tools/ (KiCad's own Python runs dump_pcb.py)
+numpy
+scipy
+Pillow
+scikit-image
+shapely

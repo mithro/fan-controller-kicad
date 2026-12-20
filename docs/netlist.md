@@ -60,7 +60,7 @@ Transistor pins: 1 = base, 2 = emitter, 3 = collector (SOT-23 order).
 
 | Ref | Board | Silkscreen | Value / marking | Footprint (best match) | Evidence | Source | Photos | Notes |
 |---|---|---|---|---|---|---|---|---|
-| P5 | Power board LF5390B | P5 | MAINS IN 110VAC | LF5390B_P5_terminal | R T | Read (terminal); use stated by Tim; pin roles traced | 9, 10, 20 | Black sheathed cable. Tim: the terminals go to the sensor, the fans and mains; tracing shows this one feeds the transformer, so it is the mains input. |
+| P5 | Power board LF5390B | P5 | MAINS IN 110VAC | LF5390B_P5_terminal | R T | Read (terminal); use given by the owner; pin roles traced | 9, 10, 20 | Black sheathed cable. The owner says the terminals go to the sensor, the fans and mains; tracing shows this one feeds the transformer, so it is the mains input. |
 | T1 | Power board LF5390B | (none) | TDB-1-10 110V:12V 1W | LF5390B_T1_transformer | R T | Read (label); pins traced | 9, 10, 23-26 | Cixi City Xiangshun Electric Appliances Factory. Rated 110-130 VAC, which matches the 110 V supply. |
 | K1 | Power board LF5390B | J2 (read upside down, low confidence) | SRD-12VDC-SL-A | Relay_SPST_SANYOU_SRD_Series_Form_A | R T | Read (part); contact and coil pins traced | 9, 10, 13, 19 | COM pin sits inside a routed isolation slot. Contacts 10 A 250 VAC. Pin 1 COM, pin 3 NO, pins 2/5 coil. Pin 2 is the coil pin in line with NO (footprint geometry), which puts V_RAW on pin 2 and Q3 on pin 5. |
 | P4 | Power board LF5390B | P4 | FAN OUT 110VAC | LF5390B_P4_terminal | R T | Read (terminal); pin roles traced | 9, 10, 20 | Brown and blue wires. Switched by K1. |
@@ -79,7 +79,7 @@ Transistor pins: 1 = base, 2 = emitter, 3 = collector (SOT-23 order).
 | BZ1 | Power board LF5390B | BUZ | BUZ | LF5390B_BZ1_buzzer | R T I | Read (label BUZ); - pad traced to Q4; + pad net inferred | 9, 10, 22 |  |
 | Q4 | Power board LF5390B | Q4 | NPN? SOT-23 | SOT-23 | R T I | Read (label); collector and base traced; NPN and emitter inferred | 9 |  |
 | R5 | Power board LF5390B | R5 | 5k (502) | R_1206_3216Metric | R T | Read (marking 502); both ends traced | 9 |  |
-| P3 | Power board LF5390B | P3 | TEMP SENSOR | LF5390B_P3_terminal | R T | Read (terminal); use stated by Tim; pins traced | 9, 10, 11, 12 | Red and blue crimped wires to the temperature probe (Tim). Probe type not seen; a 10k NTC is the usual part (inferred). |
+| P3 | Power board LF5390B | P3 | TEMP SENSOR | LF5390B_P3_terminal | R T | Read (terminal); use given by the owner; pins traced | 9, 10, 11, 12 | Red and blue crimped wires to the temperature probe (from the owner). Probe type not seen; a 10k NTC is the usual part (inferred). |
 | R6 | Power board LF5390B | R6 | 100R (101) | R_1206_3216Metric | R T | Read (marking 101); both ends traced | 9 | Feeds the probe from VDD through wire link JP1. 100 ohm is low for a 10k NTC; the marking or the probe type may differ (check with a meter). |
 | JP1 | Power board LF5390B | J1 | wire link | LF5390B_JP1_link | R T | Read (wire link on top side); both pads traced | 9, 10 | Takes VDD over the GND and sense tracks to R6. |
 | C4 | Power board LF5390B | C4 | not read | C_0805_2012Metric | R T | Read (label); both ends traced | 9 |  |
@@ -99,7 +99,7 @@ Transistor pins: 1 = base, 2 = emitter, 3 = collector (SOT-23 order).
 | SW102 | Display board | (front panel) | 2. TEMP SET | SW_PUSH_6mm | R I | Read (front panel label); nets inferred | 9, 45-49 |  |
 | SW103 | Display board | (front panel) | 3. UP | SW_PUSH_6mm | R I | Read (front panel label); nets inferred | 9, 45-49 |  |
 | SW104 | Display board | (front panel) | 4. DOWN | SW_PUSH_6mm | R I | Read (front panel label); nets inferred | 9, 45-49 |  |
-| R101 | Display board | R1 | not read | R_0805_2012Metric | R I | Read (label); nets inferred | 27 |  |
+| R101 | Display board | R1 | not read | R_1206_3216Metric | R I | Read (label); nets inferred | 27 |  |
 | Q101 | Display board | Q1 | NPN? SOT-23 | SOT-23 | R I | Read (label); emitter towards header G seen; rest inferred | 27 |  |
-| R102 | Display board | R2 | 68R (680) | R_0805_2012Metric | R I | Read (marking 680); nets inferred | 27 |  |
+| R102 | Display board | R2 | 68R (680) | R_1206_3216Metric | R I | Read (marking 680); nets inferred | 27 |  |
 | D101 | Display board | (round outline) | LED? | LED_D3.0mm | R I | Read (footprint); LED and nets inferred | 27 | Probably the LCD backlight LED. |

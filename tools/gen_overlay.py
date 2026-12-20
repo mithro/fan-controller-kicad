@@ -448,6 +448,13 @@ DISP_MATCH = {
     "28": [(("J101", str(i + 1)), p) for i, p in enumerate([(270.2, 755.5), (301.7, 756.6), (328.8, 757.5), (356.0, 759.1), (385.1, 760.3), (411.9, 761.0)])]
           + [(("DS101", str(i + 1)), p) for i, p in enumerate([(425.4, 160.0), (427.6, 188.9), (428.4, 216.4), (427.7, 244.0), (428.2, 271.9), (428.4, 300.5), (430.5, 328.2), (431.3, 356.1), (430.4, 384.5), (432.2, 411.7), (431.4, 438.3), (433.1, 469.0), (431.3, 496.0), (432.0, 524.1), (435.5, 556.3)])],
 }
+# U101 corner leads on the rows that show, found by fitting the LQFP-44 lead pattern to the
+# photo (the chip's leads are board-level features, so they register the photo near the chip)
+for _w, _pts in {
+    "27": [(1, (252.5, 138.1)), (11, (188.8, 81.1)), (23, (266.2, 1.8)), (33, (328.4, 58.3)), (34, (330.3, 81.5)), (44, (276.8, 137.9))],
+    "28": [(1, (282.6, 469.5)), (11, (230.8, 417.4)), (23, (319.9, 325.3)), (33, (378.5, 377.0)), (34, (376.2, 402.6)), (44, (307.4, 468.0))],
+}.items():
+    DISP_MATCH[_w] += [(("U101", str(n)), xy) for n, xy in _pts]
 J101_PIN = {"1": "V", "2": "S", "3": "O", "4": "I", "5": "K", "6": "G"}
 
 
@@ -511,7 +518,8 @@ def display(which):
                        "Labels on pads name the net of the track that leaves the pad. On this board the\n"
                        "tracks run on both sides and the far side was not photographed, so where they go\n"
                        "between the MCU and the pins is inferred from the SH79F3283 pinout, not traced.\n"
-                       f"Mapped with {len(src)} pad centres: {mean:.1f} px mean error, {worst:.1f} px worst.", size=15)
+                       f"Mapped with {len(src)} pad centres (J101, DS101, the screws and U101's corner leads):\n"
+                       f"{mean:.1f} px mean error, {worst:.1f} px worst. LCD pin numbering is inferred.", size=15)
     return stack(img, leg)
 
 

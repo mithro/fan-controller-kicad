@@ -366,7 +366,7 @@ LEGEND = ("Tag under each part: [R] read off the board (marking, label or silksc
 # POWER BOARD
 # ===========================================================================
 S = Sheet("power", "power.kicad_sch", "LF5390B fan controller: power board", 2,
-          ["Mains is 110 VAC (stated by Tim). The transformer is rated 110-130 VAC.", "Tags: [R] read off the board, [T] traced in a photo, [I] inferred.", TB_COMMON])
+          ["Mains is 110 VAC; the transformer is rated 110-130 VAC.", "Tags: [R] read off the board, [T] traced in a photo, [I] inferred.", TB_COMMON])
 
 # --- A: mains input and transformer ---------------------------------------------
 S.box(15.24, 22.86, 83.82, 86.36, "MAINS INPUT 110 VAC", "P5 from the mains cable; feeds T1 and the relay contact")
@@ -498,7 +498,7 @@ S.label("V_RAW", 193.04, 129.54, "L")
 
 # --- F: temperature sensor input ---------------------------------------------------
 S.box(248.92, 93.98, 405.13, 180.34, "TEMPERATURE SENSOR INPUT",
-      "P3: probe on red/blue wires (stated by Tim). R104 10k and R103 47k are on the display board (inferred)")
+      "P3: probe on red/blue wires. R104 10k and R103 47k are on the display board (inferred)")
 S.place("P3", 264.16, 124.46, mirror=True, fld=("C", 0, 7.62))
 S.place("R6", 281.94, 124.46, rot=90, fld=("C", 0, -7.62))
 S.place("JP1", 297.18, 124.46, fld=("C", 0, -7.62))
@@ -520,8 +520,8 @@ S.text("Traced on photo 9: R6 (marked 101, 100 ohm) feeds the probe from\nVDD th
 # --- notes ------------------------------------------------------------------------
 S.text("NOTES", 15.24, 189.23, 1.778, True)
 S.text("1. Board: LF5390B 1405 V1.0 20150302 (\"Laifa ELECTRON\"). Photos are numbered in album order, oldest first.\n"
-       "2. P5 is the mains input: T1's primary is wired across it (photo 9). The earlier write-up had P4 and P5 the other way round.\n"
-       "3. Which P5 wire is live is not marked; L and N names are inferred. The supply is 110 VAC (stated by Tim).\n"
+       "2. P5 is the mains input: T1's primary is wired across it (photo 9).\n"
+       "3. Which P5 wire is live is not marked; L and N names are inferred. The supply is 110 VAC.\n"
        "4. BD1 sits directly on T1's secondary pins. Which BD1 DC lead is + was not read.\n"
        "5. The clear part at the board corner sealed with blue glue is BT1's top lead, not an LED.\n"
        "6. Footprints: pad positions measured on photo 9 (see tools/pcb_data.py); custom ones are named fan-controller:LF5390B_*.\n"
@@ -714,14 +714,14 @@ def title_block(title, rev, comments):
 
 HEADER = ["(kicad_sch", "(version 20250114)", '(generator "eeschema")', '(generator_version "9.0")']
 for sh in SHEETS:
-    doc = HEADER + [f"(uuid {q(sh.uuid)})", '(paper "A3")', title_block(sh.title, "D", sh.comments),
+    doc = HEADER + [f"(uuid {q(sh.uuid)})", '(paper "A3")', title_block(sh.title, "E", sh.comments),
                     "(lib_symbols", *lib_block(sh.used), ")", *sh.final, "(embedded_fonts no)", ")"]
     open(os.path.join(OUT, sh.fname), "w").write("\n".join(doc) + "\n")
 
 # root sheet
 R = Sheet("root", PROJECT + ".kicad_sch", "LF5390B temperature-controlled fan controller", 1, [])
 R.text("LF5390B TEMPERATURE-CONTROLLED FAN CONTROLLER", 25.4, 25.4, 3.0, True)
-R.text("Reverse-engineered from photos of the board, 20 Dec 2026. Runs from 110 VAC mains (stated by Tim).", 25.4, 31.75, 1.524)
+R.text("Reverse-engineered from photos of the board, 20 Dec 2026. Runs from 110 VAC mains.", 25.4, 31.75, 1.524)
 
 
 def sheet_sym(sh, x, y, w, h, blurb):
@@ -751,7 +751,7 @@ R.text("LEGEND", 25.4, 148.59, 1.778, True)
 R.text(LEGEND + "\nSee README.md for the MCU identification, the header pin tables and the photos that would settle open questions.",
        25.4, 152.4, 1.524)
 root = HEADER + [f"(uuid {q(ROOT_UUID)})", '(paper "A3")',
-                 title_block("LF5390B fan controller: overview", "D",
+                 title_block("LF5390B fan controller: overview", "E",
                              ["Sheet 2: power board. Sheet 3: display board.", TB_COMMON]),
                  "(lib_symbols)", *R.body, '(sheet_instances (path "/" (page "1")))', "(embedded_fonts no)", ")"]
 open(os.path.join(OUT, PROJECT + ".kicad_sch"), "w").write("\n".join(root) + "\n")

@@ -57,8 +57,8 @@ def part(ref, lib, name, x, y, value, pins, source, silk="", photos="", notes=""
 
 # --- Mains ------------------------------------------------------------------
 part("P5", "Connector", "Screw_Terminal_01x02", 40.64, 66.04, "MAINS IN 110VAC",
-     {"1": "MAINS_L", "2": "MAINS_N"}, "Read (terminal); use stated by Tim; pin roles traced",
-     photos="9, 10, 20", notes="Black sheathed cable. Tim: the terminals go to the sensor, the fans and mains; tracing shows this one feeds the transformer, so it is the mains input.")
+     {"1": "MAINS_L", "2": "MAINS_N"}, "Read (terminal); use given by the owner; pin roles traced",
+     photos="9, 10, 20", notes="Black sheathed cable. The owner says the terminals go to the sensor, the fans and mains; tracing shows this one feeds the transformer, so it is the mains input.")
 part("T1", "Device", "Transformer_1P_1S", 96.52, 66.04, "TDB-1-10 110V:12V 1W",
      {"1": "MAINS_L", "2": "MAINS_N", "3": "AC2", "4": "AC1"}, "Read (label); pins traced",
      silk="(none)", photos="9, 10, 23-26", notes="Cixi City Xiangshun Electric Appliances Factory. Rated 110-130 VAC, which matches the 110 V supply.")
@@ -116,8 +116,8 @@ part("R5", "Device", "R", 139.7, 198.12, "5k (502)",
 
 # --- Temperature sensor input -----------------------------------------------
 part("P3", "Connector", "Screw_Terminal_01x02", 210.82, 182.88, "TEMP SENSOR",
-     {"1": "NTC_SENSE", "2": "GND"}, "Read (terminal); use stated by Tim; pins traced",
-     photos="9, 10, 11, 12", notes="Red and blue crimped wires to the temperature probe (Tim). Probe type not seen; a 10k NTC is the usual part (inferred).")
+     {"1": "NTC_SENSE", "2": "GND"}, "Read (terminal); use given by the owner; pins traced",
+     photos="9, 10, 11, 12", notes="Red and blue crimped wires to the temperature probe (from the owner). Probe type not seen; a 10k NTC is the usual part (inferred).")
 part("R6", "Device", "R", 233.68, 187.96, "100R (101)",
      {"1": "NTC_SENSE", "2": "VDD"}, "Read (marking 101); both ends traced", photos="9",
      notes="Feeds the probe from VDD through wire link JP1. 100 ohm is low for a 10k NTC; the marking or the probe type may differ (check with a meter).")

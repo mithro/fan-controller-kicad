@@ -1,6 +1,6 @@
 # Cross-check: PCB, schematic and photos
 
-Revision D, 20 Dec 2026.
+Revision E, 20 Dec 2026.
 
 The PCB (`fan-controller.kicad_pcb`) is built from pad positions measured on
 the photos (`tools/pcb_data.py`) and, on the power board's solder side, from
@@ -18,8 +18,8 @@ top-left corner.
 | Schematic parity (`kicad-cli pcb drc --schematic-parity`) | 0 issues |
 | Copper DRC (clearance, shorts, edge clearance) | 0 errors |
 | Unconnected items | 57: 50 on the display board and 7 between the boards. The power board has none |
-| Courtyards | U101 and the LCD pin row DS101 overlap, as they do on the real board (photo 28) |
-| Silkscreen | 5 warnings where the relay outline crosses the routed isolation slot (as on the real board), 1 text overlap |
+| Courtyards | No overlaps |
+| Silkscreen | 8 warnings: 5 where the relay outline crosses the routed isolation slot (as on the real board), 2 text overlaps and 1 text over a pad on the display board |
 
 The display board's underside was never photographed, so its connections are
 ratsnest lines. The 7 between the boards (RELAY, BUZZER, NTC_SENSE, HDR5,
@@ -45,8 +45,9 @@ Scale: the power board measures 88 x 52 mm from the relay's 12 mm coil-pin
 spacing, the 5 mm terminal pitch, the 2.54 mm joint pitch and the buzzer's
 pins, which agree to about 5 %. On photo 9 the PCB copper is the traced copper,
 so it matches by construction. Photo 10 and the display photos are mapped with
-a homography fitted to board-level points; the fit errors are printed on each
-image (about 1 mm on photo 10, under 0.5 mm on photo 28).
+a homography fitted to board-level points (on the display board: J101, the LCD
+pins, the screws and U101's corner leads); the fit errors are printed on each
+image (about 1 mm on photo 10, about 0.5 mm on photos 27 and 28).
 
 ### Solder-side copper
 
@@ -81,6 +82,20 @@ four connections:
 
 The track that looped round P3's sensor pad and under R6 is GND: it runs on
 round the buzzer to Q3's emitter, under R4 and D4, to U2's middle lead.
+
+### Changes in revision E
+
+| What | Revision D | Photos show | Now |
+|---|---|---|---|
+| U101 position | Centre at (62.5, 12.0) on the display board, from a rough mapping | Fitting the LQFP-44 lead pattern to the visible leads in photos 27 and 28 puts the centre about 2 mm lower | Centre (62.8, 13.65). The photos give angles of 39-50 degrees, so 45 degrees is kept |
+| Display overlays | Mapped from J101 and the LCD pins only, so pads away from those two rows drifted (U101's pads sat off its leads) | U101's corner leads are clear in both photos | U101's corner leads are added to the mapping |
+| D101 | Pads along the board's length | Its two round pads lie across the board (photo 27) | Turned 90 degrees and moved onto the pads |
+| Q101 | Long side along the board | The body's long side runs across the board (photo 27) | Turned 90 degrees and moved onto the body |
+| R101, R102 | 0805 footprints | Both are 1206 parts; R102 is marked 680 (photo 27) | 1206 footprints at the photographed positions |
+
+R103 and R104 (silkscreen R3 and R4) sit in a row with a via between them, and
+the photos do not show clearly which pads belong to which, so their positions
+are still approximate.
 
 ## 3. Open questions
 

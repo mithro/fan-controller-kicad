@@ -1,18 +1,35 @@
 # LF5390B fan controller
 
-A reverse-engineered KiCad 9 schematic and PCB of a mains relay thermostat, the
-kind sold to switch cabinet or greenhouse fans on and off by temperature. It was
-worked out from photos of one unit; nothing has been measured with a meter yet.
+A reverse-engineered KiCad 9 schematic and PCB of a 110 VAC thermostat relay fan
+controller: the small unit with an LCD and CLOCK SET, TEMP SET, UP and DOWN
+buttons that switches a server cabinet's roof fans on and off by temperature.
+Everything here was worked out from photos of one unit. Nothing has been
+measured with a meter yet.
 
-| Front panel | Inside: power board with the display board in front |
-|---|---|
-| ![Front panel with the LCD and the CLOCK SET, TEMP SET, UP and DOWN buttons](docs/photos/photo-45-front-panel.jpg) | ![Power board with relay, transformer and screw terminals, display board in front](docs/photos/photo-37-assembly.jpg) |
+<p>
+<img src="docs/photos/photo-45-front-panel.jpg" height="230" alt="Front panel with the LCD and the CLOCK SET, TEMP SET, UP and DOWN buttons">
+<img src="docs/photos/photo-37-assembly.jpg" height="230" alt="Power board with the relay, transformer and screw terminals, and the display board in front of it">
+</p>
 
-**Status:** revision D, 20 Dec 2026. The power board is traced from photos and
+**Status:** revision E, 20 Dec 2026. The power board is traced from photos and
 is fairly complete. The display board's underside was not photographed, so most
 of its wiring is inferred. See [Open questions](#open-questions).
 
-> **Warning:** parts of both boards carry 110 VAC mains. See [Safety](#safety).
+> [!WARNING]
+> Parts of both boards carry 110 VAC mains. See [Safety](#safety).
+
+## Where it comes from
+
+The unit is assumed to be the factory fan controller of a Sysracks server
+cabinet, most likely the 42U "IT & Telecom Cabinet SRF 42.6.8". Its
+[product page](https://sysracks.com/product/42u32-depth-it-telecom-cabinet-srf-42-6-8/)
+lists "4 fans in the roof" and a "Preinstalled Air Controller- you just need to
+set a temperature". This is an assumption: nothing on the boards names
+Sysracks. No documentation for the controller was found online; see
+[docs/related-work.md](docs/related-work.md).
+
+The aim is to document how it works, so that it can be repaired, its firmware
+read, or a replacement designed.
 
 ## What it is
 
@@ -24,40 +41,8 @@ two boards:
   mains terminals, a 110-130 VAC to 12 VAC transformer, a bridge rectifier, a
   78L05 regulator, a Ni-MH backup cell, the relay, a buzzer and the probe input.
 - **Display board** (front panel): an unmarked 44-lead microcontroller,
-  probably a Sino Wealth SH79F3283, driving a 15-pin segment LCD, four buttons
-  and an unfitted 6-pin programming header.
-
-## Schematic
-
-![Power board schematic](docs/images/schematic-power.png)
-
-Above is the power board sheet; the display board is on
-[its own sheet](docs/images/schematic-display.png). All three sheets (overview,
-power board, display board) are in [fan-controller.pdf](fan-controller.pdf).
-The KiCad sources are `fan-controller.kicad_sch`, `power.kicad_sch` and
-`display.kicad_sch`.
-
-## PCB
-
-| Both boards, component side | Power board, solder side (traced copper) |
-|---|---|
-| ![Both boards from the component side](docs/images/pcb-top.png) | ![Power board solder side with the copper traced from the photo](docs/images/pcb-power-solder-side.png) |
-
-### How the PCB was made
-
-The power board is about 88 x 52 mm (+-5 %, scaled from part spacings). Its
-pads were measured on the straightened photo 9, and its solder-side copper is
-the copper traced in that photo: each copper area is a KiCad zone on its net
-(`tools/photo_trace.py`). Through-hole parts are on the component side, SMD
-parts on the solder side, and the wire links are drawn as component-side
-tracks. The routed isolation slot round the relay is in the outline.
-
-The display board is about 125 x 32 mm. Its MCU end is measured from photos
-27 and 28; the far end, C101 and the buttons are placeholders. No copper is
-drawn, so its connections are ratsnest lines.
-
-Schematic parity is clean and DRC finds no copper errors. See
-[docs/cross-check.md](docs/cross-check.md) for the details.
+  probably a Sino Wealth SH79F3283, driving a 15-pin segment LCD with an LED
+  backlight, four buttons and an unfitted 6-pin programming header.
 
 ## How it works
 
@@ -67,26 +52,58 @@ Schematic parity is clean and DRC finds no copper errors. See
 2. U2 (a 78L05, inferred) makes 5 V from V_RAW, which feeds VDD through D4.
    The Ni-MH cell is trickle-charged from VDD through R1 (120 ohm) and keeps
    the clock and settings through power cuts.
-3. The probe on P3 is fed from VDD through R6 and wire link JP1; C4 filters
+3. The probe on P3 is fed from VDD through R6 and wire link JP1. C4 filters
    the signal, which goes to the display board as NTC_SENSE.
-4. The MCU shows the temperature and drives RELAY high to turn on Q3 and the
-   relay, which switches P5's live through to P4 (the fans). BUZZER drives Q4
-   and the buzzer.
+4. On the display board, R104 and R103 bring NTC_SENSE to the
+   microcontroller's ADC. The microcontroller drives the LCD directly, reads
+   the four buttons, and switches the LCD backlight LED D101 through Q101.
+   CLOCK SET sets its clock, which probably runs from a 32.768 kHz crystal.
+5. When the probe reads above the set temperature, the microcontroller drives
+   RELAY high. That turns on Q3 and the relay, which switches P5's live through
+   to P4 and the fans. BUZZER drives Q4 and the buzzer.
+
+How the unit behaves (hysteresis, what the clock is used for, what happens
+after a power cut) has not been tested. Steps 4 and 5 are inferred from the
+parts.
+
+## Schematic
+
+![Power board schematic](docs/images/schematic-power.png)
+
+Above is the power board sheet. For a version that zooms, open
+[docs/svg/power-board.svg](docs/svg/power-board.svg). The display board is on
+[its own sheet](docs/svg/display-board.svg), and all three sheets (overview,
+power board, display board) are in [fan-controller.pdf](fan-controller.pdf).
+
+Every symbol has a tag under its value that says how sure it is:
+
+- **[R] Read**: text or markings read off the board in a photo.
+- **[T] Traced**: copper followed from pad to pad in a photo.
+- **[I] Inferred**: judged from the part type, the layout or common practice.
+
+Each symbol also has `Source`, `Photos`, `Silkscreen` and `Notes` fields.
+[docs/netlist.md](docs/netlist.md) gives the evidence for every net and part.
 
 ## Connectors
 
 ### Screw terminals (power board)
 
+Pin 1 of each terminal is its square pad.
+
 | Ref | Wires | Pin 1 | Pin 2 | Use |
 |---|---|---|---|---|
 | P5 | black sheathed cable | MAINS_L | MAINS_N | 110 VAC mains in |
-| P4 | brown, blue | MAINS_N | FAN_L_SW | Switched 110 VAC out to the fans |
-| P3 | red, blue | NTC_SENSE | GND | Temperature probe |
+| P4 | brown and blue | MAINS_N | FAN_L_SW | Switched 110 VAC out to the fans |
+| P3 | red and blue | NTC_SENSE | GND | Temperature probe |
 
-Which mains wire is live is not marked on the board; the relay switches the
-one called MAINS_L.
+Which colour goes to which pin was not recorded. Which mains wire is live is
+not marked on the board either. The relay switches the one called MAINS_L, so
+check the wiring with a meter before relying on these names.
 
-### Joint J10 (power board to display board, 7 pads)
+### Board-to-board header J10 (7 pins)
+
+The display board is soldered onto the power board through a 7-pin
+right-angle header. Pin 1 is the pad under "+", at the E3 end.
 
 | Pin | Silkscreen | Net | Goes to on the power board |
 |---|---|---|---|
@@ -98,8 +115,8 @@ one called MAINS_L.
 | 6 | (none) | HDR6 | No track on the power board |
 | 7 | G | GND | Ground |
 
-The display board is also soldered into tabs P1 (on V_RAW copper) and P2 (on
-VDD copper). Pin 1 of J10 is the pad under "+", at the E3 end.
+The display board is also soldered into two tabs: P1 on V_RAW copper and P2 on
+VDD copper.
 
 ### Programming header J101 (display board, not fitted)
 
@@ -112,20 +129,45 @@ VDD copper). Pin 1 of J10 is the pad under "+", at the E3 end.
 | 5 | K | ISP_K | TCK, P1.3 |
 | 6 | G | GND | GND |
 
+## PCB
+
+| Both boards, component side | Power board, solder side, viewed from below (mirrored) |
+|---|---|
+| ![Both boards from the component side](docs/images/pcb-top.png) | ![Power board solder side with the copper traced from the photo](docs/images/pcb-power-solder-side.png) |
+
+The power board is about 88 × 52 mm (±5 %, scaled from part spacings). Its
+pads were measured on a straightened photo of the solder side, and its
+solder-side copper is the copper traced in that photo: each copper area is a
+KiCad zone on its net. Through-hole parts are on the component side, SMD parts
+on the solder side, and the wire links are drawn as component-side tracks. The
+routed isolation slot around the relay is in the board outline.
+
+The display board is about 125 × 32 mm. Its microcontroller end is measured
+from two photos; the far end, C101 and the buttons are placeholders. No copper
+is drawn on it, so its connections show as ratsnest lines.
+
+[docs/cross-check.md](docs/cross-check.md) compares the PCB, the schematic and
+the photos. In short:
+
+- The schematic and the PCB agree (no parity issues), and ERC reports nothing.
+- DRC finds no copper errors. It reports 57 unconnected pads: 50 on the display
+  board, which has no copper drawn, and 7 between the two boards, which are
+  joined by solder rather than copper. It also gives 8 silkscreen warnings.
+
 ## The microcontroller
 
-U101 is an unmarked LQFP-44. The best guess is a **Sino Wealth SH79F3283**, an
-8051 with a segment LCD driver (moderate confidence):
+U101 is an unmarked LQFP-44. The best guess is a **Sino Wealth SH79F3283**
+([datasheet, in Chinese](https://datasheet.lcsc.com/datasheet/pdf/26cf5e8bcce345e4a5a802bbc5cd96f6.pdf)),
+an 8051 with a segment LCD driver. Confidence is moderate:
 
-- The header letters G K I O S V match Sino Wealth's 4-wire debug port (TCK,
-  TDI, TDO, TMS plus power). Holtek, Nuvoton, STC, Sonix and Padauk parts use
-  2-wire, 3-wire or serial programming instead.
-- It comes in LQFP-44, drives a segment LCD directly, has a 12-bit ADC for the
-  probe, and runs from 2.0 to 5.5 V with a 32.768 kHz crystal for the clock.
+- The header letters G K I O S V match the chip's 4-wire debug port: TCK, TDI,
+  TDO and TMS on P1.3, P1.2, P1.0 and P1.1, plus power.
+- The datasheet lists it in LQFP-44, with a segment LCD driver, a 12-bit ADC
+  for the probe, a 2.0-5.5 V supply and a 32.768 kHz crystal oscillator.
 
 Runners-up are other Sino Wealth SH79F parts with an LCD driver in 44 leads.
 The symbol and footprint are numbered by the SH79F3283 pinout. VDD, VSS, the
-debug pins, BUZ and the COM/SEG pins follow its datasheet; which ports drive
+debug pins, BUZ and the COM/SEG pins follow its datasheet. Which ports drive
 the relay, backlight, keys and ADC are placeholders (`U101_PINS` in
 `tools/netlist_data.py`).
 
@@ -133,46 +175,19 @@ the relay, backlight, keys and ADC are placeholders (`U101_PINS` in
 
 - Sino Wealth's own debugger and ProWriter software use this header.
 - [gashtaan/sinowealth-8051-dumper](https://github.com/gashtaan/sinowealth-8051-dumper)
-  is an open-source dumper for an Arduino that uses the same four lines. It
-  has not been tested on the SH79F3283.
-- These chips have a code-protection option that is often set. No open tool
-  is known to get past it.
+  is an open-source dumper that runs on an ATmega328P (such as an Arduino)
+  wired to the same four lines. It has only been reported working on an
+  SH68F881W.
+- These chips have a code-protection option that is often set. No open tool is
+  known to get past it.
 
-To try it safely, disconnect mains, power the board through the header's V
-pin, and use read commands only: an erase or unlock step clears the flash.
+To try it:
 
-## How sure each part is
-
-Every symbol shows a tag under its value, and carries `Source`, `Photos`,
-`Silkscreen` and `Notes` fields:
-
-- **[R] Read**: text or markings read off the board in a photo.
-- **[T] Traced**: copper followed from pad to pad in a photo.
-- **[I] Inferred**: judged from the part type, the layout or common practice.
-
-On the power board, all the solder-side copper is traced (photo 9). Inferred:
-U2's type and pinout, D4's direction, the capacitor values, and two joins
-hidden at a silkscreen edge or a narrow neck. On the display board only the
-MCU end of the component side was photographed, so most of its connections
-are inferred. [docs/netlist.md](docs/netlist.md) gives the confidence for
-every net, and [Open questions](#open-questions) lists
-what is still uncertain.
-
-## Photo overlays
-
-`docs/overlay/` has the PCB laid over the photos, with each visible copper area
-named by its net and each part by its reference and value. These are the best
-way to check the work against the real board.
-
-![Solder side of the power board with every copper area named by net](docs/overlay/power-solder-side.png)
-
-- [power-solder-side.png](docs/overlay/power-solder-side.png) and four zoomed
-  crops (`power-solder-side-zoom-1.png` to `-4.png`): every copper area by net.
-- [power-component-side.png](docs/overlay/power-component-side.png): parts and
-  wire links.
-- [display-photo-27.png](docs/overlay/display-photo-27.png) and
-  [display-photo-28.png](docs/overlay/display-photo-28.png): display board pads
-  by net.
+1. Unplug mains, and disconnect the Ni-MH cell BT1. The cell keeps VDD live
+   when mains is off, and power fed into the header's V pin would charge it
+   through R1 and power the rest of the VDD circuit.
+2. Power the board through the header's V and G pins.
+3. Use read commands only. An erase or unlock step clears the flash.
 
 ## Open questions
 
@@ -181,20 +196,47 @@ The main ones, with the details in [docs/cross-check.md](docs/cross-check.md):
 - R6 is marked 101 (100 ohm), which is low for feeding an NTC probe. A meter
   reading of R6 and of the probe would settle it.
 - The display board's wiring: a photo of its underside would replace most of
-  the inferred nets.
-- The microcontroller's identity: U101 from straight above in low-angle light
-  might show a faint marking.
+  the inferred nets. R103 and R104 in particular could not be placed exactly.
+- The microcontroller: a photo of U101 from straight above in low-angle light
+  might show a faint marking. The two photos of it disagree on its angle by a
+  few degrees, so the PCB assumes 45°.
 - U2's type: a photo of its flat face.
 - Scale: a ruler beside the power board would firm up the board size.
 
+### Contributing
+
+If you have one of these units, please open an issue with meter readings or
+photos, especially of the display board's underside.
+
+## Photo overlays
+
+`docs/overlay/` has the PCB laid over the photos, with each visible copper area
+named by its net and each part by its reference and value. These are the best
+way to check the work against the real board.
+
+[![Solder side of the power board with every copper area named by net](docs/images/overlay-power-solder-side-small.jpg)](docs/overlay/power-solder-side.png)
+
+- [power-solder-side.png](docs/overlay/power-solder-side.png) and four zoomed
+  crops (`power-solder-side-zoom-1.png` to `-4.png`): every copper area by net.
+- [power-component-side.png](docs/overlay/power-component-side.png): parts and
+  wire links.
+- [display-photo-27.png](docs/overlay/display-photo-27.png) and
+  [display-photo-28.png](docs/overlay/display-photo-28.png): the display board,
+  with pads labelled by net.
+
 ## Photos
 
-The work is based on a 58-photo album of the unit taken on 20 Dec 2026, numbered
-here in album order. Photos 6-22 show the power board, 15 and 27-49 the display
-board and front panel. The ones used most are in `docs/photos/`: photo 9 (solder
-side, straightened to 12 px per mm), photo 10 (component side, straightened),
-photos 27 and 28 (display board), photo 37 (the assembly) and photo 45 (front
-panel).
+The work is based on a 58-photo album of one unit, taken on 20 Dec 2026.
+Photo numbers in this repo are the album order. The album is not public; the
+photos used most are in `docs/photos/`:
+
+| File | Shows |
+|---|---|
+| `photo-09-solder-side-straightened.png` | Power board, solder side, straightened to 12 px per mm |
+| `photo-10-component-side-straightened.png` | Power board, component side, straightened |
+| `photo-27-display-board.png`, `photo-28-display-board.png` | Display board, microcontroller end |
+| `photo-37-assembly.jpg` | Both boards in the case |
+| `photo-45-front-panel.jpg` | Front panel |
 
 ## Repository layout
 
@@ -203,50 +245,72 @@ panel).
 | `fan-controller.kicad_pro` | KiCad 9 project |
 | `fan-controller.kicad_sch`, `power.kicad_sch`, `display.kicad_sch` | Schematic: overview sheet and one sheet per board |
 | `fan-controller.kicad_pcb` | Both boards as photographed |
-| `fan-controller.kicad_sym`, `fan-controller.pretty/` | Project symbols (MCU, LCD) and footprints drawn from the measured pads |
+| `fan-controller.kicad_sym`, `fan-controller.pretty/` | Project symbols (microcontroller, LCD) and footprints drawn from the measured pads |
 | `fan-controller.pdf`, `fan-controller-pcb.pdf`, `docs/svg/` | Plots of the schematic and PCB |
-| `docs/overlay/` | The PCB overlaid on the photos, with every visible track and part named |
-| `docs/photos/` | The photos the work is based on, straightened where needed |
 | `docs/images/` | Schematic and PCB images used in this README |
-| `docs/netlist.md` | Every net and part with how it was established |
+| `docs/overlay/` | The PCB overlaid on the photos |
+| `docs/photos/` | The photos the work is based on |
+| `docs/netlist.md` | Every net and part, with how it was established |
 | `docs/cross-check.md` | PCB vs schematic vs photos, with the open questions |
 | `docs/trace-log.md` | How each connection was found, photo by photo |
+| `docs/related-work.md` | What was searched for online, and related projects |
 | `docs/erc.rpt`, `docs/drc.rpt`, `docs/fan-controller.net` | KiCad ERC and DRC reports and the exported netlist |
-| `tools/` | Python scripts that generate the schematic, PCB and overlays |
+| `tools/` | Python scripts that generate the schematic, PCB, overlays and images |
 
 ## Regenerating
 
 The schematic, PCB and overlays are generated from `tools/netlist_data.py`
 (parts, pins and nets with their evidence) and `tools/pcb_data.py` (measured
-positions). Change connections there, not in KiCad, or edit in KiCad and treat
-the scripts as a one-off.
+positions). Running the scripts overwrites the KiCad files, so any change made
+in KiCad itself is lost. Make changes in those two files instead.
 
-You need KiCad 9 (for example the `kicad/kicad:9.0` Docker image) and Python 3
-with numpy, scipy, Pillow, scikit-image and shapely.
+You need KiCad 9, poppler (`pdftoppm`, `pdfunite`) and Python 3 with the
+packages in `requirements.txt`. Without a local KiCad, prefix each `kicad-cli`
+command, and the `dump_pcb.py` step, with
+`docker run --rm -v "$PWD":/w -w /w kicad/kicad:9.0`.
 
 ```sh
-python3 -I tools/gen_schematic.py /usr/share/kicad/symbols .
+pip install -r requirements.txt
+
+# schematic and its checks
+python3 tools/gen_schematic.py /usr/share/kicad/symbols .
 kicad-cli sch erc --severity-all -o docs/erc.rpt fan-controller.kicad_sch
 kicad-cli sch export netlist -o docs/fan-controller.net fan-controller.kicad_sch
-kicad-cli sch export pdf -o fan-controller.pdf fan-controller.kicad_sch
-kicad-cli sch export svg -o docs/svg fan-controller.kicad_sch
 
-python3 -I tools/photo_trace.py                       # solder-side copper from photo 9
-python3 -I tools/gen_pcb.py <dir-of-library-footprints> .
-python3 tools/dump_pcb.py                             # in KiCad's Python: fills zones, writes tools/pcb_geometry.json
+# PCB: gen_pcb.py wants one folder holding all the library footprints it uses
+mkdir -p build/fp && cp /usr/share/kicad/footprints/*.pretty/*.kicad_mod build/fp/
+python3 tools/photo_trace.py                    # solder-side copper from photo 9
+python3 tools/gen_pcb.py build/fp .
+python3 tools/dump_pcb.py                       # KiCad's Python: fills zones, writes tools/pcb_geometry.json
 kicad-cli pcb drc --schematic-parity --severity-all -o docs/drc.rpt fan-controller.kicad_pcb
-python3 -I tools/gen_overlay.py                       # docs/overlay/*.png
+
+# overlays, then the plots and README images
+python3 tools/gen_overlay.py                    # docs/overlay/*.png
+tools/make_images.sh                            # PDFs, docs/svg, docs/images
 ```
 
-`gen_pcb.py` takes a folder holding the KiCad library `.kicad_mod` files it
-uses. `gen_schematic.py` refuses to write anything if the drawing would split
-or short a net.
+`gen_schematic.py` refuses to write anything if the drawing would split or
+short a net.
+
+## Changelog
+
+- **E** (20 Dec 2026): the microcontroller is moved about 2 mm to where its
+  leads are in the photos, and the display board overlays are registered on
+  its leads. D101, Q101, R101 and R102 are placed and turned as photographed,
+  and R101 and R102 are 1206 parts.
+- **D** (20 Dec 2026): the power board's solder-side copper is traced from the
+  photo as copper areas. The connections around BD1, R7, C1 and R6 are
+  corrected, the wire link JP2 is added, and the photo overlays are added.
+- **C** (20 Dec 2026): first PCBs of both boards, checked against the
+  schematic and photos.
+- **B** (20 Dec 2026): schematic redrawn on three sheets.
 
 ## Safety
 
 The relay pads, P4, P5 and the transformer primary carry mains voltage. Unplug
-the unit before handling the boards. The transformer is rated 110-130 VAC, so
-the unit is for 110 V mains only.
+the unit before handling the boards, and remember that the backup cell keeps
+the low-voltage side powered. The transformer is rated 110-130 VAC, so the
+unit is for 110 V mains only.
 
 ## Licence
 
