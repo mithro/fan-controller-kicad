@@ -1,8 +1,8 @@
 ** Drc report for fan-controller.kicad_pcb **
-** Created on 2026-12-20T21:26:25+0000 **
+** Created on 2026-12-20T21:49:49+0000 **
 ** Report includes: Errors, Warnings, Exclusions **
 
-** Found 8 DRC violations **
+** Found 6 DRC violations **
 [silk_edge_clearance]: Silkscreen clipped by board edge
     Rule: board setup constraints silk; warning
     @(148.0000 mm, 121.2000 mm): Polygon on Edge.Cuts
@@ -23,13 +23,6 @@
     Rule: board setup constraints silk; warning
     @(148.0000 mm, 121.2000 mm): Polygon on Edge.Cuts
     @(146.6000 mm, 128.2000 mm): Reference field of JP2
-[silk_over_copper]: Silkscreen clipped by solder mask
-    Local override; warning
-    @(110.8500 mm, 176.3000 mm): Reference field of Q101
-[silk_overlap]: Silkscreen overlap
-    Rule: board setup constraints silk; warning
-    @(110.8500 mm, 176.3000 mm): Reference field of Q101
-    @(110.3600 mm, 175.6271 mm): Segment of R101 on F.Silkscreen
 [silk_overlap]: Silkscreen overlap
     Rule: board setup constraints silk; warning
     @(128.1000 mm, 189.1800 mm): Reference field of J101
@@ -38,7 +31,7 @@
 ** Found 57 unconnected pads **
 [unconnected_items]: Missing connection between items
     Local override; error
-    @(109.4500 mm, 176.3625 mm): Pad 1 [/Display board/BL_CTRL] of R101 on F.Cu
+    @(109.4500 mm, 173.4375 mm): Pad 2 [/Display board/BL_CTRL] of R101 on F.Cu
     @(156.5333 mm, 185.3913 mm): Pad 2 [/Display board/BL_CTRL] of U101 on F.Cu
 [unconnected_items]: Missing connection between items
     Local override; error
@@ -154,7 +147,7 @@
     @(143.8300 mm, 144.2000 mm): PTH pad 4 [BUZZER] of J10
 [unconnected_items]: Missing connection between items
     Local override; error
-    @(114.2000 mm, 177.2375 mm): Pad 2 [GND] of Q101 on F.Cu
+    @(114.2000 mm, 175.3625 mm): Pad 1 [GND] of Q101 on F.Cu
     @(128.1000 mm, 174.1000 mm): PTH pad 6 [GND] of J101
 [unconnected_items]: Missing connection between items
     Local override; error
@@ -163,19 +156,23 @@
 [unconnected_items]: Missing connection between items
     Local override; error
     @(128.1000 mm, 174.1000 mm): PTH pad 6 [GND] of J101
-    @(131.5000 mm, 194.5000 mm): PTH pad 2 [GND] of C102
+    @(143.6000 mm, 182.3375 mm): Pad 2 [GND] of R104 on F.Cu
 [unconnected_items]: Missing connection between items
     Local override; error
     @(131.5000 mm, 194.5000 mm): PTH pad 2 [GND] of C102
+    @(143.6000 mm, 182.3375 mm): Pad 2 [GND] of R104 on F.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(143.6000 mm, 182.3375 mm): Pad 2 [GND] of R104 on F.Cu
     @(159.3617 mm, 188.2197 mm): Pad 7 [GND] of U101 on F.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(159.3617 mm, 188.2197 mm): Pad 7 [GND] of U101 on F.Cu
+    @(172.9500 mm, 192.0000 mm): Pad 2 [GND] of C101 on F.Cu
 [unconnected_items]: Missing connection between items
     Local override; error
     @(172.9500 mm, 192.0000 mm): Pad 2 [GND] of C101 on F.Cu
-    @(159.3617 mm, 188.2197 mm): Pad 7 [GND] of U101 on F.Cu
-[unconnected_items]: Missing connection between items
-    Local override; error
     @(186.0000 mm, 186.5000 mm): PTH pad 2 [GND] of SW101
-    @(172.9500 mm, 192.0000 mm): Pad 2 [GND] of C101 on F.Cu
 [unconnected_items]: Missing connection between items
     Local override; error
     @(192.5000 mm, 186.5000 mm): PTH pad 2 [GND] of SW101
@@ -186,24 +183,24 @@
     @(192.5000 mm, 186.5000 mm): PTH pad 2 [GND] of SW101
 [unconnected_items]: Missing connection between items
     Local override; error
-    @(196.0000 mm, 186.5000 mm): PTH pad 2 [GND] of SW102
     @(202.5000 mm, 186.5000 mm): PTH pad 2 [GND] of SW102
+    @(196.0000 mm, 186.5000 mm): PTH pad 2 [GND] of SW102
 [unconnected_items]: Missing connection between items
     Local override; error
     @(206.0000 mm, 186.5000 mm): PTH pad 2 [GND] of SW103
     @(202.5000 mm, 186.5000 mm): PTH pad 2 [GND] of SW102
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(206.0000 mm, 186.5000 mm): PTH pad 2 [GND] of SW103
+    @(212.5000 mm, 186.5000 mm): PTH pad 2 [GND] of SW103
 [unconnected_items]: Missing connection between items
     Local override; error
     @(212.5000 mm, 186.5000 mm): PTH pad 2 [GND] of SW103
-    @(206.0000 mm, 186.5000 mm): PTH pad 2 [GND] of SW103
+    @(216.0000 mm, 186.5000 mm): PTH pad 2 [GND] of SW104
 [unconnected_items]: Missing connection between items
     Local override; error
     @(216.0000 mm, 186.5000 mm): PTH pad 2 [GND] of SW104
-    @(212.5000 mm, 186.5000 mm): PTH pad 2 [GND] of SW103
-[unconnected_items]: Missing connection between items
-    Local override; error
     @(222.5000 mm, 186.5000 mm): PTH pad 2 [GND] of SW104
-    @(216.0000 mm, 186.5000 mm): PTH pad 2 [GND] of SW104
 [unconnected_items]: Missing connection between items
     Local override; error
     @(141.3400 mm, 144.2000 mm): PTH pad 5 [HDR5] of J10
@@ -214,27 +211,27 @@
     @(155.9676 mm, 182.4744 mm): Pad 44 [HDR6] of U101 on F.Cu
 [unconnected_items]: Missing connection between items
     Local override; error
-    @(142.5000 mm, 182.1875 mm): Pad 2 [NTC_SENSE] of R104 on F.Cu
-    @(142.5000 mm, 189.8125 mm): Pad 1 [NTC_SENSE] of R103 on F.Cu
-[unconnected_items]: Missing connection between items
-    Local override; error
+    @(143.6500 mm, 190.7125 mm): Pad 1 [NTC_SENSE] of R103 on F.Cu
     @(146.3200 mm, 144.2000 mm): PTH pad 3 [NTC_SENSE] of J10
-    @(142.5000 mm, 182.1875 mm): Pad 2 [NTC_SENSE] of R104 on F.Cu
-[unconnected_items]: Missing connection between items
-    Local override; error
-    @(108.0000 mm, 181.5100 mm): PTH pad 2 [Net-(D101-A)] of D101
-    @(115.5000 mm, 180.3375 mm): Pad 2 [Net-(D101-A)] of R102 on F.Cu
 [unconnected_items]: Missing connection between items
     Local override; error
     @(108.0000 mm, 184.0500 mm): PTH pad 1 [Net-(D101-K)] of D101
-    @(113.2500 mm, 175.3625 mm): Pad 3 [Net-(D101-K)] of Q101 on F.Cu
+    @(115.5000 mm, 182.7125 mm): Pad 1 [Net-(D101-K)] of R102 on F.Cu
 [unconnected_items]: Missing connection between items
     Local override; error
-    @(109.4500 mm, 173.4375 mm): Pad 2 [Net-(Q101-B)] of R101 on F.Cu
-    @(112.3000 mm, 177.2375 mm): Pad 1 [Net-(Q101-B)] of Q101 on F.Cu
+    @(109.4500 mm, 176.3625 mm): Pad 1 [Net-(Q101-B)] of R101 on F.Cu
+    @(112.3000 mm, 175.3625 mm): Pad 2 [Net-(Q101-B)] of Q101 on F.Cu
 [unconnected_items]: Missing connection between items
     Local override; error
-    @(142.5000 mm, 187.9875 mm): Pad 2 [Net-(U101-P4.0/AN0)] of R103 on F.Cu
+    @(113.2500 mm, 177.2375 mm): Pad 3 [Net-(Q101-C)] of Q101 on F.Cu
+    @(115.5000 mm, 179.7875 mm): Pad 2 [Net-(Q101-C)] of R102 on F.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(143.6000 mm, 185.2625 mm): Pad 1 [Net-(U101-P4.0/AN0)] of R104 on F.Cu
+    @(143.6500 mm, 187.7875 mm): Pad 2 [Net-(U101-P4.0/AN0)] of R103 on F.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(143.6500 mm, 187.7875 mm): Pad 2 [Net-(U101-P4.0/AN0)] of R103 on F.Cu
     @(167.3697 mm, 187.0883 mm): Pad 18 [Net-(U101-P4.0/AN0)] of U101 on F.Cu
 [unconnected_items]: Missing connection between items
     Local override; error
@@ -242,28 +239,24 @@
     @(148.8100 mm, 144.2000 mm): PTH pad 2 [RELAY] of J10
 [unconnected_items]: Missing connection between items
     Local override; error
-    @(115.5000 mm, 183.2625 mm): Pad 1 [VDD] of R102 on F.Cu
-    @(114.5000 mm, 146.3000 mm): PTH pad 1 [VDD] of P2
+    @(108.0000 mm, 181.5100 mm): PTH pad 2 [VDD] of D101
+    @(128.1000 mm, 186.8000 mm): PTH pad 1 [VDD] of J101
 [unconnected_items]: Missing connection between items
     Local override; error
-    @(128.1000 mm, 186.8000 mm): PTH pad 1 [VDD] of J101
+    @(108.0000 mm, 181.5100 mm): PTH pad 2 [VDD] of D101
+    @(124.0790 mm, 115.4840 mm): Zone [VDD] on B.Cu, priority 0
+[unconnected_items]: Missing connection between items
+    Local override; error
     @(129.0000 mm, 194.5000 mm): PTH pad 1 [VDD] of C102
-[unconnected_items]: Missing connection between items
-    Local override; error
     @(128.1000 mm, 186.8000 mm): PTH pad 1 [VDD] of J101
-    @(115.5000 mm, 183.2625 mm): Pad 1 [VDD] of R102 on F.Cu
 [unconnected_items]: Missing connection between items
     Local override; error
-    @(128.1000 mm, 186.8000 mm): PTH pad 1 [VDD] of J101
-    @(142.5000 mm, 184.0125 mm): Pad 1 [VDD] of R104 on F.Cu
-[unconnected_items]: Missing connection between items
-    Local override; error
-    @(142.5000 mm, 184.0125 mm): Pad 1 [VDD] of R104 on F.Cu
+    @(129.0000 mm, 194.5000 mm): PTH pad 1 [VDD] of C102
     @(163.9756 mm, 190.4824 mm): Pad 12 [VDD] of U101 on F.Cu
 [unconnected_items]: Missing connection between items
     Local override; error
+    @(163.9756 mm, 190.4824 mm): Pad 12 [VDD] of U101 on F.Cu
     @(171.0500 mm, 192.0000 mm): Pad 1 [VDD] of C101 on F.Cu
-    @(163.9756 mm, 190.4824 mm): Pad 12 [VDD] of U101 on F.Cu
 
 ** Found 0 Footprint errors **
 

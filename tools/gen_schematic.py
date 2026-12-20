@@ -422,7 +422,7 @@ S.label("BAT+", 196.85, 55.88)
 
 # --- C: board-to-board joint --------------------------------------------------------
 S.box(228.6, 22.86, 405.13, 86.36, "TO THE DISPLAY BOARD",
-      "J10: 7-pad right-angle solder joint. P1, P2: display-board tabs (P1 sits on V_RAW copper, P2 on VDD)")
+      "J10: 7-pin right-angle header to the display board. P1, P2: unfitted 3-pin footprints (P1 on V_RAW copper, P2 on VDD)")
 S.place("J10", 259.08, 55.88, fld=("R", 13.97, -7.62))
 for num, net, shape in [("2", "RELAY", "input"), ("3", "NTC_SENSE", "output"), ("4", "BUZZER", "input"), ("5", "HDR5", "bidirectional"), ("6", "HDR6", "bidirectional")]:
     x, y = S.P("J10", num)
@@ -498,7 +498,7 @@ S.label("V_RAW", 193.04, 129.54, "L")
 
 # --- F: temperature sensor input ---------------------------------------------------
 S.box(248.92, 93.98, 405.13, 180.34, "TEMPERATURE SENSOR INPUT",
-      "P3: probe on red/blue wires. R104 10k and R103 47k are on the display board (inferred)")
+      "P3: probe on red/blue wires. The R103/R104 divider into the ADC is on the display board")
 S.place("P3", 264.16, 124.46, mirror=True, fld=("C", 0, 7.62))
 S.place("R6", 281.94, 124.46, rot=90, fld=("C", 0, -7.62))
 S.place("JP1", 297.18, 124.46, fld=("C", 0, -7.62))
@@ -543,14 +543,13 @@ Dd.power("VDD", 172.72, 93.98)
 Dd.w(("U101", U_NUM["GND"]), (172.72, 152.4), (172.72, 157.48))
 Dd.power("GND", 172.72, 157.48)
 # NTC divider into the ADC
-Dd.place("R103", 165.1, 104.14, rot=90, fld=("C", 0, -7.62))
-Dd.place("R104", 152.4, 96.52, fld=("L", -2.54, -2.54))
-Dd.w(("R103", "2"), ("U101", U_NUM["ADC_NTC"]))
-Dd.w(("R103", "1"), (152.4, 104.14), ("R104", "2"))
-Dd.power("VDD", *Dd.P("R104", "1"))
-Dd.w((152.4, 104.14), (137.16, 104.14))
-Dd.glabel("NTC_SENSE", 137.16, 104.14, "L", "input")
-Dd.text("NTC divider: VDD - R104 - NTC_SENSE - probe - GND.\nR103 feeds the ADC pin.", 116.84, 83.82, 1.27)
+Dd.place("R103", 139.7, 104.14, rot=90, fld=("C", 0, -7.62))
+Dd.place("R104", 149.86, 107.95, fld=("R", 2.54, 0))
+Dd.w(("R103", "2"), (149.86, 104.14), ("U101", U_NUM["ADC_NTC"]))
+Dd.power("GND", *Dd.P("R104", "2"))
+Dd.w(("R103", "1"), (127.0, 104.14))
+Dd.glabel("NTC_SENSE", 127.0, 104.14, "L", "input")
+Dd.text("Probe divider: R103 from NTC_SENSE and R104 to GND\nmeet at the ADC pin (pads traced on photos 27, 28).", 116.84, 83.82, 1.27)
 # keys
 for i in range(4):
     x, y = Dd.P("U101", U_NUM[f"KEY{i + 1}"])
@@ -582,17 +581,17 @@ for net in ("RELAY", "BUZZER", "HDR5", "HDR6"):
     Dd.w((x, y), (233.68, y))
     Dd.glabel(net, 233.68, y, "R", "output" if net in ("RELAY", "BUZZER") else "bidirectional")
 # backlight
-Dd.place("R101", 259.08, 99.06, rot=90, fld=("C", 0, -7.62))
+Dd.place("R101", 259.08, 99.06, rot=270, fld=("C", 0, -7.62))
 Dd.place("Q101", 274.32, 99.06, fld=("R", 6.35, 2.54))
-Dd.place("D101", 276.86, 86.36, rot=90, fld=("R", 3.81, -2.54))
-Dd.place("R102", 276.86, 74.93, fld=("R", 2.54, -2.54))
-Dd.w(("U101", U_NUM["BL_CTRL"]), ("R101", "1"))
-Dd.w(("R101", "2"), ("Q101", "1"))
-Dd.power("GND", *Dd.P("Q101", "2"))
-Dd.w(("Q101", "3"), ("D101", "1"))
-Dd.w(("D101", "2"), ("R102", "2"))
-Dd.power("VDD", *Dd.P("R102", "1"))
-Dd.text("LCD BACKLIGHT (inferred)", 289.56, 71.12, 1.524, True)
+Dd.place("D101", 276.86, 74.93, rot=90, fld=("R", 3.81, -2.54))
+Dd.place("R102", 276.86, 86.36, fld=("R", 2.54, -2.54))
+Dd.w(("U101", U_NUM["BL_CTRL"]), ("R101", "2"))
+Dd.w(("R101", "1"), ("Q101", "2"))
+Dd.power("GND", *Dd.P("Q101", "1"))
+Dd.w(("Q101", "3"), ("R102", "2"))
+Dd.w(("R102", "1"), ("D101", "1"))
+Dd.power("VDD", *Dd.P("D101", "2"))
+Dd.text("LCD BACKLIGHT (traced on photo 27)", 289.56, 71.12, 1.524, True)
 # LCD
 Dd.place("DS101", 256.54, 134.62, fld=("R", 7.62, -17.78))
 for i in range(1, 16):
@@ -738,10 +737,10 @@ sheet_sym(S, 25.4, 50.8, 127.0, 38.1,
           "Mains in (P5, 110 VAC) and fan output (P4) switched by relay K1.\nTransformer T1 12 VAC, bridge BD1, V_RAW for the relay and buzzer,\n78L05 regulator U2, diode D4, VDD with a Ni-MH backup cell BT1.\nRelay driver Q3, buzzer driver Q4, temperature probe input P3.\n\n"
           "Traced from photo 9 (solder side) and photo 10 (component side).")
 sheet_sym(Dd, 177.8, 50.8, 127.0, 38.1,
-          "Microcontroller U101 (unmarked LQFP-44,\nprobably Sino Wealth SH79F3283), 15-pin segment LCD DS101,\nfour buttons (CLOCK SET, TEMP SET, UP, DOWN), ISP header J101\n(G K I O S V), NTC divider R104/R103, backlight Q101/D101.\n\n"
-          "Only the top side was photographed: all of its nets are inferred.")
+          "Microcontroller U101 (unmarked LQFP-44,\nprobably Sino Wealth SH79F3283), 15-pin segment LCD DS101,\nfour buttons (CLOCK SET, TEMP SET, UP, DOWN), ISP header J101\n(G K I O S V), probe divider R103/R104, backlight D101/R102/Q101.\n\n"
+          "Only the top side was photographed: nets not traced on photo 27 are inferred.")
 R.text("The boards are joined by J10, a 7-pad right-angle solder joint (silkscreen + R N B _ _ G),\n"
-       "and by the display board's two tabs (P1, P2). The signals between the sheets use global labels:\n"
+       "and stands on spacers; P1 and P2 are unfitted. The signals between the sheets use global labels:\n"
        "RELAY, BUZZER, NTC_SENSE, HDR5, HDR6, plus the VDD and GND power nets.", 25.4, 106.68, 1.524)
 R.text("HOW IT WORKS", 25.4, 125.73, 1.778, True)
 R.text("The MCU reads the probe through the NTC_SENSE divider and compares it with the set temperature.\n"

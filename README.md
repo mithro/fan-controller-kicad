@@ -54,9 +54,10 @@ two boards:
    the clock and settings through power cuts.
 3. The probe on P3 is fed from VDD through R6 and wire link JP1. C4 filters
    the signal, which goes to the display board as NTC_SENSE.
-4. On the display board, R104 and R103 bring NTC_SENSE to the
+4. On the display board, R103 and R104 divide NTC_SENSE down into the
    microcontroller's ADC. The microcontroller drives the LCD directly, reads
-   the four buttons, and switches the LCD backlight LED D101 through Q101.
+   the four buttons, and switches the LCD backlight through Q101: VDD feeds the
+   LED D101, then R102 (68 ohm), then Q101 to GND.
    CLOCK SET sets its clock, which probably runs from a 32.768 kHz crystal.
 5. When the probe reads above the set temperature, the microcontroller drives
    RELAY high. That turns on Q3 and the relay, which switches P5's live through
@@ -92,7 +93,7 @@ Pin 1 of each terminal is its square pad.
 
 | Ref | Wires | Pin 1 | Pin 2 | Use |
 |---|---|---|---|---|
-| P5 | black sheathed cable | MAINS_L | MAINS_N | 110 VAC mains in |
+| P5 | two grey wires | MAINS_L | MAINS_N | 110 VAC mains in |
 | P4 | brown and blue | MAINS_N | FAN_L_SW | Switched 110 VAC out to the fans |
 | P3 | red and blue | NTC_SENSE | GND | Temperature probe |
 
@@ -115,8 +116,9 @@ right-angle header. Pin 1 is the pad under "+", at the E3 end.
 | 6 | (none) | HDR6 | No track on the power board |
 | 7 | G | GND | Ground |
 
-The display board is also soldered into two tabs: P1 on V_RAW copper and P2 on
-VDD copper.
+P1 (on V_RAW copper) and P2 (on VDD copper) are unfitted 3-pin footprints on
+the power board: their holes are empty (photos 34, 35, 37). The display board
+sits on spacers, so J10 is the only electrical link between the boards.
 
 ### Programming header J101 (display board, not fitted)
 
@@ -196,10 +198,15 @@ The main ones, with the details in [docs/cross-check.md](docs/cross-check.md):
 - R6 is marked 101 (100 ohm), which is low for feeding an NTC probe. A meter
   reading of R6 and of the probe would settle it.
 - The display board's wiring: a photo of its underside would replace most of
-  the inferred nets. R103 and R104 in particular could not be placed exactly.
+  the inferred nets. C102's leads are hidden under its body, so its pads are
+  not placed.
 - The microcontroller: a photo of U101 from straight above in low-angle light
   might show a faint marking. The two photos of it disagree on its angle by a
   few degrees, so the PCB assumes 45°.
+- The tracks from U101 to the LCD pins are clear in photo 32 but not yet
+  traced, so which chip pin drives which LCD pin is still inferred. Photo 31
+  shows U101's pin-1 dot, which would fix the pin numbering.
+- The display board's C1 and C3 (photos 30, 31) are not yet in the PCB.
 - U2's type: a photo of its flat face.
 - Scale: a ruler beside the power board would firm up the board size.
 
@@ -207,6 +214,15 @@ The main ones, with the details in [docs/cross-check.md](docs/cross-check.md):
 
 If you have one of these units, please open an issue with meter readings or
 photos, especially of the display board's underside.
+
+## Fans
+
+The album also shows six types of fan: four Sunon 40 mm fans, a Y.S. Tech
+25 mm, a Delta 40 mm, a Jinyuda 120 mm 110 VAC fan, a Cooler Master 120 mm and
+a Jamicon 120 mm. [docs/fans.md](docs/fans.md) gives each one's label ratings,
+size, wiring, performance figures and where those figures come from, with a
+photo of each. Only the Jinyuda runs from 110 VAC, like this controller's fan
+output.
 
 ## Photo overlays
 
@@ -227,16 +243,21 @@ way to check the work against the real board.
 ## Photos
 
 The work is based on a 58-photo album of one unit, taken on 20 Dec 2026.
-Photo numbers in this repo are the album order. The album is not public; the
-photos used most are in `docs/photos/`:
+Photo numbers in this repo are the album order.
+[docs/photo-index.md](docs/photo-index.md) lists all 58 and what each was used
+for. The album is not public; the photos used most are in `docs/photos/`:
 
 | File | Shows |
 |---|---|
 | `photo-09-solder-side-straightened.png` | Power board, solder side, straightened to 12 px per mm |
 | `photo-10-component-side-straightened.png` | Power board, component side, straightened |
 | `photo-27-display-board.png`, `photo-28-display-board.png` | Display board, microcontroller end |
+| `photo-29-display-board.jpg` | Display board: R3 (473) and R4 (103) readable |
+| `photo-31-display-board-chip.jpg` | U101 from above, with its pin-1 dot, and the display board's C1 and C3 |
+| `photo-32-display-board-chip-and-lcd-pins.jpg` | U101 and the tracks from it to the LCD pins |
+| `photo-35-p1-unfitted.jpg` | P1's empty holes |
 | `photo-37-assembly.jpg` | Both boards in the case |
-| `photo-45-front-panel.jpg` | Front panel |
+| `photo-45-front-panel.jpg`, `photo-46-front-panel.jpg` | Front panel |
 
 ## Repository layout
 
@@ -253,6 +274,8 @@ photos used most are in `docs/photos/`:
 | `docs/netlist.md` | Every net and part, with how it was established |
 | `docs/cross-check.md` | PCB vs schematic vs photos, with the open questions |
 | `docs/trace-log.md` | How each connection was found, photo by photo |
+| `docs/fans.md`, `docs/fans/` | The fans in the album, with their specs and photos |
+| `docs/photo-index.md` | Every photo in the album and what it was used for |
 | `docs/related-work.md` | What was searched for online, and related projects |
 | `docs/erc.rpt`, `docs/drc.rpt`, `docs/fan-controller.net` | KiCad ERC and DRC reports and the exported netlist |
 | `tools/` | Python scripts that generate the schematic, PCB, overlays and images |
@@ -294,10 +317,18 @@ short a net.
 
 ## Changelog
 
+- **E, update** (21 Dec 2026): every album photo checked. P1 and P2 are unfitted
+  (their holes are empty), so J10 is the only link between the boards. R104
+  reads 103 (10k). P5's wires are grey. Added the fans page and the photo
+  index.
+
 - **E** (20 Dec 2026): the microcontroller is moved about 2 mm to where its
-  leads are in the photos, and the display board overlays are registered on
-  its leads. D101, Q101, R101 and R102 are placed and turned as photographed,
-  and R101 and R102 are 1206 parts.
+  leads are in the photos, and the display board overlays are mapped on more
+  points with a correction for lens distortion, so pads land on the
+  photographed leads. D101, Q101 and R101 to R104 are placed and turned as
+  photographed, and R101 to R104 are 1206 parts. The display board's
+  top-side copper corrects the backlight wiring (VDD, LED, R102, Q101, GND)
+  and makes R104 the lower leg of the probe divider.
 - **D** (20 Dec 2026): the power board's solder-side copper is traced from the
   photo as copper areas. The connections around BD1, R7, C1 and R6 are
   corrected, the wire link JP2 is added, and the photo overlays are added.

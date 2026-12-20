@@ -373,7 +373,7 @@ def fit(src, dst, what):
 # ---------------------------------------------------------------------------
 # board-level features on photo 10 (straightened, 12 px/mm), as mm on that image, matched to
 # pads in the component-side view (x = X - 100, y = Y - 100). Tall parts lean in the photo, so
-# only things at board level are used: wire-link ends, the tab pads and the corner screws.
+# only things at board level are used: wire-link ends, the P1/P2 pads and the corner screws.
 TOP_MATCH = [
     (("JP1", "2"), (24.4, 18.3)), (("JP1", "1"), (34.1, 18.3)),
     (("JP3", "2"), (31.6, 36.1)), (("JP3", "1"), (40.0, 36.1)),
@@ -431,7 +431,7 @@ def component_side():
     leg = legend_strip(img.width, "Power board, component side: photo 10 straightened, with the KiCad PCB on top", rows,
                        "This side carries the parts; all the copper tracks are on the solder side (see power-solder-side.png).\n"
                        "The three wire links are the only conductors here. The PCB is mapped onto the photo with board-level\n"
-                       f"points (wire-link ends, tab pads, corner screws): {mean:.1f} px mean, {worst:.1f} px worst at 20 px per mm.\n"
+                       f"points (wire-link ends, P1/P2 pads, corner screws): {mean:.1f} px mean, {worst:.1f} px worst at 20 px per mm.\n"
                        "Tall parts lean in the photo, so their pads sit under the parts, not under their tops.", size=16)
     return stack(img, leg)
 
@@ -448,13 +448,22 @@ DISP_MATCH = {
     "28": [(("J101", str(i + 1)), p) for i, p in enumerate([(270.2, 755.5), (301.7, 756.6), (328.8, 757.5), (356.0, 759.1), (385.1, 760.3), (411.9, 761.0)])]
           + [(("DS101", str(i + 1)), p) for i, p in enumerate([(425.4, 160.0), (427.6, 188.9), (428.4, 216.4), (427.7, 244.0), (428.2, 271.9), (428.4, 300.5), (430.5, 328.2), (431.3, 356.1), (430.4, 384.5), (432.2, 411.7), (431.4, 438.3), (433.1, 469.0), (431.3, 496.0), (432.0, 524.1), (435.5, 556.3)])],
 }
-# U101 corner leads on the rows that show, found by fitting the LQFP-44 lead pattern to the
-# photo (the chip's leads are board-level features, so they register the photo near the chip)
-for _w, _pts in {
-    "27": [(1, (252.5, 138.1)), (11, (188.8, 81.1)), (23, (266.2, 1.8)), (33, (328.4, 58.3)), (34, (330.3, 81.5)), (44, (276.8, 137.9))],
-    "28": [(1, (282.6, 469.5)), (11, (230.8, 417.4)), (23, (319.9, 325.3)), (33, (378.5, 377.0)), (34, (376.2, 402.6)), (44, (307.4, 468.0))],
-}.items():
-    DISP_MATCH[_w] += [(("U101", str(n)), xy) for n, xy in _pts]
+# U101 leads at the ends of the rows that show, picked by hand on the photos (pad centre taken
+# half a lead-foot outside the bright lead shoulder), and Q101's, R103's and R104's pads on photo 27. They pin
+# the mapping down around the chip, where J101 and the LCD pins alone leave it loose.
+DISP_EXTRA = {
+    "27": [(("U101", "1"), (254, 140)), (("U101", "8"), (211, 95)), (("U101", "25"), (289, 15)),
+           (("U101", "33"), (337, 61)), (("U101", "34"), (339, 77)), (("U101", "44"), (278, 140)),
+           (("Q101", "3"), (320, 562)), (("Q101", "1"), (349.5, 549.5)), (("Q101", "2"), (350, 572.5)),
+           (("R103", "1"), (188, 262)), (("R103", "2"), (218, 262)), (("R104", "1"), (245, 263)), (("R104", "2"), (276, 263))],
+    "28": [(("U101", "1"), (295, 468)), (("U101", "11"), (230, 407)), (("U101", "23"), (316, 315)),
+           (("U101", "33"), (381, 373)), (("U101", "34"), (381, 401)), (("U101", "44"), (317, 467))],
+}
+for _w, _pts in DISP_EXTRA.items():
+    DISP_MATCH[_w] += _pts
+
+
+MATCH_NOTE = {"27": "J101, LCD pins, screws, U101 leads, Q101, R103, R104", "28": "J101, LCD pins, U101 leads"}
 J101_PIN = {"1": "V", "2": "S", "3": "O", "4": "I", "5": "K", "6": "G"}
 
 
@@ -467,10 +476,22 @@ def display(which):
     src = [pads[key] for key, _ in DISP_MATCH[which]]
     dst = [(u * k, v * k) for _, (u, v) in DISP_MATCH[which]]
     h, mean, worst = fit(src, dst, f"photo {which}")
+    # The photos are close-ups with lens distortion and a slight bend in the board, so a plain
+    # homography leaves pads off by up to a pin spacing near the chip. A thin-plate-spline
+    # correction through the matched points takes up what the homography leaves.
+    from scipy.interpolate import RBFInterpolator
+    resid = np.array(dst) - np.array([apply(h, p) for p in src])
+    warp = RBFInterpolator(np.array(src), resid, kernel="thin_plate_spline", smoothing=1.0)
+
+    def M(p):
+        u, v = apply(h, p)
+        du, dv = warp(np.array([p]))[0]
+        return (u + du, v + dv)
+
     cv = Canvas(photo, k)
 
     def P(x, y):
-        return apply(h, (x - DX0, y - DY0))
+        return M((x - DX0, y - DY0))
 
     W, H = photo.size
 
@@ -478,7 +499,9 @@ def display(which):
         return -m < q[0] < W + m and -m < q[1] < H + m
 
     # board edge and the edge of the measured part
-    edge = [apply(h, p) for p in [(0, 0), (PD.DISP_W, 0), (PD.DISP_W, PD.DISP_H), (0, PD.DISP_H), (0, 0)]]
+    corners = [(0, 0), (PD.DISP_W, 0), (PD.DISP_W, PD.DISP_H), (0, PD.DISP_H), (0, 0)]
+    edge = [M((x0 + (x1 - x0) * t / 40, y0 + (y1 - y0) * t / 40))
+            for (x0, y0), (x1, y1) in zip(corners, corners[1:]) for t in range(41)]
     cv.dashed(edge, (255, 255, 255, 200), 2)
     shown = {}
     for p in G["pads"]:
@@ -500,11 +523,15 @@ def display(which):
                 txt = f"{J101_PIN[p['num']]}: {net}"
             elif ref == "DS101":
                 txt = f"LCD pin {p['num']}"
-            elif ref == "U101":
-                continue
+            elif ref == "U101" or ref.startswith("H"):
+                continue   # U101's pins are too close to label; mounting holes have no net
             else:
                 txt = net
-            cv.label(txt, ax, ay, colour(net), 15)
+            tries = None
+            if ref == "J101":   # alternate above and below so each label sits on its own hole
+                up = int(p["num"]) % 2
+                tries = [(0, -34 if up else 34), (0, -60 if up else 60)]
+            cv.label(txt, ax, ay, colour(net), 15, tries=tries)
     for ref, lst in shown.items():
         xs = [q[1][0] for q in lst]
         ys = [q[1][1] for q in lst]
@@ -518,8 +545,10 @@ def display(which):
                        "Labels on pads name the net of the track that leaves the pad. On this board the\n"
                        "tracks run on both sides and the far side was not photographed, so where they go\n"
                        "between the MCU and the pins is inferred from the SH79F3283 pinout, not traced.\n"
-                       f"Mapped with {len(src)} pad centres (J101, DS101, the screws and U101's corner leads):\n"
-                       f"{mean:.1f} px mean error, {worst:.1f} px worst. LCD pin numbering is inferred.", size=15)
+                       f"Mapped with {len(src)} points ({MATCH_NOTE[which]}):\n"
+                       f"a plain homography misses them by {mean:.1f} px on average ({worst:.1f} px worst); a spline\n"
+                       f"correction then passes through them, so pads between points can still be a little off.\n"
+                       "LCD pin numbering is inferred.", size=15)
     return stack(img, leg)
 
 
