@@ -79,7 +79,9 @@ answer the part-number read with all `0x00` or all `0xFF` [S5] **[CODE]**.
 
 LQFP-44 pin numbers are from datasheet table 4.1 [S2] **[DS]**. That the
 header is wired straight to these pins is **[INF]**: the display board's
-underside has not been photographed.
+underside can't be photographed, because the two boards are soldered
+together. On the top side, pins 27, 28 and 29 each run to a via (photo 28);
+pin 30 has no visible track.
 
 | J101 pin | Silkscreen | Signal | MCU pin | LQFP-44 pin | Direction (MCU side) |
 |---|---|---|---|---|---|
@@ -95,9 +97,10 @@ of about 30 kOhm; can be turned into an I/O pin by code option OP_RST), BUZ/P5.3
 is pin 11 [S2], [S3] **[DS]**.
 
 "When P1.0-1.3 used as debug interface, functions of P1.0-1.3 are blocked"
-[S3] **[DS]**. In normal use P1.0-P1.3 are also SEG1-SEG4 for the LCD. Whether
-this board uses them for the LCD is not known **[?]**; if it does, the LCD glass
-is a small capacitive load on the debug lines.
+[S3] **[DS]**. In normal use P1.0-P1.3 are also SEG1-SEG4 for the LCD. This
+board doesn't use them for the LCD: all 15 LCD lines are traced to COM1-8 and
+SEG12-18 (pins 19-26 and 38-44), so the debug lines carry no LCD load
+**[INF]** (traced on the top side; see the README).
 
 The datasheet advises isolating the six programming pins from the application
 circuit with jumpers while programming, because "the programming signals are
@@ -448,7 +451,8 @@ would be under GPL-3.0.
 
 ## 12. ESP32 port outline
 
-Nothing here has been built **[INF]**.
+Nothing here has been built **[INF]**. A schematic for one, with the wiring,
+power switching and safety checks, is in [esp32-adapter.md](esp32-adapter.md).
 
 ### Hardware
 
@@ -518,9 +522,8 @@ Nothing here has been built **[INF]**.
 ## 14. Open questions
 
 - Is U101 an SH79F3283? Read the JTAG ID and part number to settle it.
-- Is the header wired straight to P1.0-P1.3? Check with a meter or photograph
-  the display board's underside.
-- Are P1.0-P1.3 also driving LCD segments on this board?
+- Is the header wired straight to P1.0-P1.3? Check with a meter; the display
+  board's underside can't be photographed.
 - Does entry work at 3.3 V, or does the firmware's LVR setting need 5 V?
 - Is the firmware read-protected, and was a password set?
 - Can the protection record be read on a locked part?

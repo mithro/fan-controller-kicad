@@ -1,0 +1,15 @@
+ERC report (2026-12-20T23:33:29+0000, Encoding UTF8)
+Report includes: Errors, Warnings, Exclusions
+
+***** Sheet /
+[lib_symbol_mismatch]: Symbol '2N7002' doesn't match copy in library 'Transistor_FET'
+    ; warning
+    @(213.36 mm, 60.96 mm): Symbol Q2 [2N7002]
+[lib_symbol_mismatch]: Symbol 'BSS138' doesn't match copy in library 'Transistor_FET'
+    ; warning
+    @(101.60 mm, 205.74 mm): Symbol Q3 [BSS138]
+[lib_symbol_mismatch]: Symbol 'BSS138' doesn't match copy in library 'Transistor_FET'
+    ; warning
+    @(101.60 mm, 233.68 mm): Symbol Q4 [BSS138]
+
+ ** ERC messages: 3  Errors 0  Warnings 3

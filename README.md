@@ -202,6 +202,15 @@ the steps to read the flash. The datasheets for the identifiable parts are in
   SH68F881W.
 - These chips have a code-protection option that is often set. No open tool is
   known to get past it.
+- [docs/esp32-adapter.md](docs/esp32-adapter.md) has a schematic for an ESP32
+  adapter that switches the board's power, drives the debug port and adds a
+  level-shifted UART, with the wiring, safety checks and a plan for porting
+  the dumper to the ESP32. It has not been built.
+
+The chip's first UART (pins 35 and 36) is on two leads with no track to them,
+so a fly wire to each gives a serial port. The second UART and the SPI port
+share pins with the LCD. Talking to the controller over either needs new
+firmware, because the stock firmware very likely doesn't use them.
 
 To try it:
 
@@ -303,6 +312,7 @@ for. The album is not public; the photos used most are in `docs/photos/`:
 | `docs/sinowealth-debug-protocol.md` | The SH79F3283's debug and programming interface, and how to read its flash |
 | `docs/datasheets/` | Datasheets for the identifiable parts (with an English translation of the SH79F3283's), and links for the rest |
 | `docs/related-work.md` | What was searched for online, and related projects |
+| `docs/esp32-adapter.md`, `adapter/` | An ESP32 adapter for the debug header and the free UART (schematic only, not built) |
 | `docs/erc.rpt`, `docs/drc.rpt`, `docs/fan-controller.net` | KiCad ERC and DRC reports and the exported netlist |
 | `tools/` | Python scripts that generate the schematic, PCB, overlays and images |
 
@@ -343,6 +353,9 @@ short a net.
 
 ## Changelog
 
+- **F, adapter** (21 Dec 2026): an ESP32 adapter schematic for reading the
+  firmware, and the chip's serial pins mapped: EUART0 (pins 35 and 36) is free,
+  EUART1 and SPI share pins with the LCD.
 - **F** (21 Dec 2026): the 15 LCD tracks are traced on photos 31 and 32
   (COM1-8 and SEG12-18) and drawn on the PCB along the copper in photo 28,
   with the backlight, VDD, GND and probe tracks and 9 vias, checked twice by
