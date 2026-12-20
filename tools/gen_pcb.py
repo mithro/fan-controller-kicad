@@ -11,11 +11,14 @@ Outputs:
   fan-controller.pretty/     footprints drawn here from the measured pads
   fp-lib-table               points KiCad at fan-controller.pretty
 
-Copper is drawn only where it was followed in photo 9. Every other connection
-is left as a ratsnest line, so DRC lists it as unrouted on purpose.
+Solder-side copper comes from tools/photo_copper.json, traced from photo 9 by
+photo_trace.py. Joins the photo cannot show are short tracks in pcb_data.py.
+The display board's underside was not photographed, so its connections are
+left as ratsnest lines and DRC lists them as unrouted on purpose.
 
 Usage: python3 -I tools/gen_pcb.py <footprint-dir> <repo-dir>
 """
+import json
 import math
 import os
 import sys
@@ -376,28 +379,40 @@ gr("rect", "Cmts.User", dw(sx2, sy1 + 0.5), dw(PD.DISP_W - 0.5, sy2 - 0.5), widt
 text("Not photographed: outline length and these\npositions are placeholders", *dw(sx2 + 2, sy2 - 5), "Cmts.User", 1.0, just="left")
 text("DISPLAY BOARD (component side). Only the end shown in photos 27-28 is measured.\nUnderside not photographed: no copper drawn; ratsnest lines are the inferred connections.",
      DX0, DY0 + PD.DISP_H + 3, "Cmts.User", 1.2, just="left")
-text("POWER BOARD LF5390B (component-side view). Copper is on the solder side and drawn only where it was\nfollowed in photo 9; ratsnest lines are connections that were not followed (inferred). Size about +-5 %.",
+text("POWER BOARD LF5390B (component-side view). Solder-side copper traced from photo 9 (tools/photo_trace.py);\nratsnest lines are joins the photo does not show. Size about +-5 %.",
      PX0, PY0 + PD.BOARD_H + 3, "Cmts.User", 1.2, just="left")
 for s, x, y in PD.POWER_TEXT:
     text(s, *pw(x, y), "F.SilkS", 1.0)
 
 TRACKS = []
-for (a, b, via, wdt) in PD.POWER_TRACKS:
+for (a, b, via, wdt, _basis) in PD.POWER_TRACKS:
     na, nb = net_of(*a), net_of(*b)
     if na != nb or na is None:
         raise SystemExit(f"track {a}-{b} joins {na} and {nb}")
     pts = [PADPOS[a]] + [pw(*p) for p in via] + [PADPOS[b]]
     for (x1, y1), (x2, y2) in zip(pts, pts[1:]):
         TRACKS.append(f'(segment (start {f(x1)} {f(y1)}) (end {f(x2)} {f(y2)}) (width {f(wdt)}) (layer "B.Cu") (net {NETNUM[na]}) (uuid {q(nuid())}))')
+# wire links: the wire on the component side is drawn as an F.Cu track between the two pads
+for ref, d in PD.POWER.items():
+    if d["kind"] == "link":
+        na, nb = net_of(ref, "1"), net_of(ref, "2")
+        if na != nb:
+            raise SystemExit(f"wire link {ref} joins {na} and {nb}")
+        (x1, y1), (x2, y2) = PADPOS[(ref, "1")], PADPOS[(ref, "2")]
+        TRACKS.append(f'(segment (start {f(x1)} {f(y1)}) (end {f(x2)} {f(y2)}) (width 0.6) (layer "F.Cu") (net {NETNUM[na]}) (uuid {q(nuid())}))')
 ZONES = []
-for net, poly in PD.POWER_ZONES:
-    net = SHORT2NET.get(net, net)
+PHOTO_CU = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "photo_copper.json")))
+for k, z in enumerate(PHOTO_CU["zones"]):
+    net = SHORT2NET.get(z["net"], z["net"])
     if net not in NETNUM:
         raise SystemExit(f"zone net {net} not in the schematic netlist")
-    pts = " ".join(f"(xy {f(x)} {f(y)})" for x, y in (pw(*p) for p in poly))
-    ZONES.append(f'(zone (net {NETNUM[net]}) (net_name {q(net)}) (layer "B.Cu") (uuid {q(nuid())}) (hatch edge 0.5) '
-                 f'(connect_pads yes (clearance 0.4)) (min_thickness 0.25) (filled_areas_thickness no) '
-                 f'(fill yes (thermal_gap 0.4) (thermal_bridge_width 0.6)) (polygon (pts {pts})))')
+    pts = " ".join(f"(xy {f(x)} {f(y)})" for x, y in (pw(*p) for p in z["pts"]))
+    holes = "".join(" (polygon (pts " + " ".join(f"(xy {f(x)} {f(y)})" for x, y in (pw(*p) for p in h)) + "))"
+                    for h in z.get("holes", []))
+    pri = 0
+    ZONES.append(f'(zone (net {NETNUM[net]}) (net_name {q(net)}) (layer "B.Cu") (uuid {q(nuid())}) (hatch edge 0.5) (priority {pri}) '
+                 f'(connect_pads yes (clearance 0.15)) (min_thickness 0.2) (filled_areas_thickness no) '
+                 f'(fill yes (thermal_gap 0.3) (thermal_bridge_width 0.5) (island_removal_mode 1)) (polygon (pts {pts})){holes})')
 
 # ---------------------------------------------------------------------------
 # write
@@ -409,8 +424,8 @@ LAYERS = '''(layers (0 "F.Cu" signal) (2 "B.Cu" signal) (9 "F.Adhes" user "F.Adh
  (31 "F.CrtYd" user "F.Courtyard") (29 "B.CrtYd" user "B.Courtyard") (35 "F.Fab" user) (33 "B.Fab" user))'''
 hdr = ['(kicad_pcb (version 20241229) (generator "pcbnew") (generator_version "9.0")',
        '(general (thickness 1.6) (legacy_teardrops no))', '(paper "A3")',
-       '(title_block (title "LF5390B fan controller boards, as photographed") (date "2026-12-20") (rev "C") '
-       '(company "Tim \'mithro\' Ansell") (comment 1 "Pads measured on photos 9, 27 and 28. Copper drawn only where followed.") '
+       '(title_block (title "LF5390B fan controller boards, as photographed") (date "2026-12-20") (rev "D") '
+       '(company "Tim \'mithro\' Ansell") (comment 1 "Pads measured on photos 9, 27 and 28. Solder-side copper traced from photo 9.") '
        '(comment 2 "Reverse-engineered from photos; not measured with calipers or checked with a meter."))',
        LAYERS, '(setup (pad_to_mask_clearance 0) (allow_soldermask_bridges_in_footprints no) (tenting front back))',
        '(net 0 "")'] + [f'(net {NETNUM[n]} {q(n)})' for n in NETS]

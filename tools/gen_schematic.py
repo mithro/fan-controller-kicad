@@ -220,6 +220,9 @@ class Sheet:
         yy = y + fy
         for k, v, sz, it in lines:
             ej = f" (justify {just})" if just else ""
+            if k == "Value" and not show_value:
+                props.append(f'(property {q(k)} {q(v)} (at {f(x + fx)} {f(yy)} {fang}) (effects (font (size {sz} {sz})){ej} (hide yes)))')
+                continue
             props.append(f'(property {q(k)} {q(v)} (at {f(x + fx)} {f(yy)} {fang}) (effects (font (size {sz} {sz}){" (italic yes)" if it else ""}){ej}))')
             yy += G
         hidden = [("Footprint", FOOTPRINTS.get(ref, "")), ("Datasheet", ""), ("Silkscreen", p["silk"]), ("Source", p["source"]),
@@ -384,10 +387,12 @@ S.w(("T1", "4"), (88.9, 50.8), (88.9, 43.18), (99.06, 43.18), ("BD1", "3"))
 S.w(("T1", "3"), (88.9, 60.96), (88.9, 68.58), (99.06, 68.58), ("BD1", "4"))
 S.w(("BD1", "2"), (91.44, 55.88), (91.44, 58.42))
 S.power("GND", 91.44, 58.42)
-S.place("R7", 114.3, 55.88, rot=90, fld=("C", 0, 3.81))
-S.w(("BD1", "1"), ("R7", "1"))
-S.place("E3", 124.46, 63.5, fld=("R", 2.54, -1.27))
-S.w(("R7", "2"), (124.46, 55.88), ("E3", "1"))
+S.w(("BD1", "1"), (124.46, 55.88))
+S.place("R7", 114.3, 63.5, rot=180, fld=("R", 2.54, 0), show_value=False)
+S.w((114.3, 55.88), ("R7", "2"))
+S.power("GND", *S.P("R7", "1"))
+S.place("E3", 124.46, 63.5, fld=("R", 2.54, -1.27), show_value=False)
+S.w((124.46, 55.88), ("E3", "1"))
 S.power("GND", *S.P("E3", "2"))
 S.w((124.46, 55.88), (124.46, 45.72), (129.54, 45.72))
 S.flag(124.46, 45.72, net="V_RAW")
@@ -395,9 +400,10 @@ S.label("V_RAW", 129.54, 45.72)
 S.place("U2", 142.24, 55.88, fld=("C", 0, -10.16))
 S.w((124.46, 55.88), ("U2", "3"))
 S.power("GND", *S.P("U2", "2"))
-S.place("C1", 157.48, 63.5, fld=("R", 2.54, -1.27))
-S.w(("U2", "1"), (157.48, 55.88), ("C1", "1"))
+S.place("C1", 132.08, 63.5, fld=("R", 2.54, -1.27), show_value=False)
+S.w((132.08, 55.88), ("C1", "1"))
 S.power("GND", *S.P("C1", "2"))
+S.w(("U2", "1"), (157.48, 55.88))
 S.w((157.48, 55.88), (157.48, 50.8))
 S.power("+5V", 157.48, 50.8)
 S.place("D4", 167.64, 55.88, rot=180, fld=("C", 0, -7.62))
@@ -416,7 +422,7 @@ S.label("BAT+", 196.85, 55.88)
 
 # --- C: board-to-board joint --------------------------------------------------------
 S.box(228.6, 22.86, 405.13, 86.36, "TO THE DISPLAY BOARD",
-      "J10: 7-pad right-angle solder joint. P1, P2: display-board tabs. JP3: wire link")
+      "J10: 7-pad right-angle solder joint. P1, P2: display-board tabs (P1 sits on V_RAW copper, P2 on VDD)")
 S.place("J10", 259.08, 55.88, fld=("R", 13.97, -7.62))
 for num, net, shape in [("2", "RELAY", "input"), ("3", "NTC_SENSE", "output"), ("4", "BUZZER", "input"), ("5", "HDR5", "bidirectional"), ("6", "HDR6", "bidirectional")]:
     x, y = S.P("J10", num)
@@ -438,10 +444,11 @@ for ref, x in (("P1", 299.72), ("P2", 337.82)):
         S.w((ref, n), (jx, S.P(ref, n)[1]))
     S.w((jx, 53.34), (jx, 58.42))
     S.w((jx, 53.34), (jx, 45.72))
-    S.power("VDD", jx, 45.72)
-S.place("JP3", 375.92, 55.88, fld=("C", 0, -10.16))
-S.w(("JP3", "1"), (370.84, 60.96), (381.0, 60.96), ("JP3", "2"))
-S.text("JP3: the pads this link bridges\nwere not followed [unknown]", 365.76, 66.04, 1.27)
+    if ref == "P1":
+        S.w((jx, 45.72), (jx + 5.08, 45.72))
+        S.label("V_RAW", jx + 5.08, 45.72)
+    else:
+        S.power("VDD", jx, 45.72)
 
 # --- D: relay driver and fan output ------------------------------------------------
 S.box(15.24, 93.98, 152.4, 180.34, "RELAY DRIVER AND FAN OUTPUT",
@@ -456,9 +463,18 @@ S.w(("R4", "2"), ("Q3", "1"))
 S.power("GND", *S.P("Q3", "2"))
 S.w(("Q3", "3"), ("K1", "5"))
 S.w(("D5", "2"), (50.8, 144.78), (63.5, 144.78))
-S.w(("D5", "1"), (50.8, 116.84), (63.5, 116.84), ("K1", "2"))
-S.w((50.8, 116.84), (40.64, 116.84))
-S.label("V_RAW", 40.64, 116.84, "L")
+S.place("JP3", 57.15, 116.84, fld=("C", 0, -3.81))
+S.w(("D5", "1"), (50.8, 116.84), ("JP3", "1"))
+S.w(("JP3", "2"), (63.5, 116.84), ("K1", "2"))
+S.place("JP2", 35.56, 109.22, fld=("C", 0, -3.81))
+S.w(("JP2", "2"), (63.5, 109.22), (63.5, 116.84))
+S.w((63.5, 109.22), (71.12, 109.22))
+S.label("V_RAW", 71.12, 109.22)
+S.w((50.8, 116.84), (45.72, 116.84))
+S.label("V_RAW", 45.72, 116.84, "L")
+S.w(("JP2", "1"), (25.4, 109.22))
+S.label("V_RAW", 25.4, 109.22, "L")
+S.text("JP2, JP3: wire links on the\ncomponent side (photos 9, 10)", 20.32, 121.92, 1.27, just="left")
 S.w(("K1", "3"), (73.66, 142.24), (88.9, 142.24))
 S.label("MAINS_L", 88.9, 142.24)
 S.place("P4", 116.84, 114.3, fld=("R", 2.54, -3.81))
@@ -482,21 +498,24 @@ S.label("V_RAW", 193.04, 129.54, "L")
 
 # --- F: temperature sensor input ---------------------------------------------------
 S.box(248.92, 93.98, 405.13, 180.34, "TEMPERATURE SENSOR INPUT",
-      "P3: probe on red/blue wires (stated by Tim). Pull-up R104 10k and R103 47k are on the display board")
+      "P3: probe on red/blue wires (stated by Tim). R104 10k and R103 47k are on the display board (inferred)")
 S.place("P3", 264.16, 124.46, mirror=True, fld=("C", 0, 7.62))
 S.place("R6", 281.94, 124.46, rot=90, fld=("C", 0, -7.62))
 S.place("JP1", 297.18, 124.46, fld=("C", 0, -7.62))
-S.place("C4", 314.96, 132.08, fld=("R", 2.54, -1.27))
+S.place("C4", 299.72, 147.32, fld=("R", 2.54, -1.27))
 S.w(("P3", "1"), ("R6", "1"))
 S.w(("R6", "2"), ("JP1", "1"))
-S.w(("JP1", "2"), (314.96, 124.46), ("C4", "1"))
-S.power("GND", *S.P("C4", "2"))
-S.w((314.96, 124.46), (332.74, 124.46))
-S.glabel("NTC_SENSE", 332.74, 124.46, "R", "output")
+S.w((288.29, 124.46), (288.29, 116.84))
+S.power("VDD", 288.29, 116.84)
+S.w(("JP1", "2"), (314.96, 124.46), (314.96, 116.84))
+S.power("VDD", 314.96, 116.84)
+S.w((276.86, 124.46), (276.86, 139.7), (332.74, 139.7))
+S.glabel("NTC_SENSE", 332.74, 139.7, "R", "output")
+S.w((299.72, 139.7), ("C4", "1"))
 S.w(("P3", "2"), (274.32, 127.0), (274.32, 132.08))
 S.power("GND", 274.32, 132.08)
-S.label("NTC_A", 271.78, 124.46)
-S.text("Untraced: a track loops round the P3 sensor pad and\npasses under R6 (photo 9); where it goes was not\nfollowed. It may be J10 pad 5 or 6.", 254.0, 152.4, 1.27)
+S.power("GND", *S.P("C4", "2"))
+S.text("Traced on photo 9: R6 (marked 101, 100 ohm) feeds the probe from\nVDD through wire link JP1. That is low for a 10k NTC, so the\nmarking or the probe type may differ: check with a meter.\nA GND track loops round the P3 sensor pad and under R6.", 254.0, 162.56, 1.27, just="left")
 
 # --- notes ------------------------------------------------------------------------
 S.text("NOTES", 15.24, 189.23, 1.778, True)
@@ -695,7 +714,7 @@ def title_block(title, rev, comments):
 
 HEADER = ["(kicad_sch", "(version 20250114)", '(generator "eeschema")', '(generator_version "9.0")']
 for sh in SHEETS:
-    doc = HEADER + [f"(uuid {q(sh.uuid)})", '(paper "A3")', title_block(sh.title, "C", sh.comments),
+    doc = HEADER + [f"(uuid {q(sh.uuid)})", '(paper "A3")', title_block(sh.title, "D", sh.comments),
                     "(lib_symbols", *lib_block(sh.used), ")", *sh.final, "(embedded_fonts no)", ")"]
     open(os.path.join(OUT, sh.fname), "w").write("\n".join(doc) + "\n")
 
@@ -732,7 +751,7 @@ R.text("LEGEND", 25.4, 148.59, 1.778, True)
 R.text(LEGEND + "\nSee README.md for the MCU identification, the header pin tables and the photos that would settle open questions.",
        25.4, 152.4, 1.524)
 root = HEADER + [f"(uuid {q(ROOT_UUID)})", '(paper "A3")',
-                 title_block("LF5390B fan controller: overview", "C",
+                 title_block("LF5390B fan controller: overview", "D",
                              ["Sheet 2: power board. Sheet 3: display board.", TB_COMMON]),
                  "(lib_symbols)", *R.body, '(sheet_instances (path "/" (page "1")))', "(embedded_fonts no)", ")"]
 open(os.path.join(OUT, PROJECT + ".kicad_sch"), "w").write("\n".join(root) + "\n")

@@ -11,25 +11,20 @@ NETS = {
     "FAN_L_SW": ("Traced", "P4 pin 2 to K1 COM (the pin inside the routed isolation slot), photo 9."),
     "AC1": ("Traced", "T1 secondary pin, soldered together with one BD1 AC lead, photo 9 (BD1 sits on the two secondary pins)."),
     "AC2": ("Traced", "T1 secondary pin, soldered together with the other BD1 AC lead, photo 9."),
-    "BR_P": ("Inferred", "BD1 DC lead next to the small resistor R7; which DC lead is + was not read."),
-    "V_RAW": ("Inferred", "Unregulated DC rail (about 12-16 V from a 12 VAC secondary). K1 coil, D5 cathode, E3, U2 input, buzzer. Coil-pin track seen in photo 9; joining to E3/U2 not followed."),
-    "+5V": ("Inferred", "U2 output. U2 top lead to D4 traced in photo 9; that this lead is the 78L05 output is inferred."),
-    "VDD": ("Partly traced", "E5 +, PR, P2 tab traced (photo 9, right edge). D4 cathode, header pin '+', P1 tab and the display-board supply are inferred."),
+    "V_RAW": ("Traced", "Unregulated DC rail (about 12-16 V from a 12 VAC secondary). Photo 9: BD1 + lead, R7, E3 + and the P1 tab share the copper area at the bottom-left corner; a strip runs on to C1 and the U2 input; wire link JP2 takes it to K1 coil pin 2, and wire link JP3 on to D5 and the buzzer + pad (that last join is a narrow neck, probable)."),
+    "+5V": ("Traced", "U2 output lead to D4 anode, photo 9. That this lead is the 78L05 output is inferred from the TO-92 pinout."),
+    "VDD": ("Traced", "Photo 9: D4 cathode, J10 pad +, a band along the bottom edge, the copper area with E5 +, R1 and the P2 tab, and on up the right side to wire link JP1, whose other end feeds R6. The display-board side is inferred."),
     "BAT+": ("Partly traced", "Battery + pad sits on a short copper stub towards PR (photo 9). The PR end of the stub is under the solder mask edge."),
-    "GND": ("Partly traced", "C4, battery -, E5, P3 pin 2 on the wide copper frame around the right edge of photo 9. Q3/Q4 emitters, U2 middle lead (via C1), header G inferred."),
+    "GND": ("Traced", "Photo 9: the wide frame (P3 pin 2, C4, battery -, E5 -, Q4 emitter, J10 G) and a track that loops round the P3 sensor pad, passes under R6, round the buzzer, to the Q3 emitter, under R4 and D4 to U2's middle lead, C1 and E3 -. BD1 - and R7 join it at a silkscreen edge (probable). The battery - pad is under glue."),
     "RLY_DRV": ("Traced", "K1 coil pin (next to the slot), D5 one end, Q3 collector, photo 9."),
     "Q3_B": ("Traced", "Q3 base to R4, photo 9."),
-    "RELAY": ("Inferred", "Header pin R to R4. The track from header pad 2 runs towards R4 in photo 9 but its end was not resolved."),
+    "RELAY": ("Traced", "J10 pad R to R4, photo 9."),
     "Q4_B": ("Traced", "R5 to Q4 base, photo 9."),
     "BUZZER": ("Traced", "Header pin B (pad 4) to R5, photo 9."),
     "BUZ_N": ("Traced", "Q4 collector to buzzer pad, photo 9."),
-    "NTC_A": ("Traced", "P3 pin 1 (sensor) to R6, photo 9."),
-    "NTC_J1": ("Traced", "R6 to one pad of wire link J1, photo 9."),
-    "NTC_SENSE": ("Partly traced", "Other pad of wire link J1 to C4, photo 9. On to header pin N inferred."),
-    "HDR5": ("Inferred", "Unlabelled header pad 5. Its track runs towards the battery/E5 side (photo 9); end not followed."),
-    "HDR6": ("Inferred", "Unlabelled header pad 6. Its track runs towards the battery/E5 side (photo 9); end not followed."),
-    "J3_LINK": ("Unknown", "Wire link J3 near the buzzer; the pads it bridges were not followed."),
-    "LOOP_P3": ("Unknown", "Track that loops around the P3 sensor pad and passes under R6 (photo 9); destination not followed. Probably one of the unlabelled header pads."),
+    "NTC_SENSE": ("Traced", "P3 pin 1 (probe), R6, C4 and a track round the buzzer to J10 pad N, photo 9."),
+    "HDR5": ("Inferred", "Unlabelled J10 pad 5. No track leaves it on the solder side (photo 9); it may be unused."),
+    "HDR6": ("Inferred", "Unlabelled J10 pad 6. No track leaves it on the solder side (photo 9); it may be unused."),
     # display board
     "ADC_NTC": ("Inferred", "Display board: R103 (silkscreen R3, 47k) to IC1. Display-board underside not photographed."),
     "ISP_K": ("Inferred", "Programming header K to IC1."),
@@ -77,20 +72,21 @@ part("P4", "Connector", "Screw_Terminal_01x02", 215.9, 66.04, "FAN OUT 110VAC",
 
 # --- Low-voltage supply -----------------------------------------------------
 part("BD1", "Device", "D_Bridge_+-AA", 50.8, 132.08, "MB10F?",
-     {"3": "AC1", "4": "AC2", "1": "BR_P", "2": "GND"}, "Read (label, marking low confidence); AC leads traced",
-     photos="9", notes="4-lead SMD bridge soldered straight onto the transformer secondary pins. Which DC lead is + was not read.")
+     {"3": "AC1", "4": "AC2", "1": "V_RAW", "2": "GND"}, "Read (label, marking low confidence); all four leads traced",
+     photos="9", notes="4-lead SMD bridge soldered straight onto the transformer secondary pins. The DC lead on the big copper area with E3 + is taken as +; the other goes to R7 and GND.")
 part("R7", "Device", "R", 83.82, 127.0, "not read",
-     {"1": "BR_P", "2": "V_RAW"}, "Read (part present); silkscreen and value not read; connection inferred",
-     silk="not read (label near BD1)", photos="9", notes="SMD resistor right below BD1, pad touching a BD1 DC lead. Could be a current limiter or a 0 ohm link.")
+     {"1": "GND", "2": "V_RAW"}, "Read (part present); value not read; V_RAW end traced, GND end probable",
+     silk="not read (faint label below the part)", photos="9", notes="SMD resistor right below BD1. One pad sits on the V_RAW copper area, the other next to BD1's - lead, so it reads as a bleeder across V_RAW.")
 part("E3", "Device", "C_Polarized", 106.68, 137.16, "not read",
      {"1": "V_RAW", "2": "GND"}, "Read (label); value and nets inferred", photos="10, 18", notes="Radial electrolytic next to the transformer. Bulk reservoir capacitor (inferred).")
 part("U2", "Regulator_Linear", "MC78L05_TO92", 134.62, 129.54, "78L05?",
      {"3": "V_RAW", "2": "GND", "1": "+5V"}, "Read (label, TO-92); type inferred",
      photos="9, 10, 14, 18", notes="Three leads in a row on photo 9. Middle lead shares copper with C1; top lead traced to D4.")
 part("C1", "Device", "C", 160.02, 137.16, "not read",
-     {"1": "+5V", "2": "GND"}, "Read (label); C1 to U2 middle lead traced; other end inferred", photos="9")
+     {"1": "V_RAW", "2": "GND"}, "Read (label); both ends traced", photos="9",
+     notes="Sits on the regulator input: one pad on the E3 + / U2 input strip, the other on U2's middle lead.")
 part("D4", "Device", "D", 182.88, 129.54, "SMD diode",
-     {"2": "+5V", "1": "VDD"}, "Read (label); anode end traced to U2; direction inferred",
+     {"2": "+5V", "1": "VDD"}, "Read (label); both ends traced; direction inferred",
      photos="9", notes="Separates the regulator from the battery-backed VDD rail (inferred).")
 part("E5", "Device", "C_Polarized", 205.74, 137.16, "not read",
      {"1": "VDD", "2": "GND"}, "Read (label); both legs traced", photos="9, 10")
@@ -120,31 +116,35 @@ part("R5", "Device", "R", 139.7, 198.12, "5k (502)",
 
 # --- Temperature sensor input -----------------------------------------------
 part("P3", "Connector", "Screw_Terminal_01x02", 210.82, 182.88, "TEMP SENSOR",
-     {"1": "NTC_A", "2": "GND"}, "Read (terminal); use stated by Tim; pins traced",
+     {"1": "NTC_SENSE", "2": "GND"}, "Read (terminal); use stated by Tim; pins traced",
      photos="9, 10, 11, 12", notes="Red and blue crimped wires to the temperature probe (Tim). Probe type not seen; a 10k NTC is the usual part (inferred).")
 part("R6", "Device", "R", 233.68, 187.96, "100R (101)",
-     {"1": "NTC_A", "2": "NTC_J1"}, "Read (marking 101); both ends traced", photos="9")
+     {"1": "NTC_SENSE", "2": "VDD"}, "Read (marking 101); both ends traced", photos="9",
+     notes="Feeds the probe from VDD through wire link JP1. 100 ohm is low for a 10k NTC; the marking or the probe type may differ (check with a meter).")
 part("JP1", "Jumper", "Jumper_2_Bridged", 256.54, 182.88, "wire link",
-     {"1": "NTC_J1", "2": "NTC_SENSE"}, "Read (wire link on top side); both pads traced",
-     silk="J1", photos="9, 10", notes="Carries NTC_SENSE over the track that loops round P3.")
+     {"1": "VDD", "2": "VDD"}, "Read (wire link on top side); both pads traced",
+     silk="J1", photos="9, 10", notes="Takes VDD over the GND and sense tracks to R6.")
 part("C4", "Device", "C", 279.4, 193.04, "not read",
      {"1": "NTC_SENSE", "2": "GND"}, "Read (label); both ends traced", photos="9")
 
 # --- Board-to-board joint and other pads --------------------------------------
 part("J10", "Connector_Generic", "Conn_01x07", 325.12, 76.2, "+ R N B _ _ G",
      {"1": "VDD", "2": "RELAY", "3": "NTC_SENSE", "4": "BUZZER", "5": "HDR5", "6": "HDR6", "7": "GND"},
-     "Read (7 pads, labels + R N B G); pad 4 traced to R5; others inferred",
+     "Read (7 pads, labels + R N B G); pads +, R, N, B, G traced; 5 and 6 have no track",
      silk="+ R N B G", photos="9, 10, 14",
      notes="Right-angle solder joint between the power board edge and the display board, 7 pads. Pads 5 and 6 have no label.")
 part("P1", "Connector_Generic", "Conn_01x03", 325.12, 116.84, "display tab",
-     {"1": "VDD", "2": "VDD", "3": "VDD"}, "Read (label); net inferred",
-     photos="9, 10, 16, 17", notes="Display board tab soldered here (photo 9 corner). Net inferred from the copper around it.")
+     {"1": "V_RAW", "2": "V_RAW", "3": "V_RAW"}, "Read (label); sits on the V_RAW copper area",
+     photos="9, 10, 16, 17", notes="Display board tab soldered here (photo 9 corner). The copper round it is V_RAW; whether the tab carries current or only holds the board is not known.")
 part("P2", "Connector_Generic", "Conn_01x03", 325.12, 139.7, "display tab",
      {"1": "VDD", "2": "VDD", "3": "VDD"}, "Read (label); copper traced to E5 and PR",
      photos="9, 10, 22", notes="Display board tab soldered here (photo 9 corner).")
 part("JP3", "Jumper", "Jumper_2_Bridged", 322.58, 165.1, "wire link",
-     {"1": "J3_LINK", "2": "J3_LINK"}, "Read (wire link); pads not followed",
-     silk="J3 (read upside down)", photos="10")
+     {"1": "V_RAW", "2": "V_RAW"}, "Read (wire link); both pads traced",
+     silk="J3 (read upside down)", photos="9, 10", notes="Carries V_RAW from the K1 coil feed to D5 and the buzzer.")
+part("JP2", "Jumper", "Jumper_2_Bridged", 322.58, 177.8, "wire link",
+     {"1": "V_RAW", "2": "V_RAW"}, "Read (wire link beside U2); both pads traced",
+     silk="not read", photos="9, 10", notes="Vertical wire next to U2 on the component side. Joins the U2 input / E3 + land to the K1 coil feed.")
 # --- Display board ------------------------------------------------------------
 DB = "Display board"
 # U101 pin numbers follow the SH79F3283 LQFP-44 pinout (datasheet table 4.1). VDD, VSS, the four

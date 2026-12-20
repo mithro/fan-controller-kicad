@@ -1,8 +1,11 @@
-# Three-way cross-check: PCB, schematic and photos (2026-12-20)
+# Cross-check: PCB, schematic and photos
 
-The PCB (`fan-controller.kicad_pcb`) was built from pad positions measured on
-the photos (`tools/pcb_data.py`), with every pad's net taken from the
-schematic. It was then checked three ways.
+Revision D, 20 Dec 2026.
+
+The PCB (`fan-controller.kicad_pcb`) is built from pad positions measured on
+the photos (`tools/pcb_data.py`) and, on the power board's solder side, from
+the copper traced in photo 9 (`tools/photo_trace.py`). Every pad's net comes
+from the schematic. The three are then checked against each other.
 
 Photo numbers are the album order, oldest first. Solder-side coordinates
 (xb, yb) are millimetres on photo 9 straightened to 88 x 52 mm, origin at its
@@ -12,79 +15,94 @@ top-left corner.
 
 | Check | Result |
 |---|---|
-| KiCad schematic parity (`kicad-cli pcb drc --schematic-parity`) | 0 issues: every symbol has its footprint and every pad's net matches |
-| Copper DRC (clearance, shorts, track crossings, edge clearance) | 0 errors |
-| Unconnected items | 75, on purpose: copper is drawn only where it was followed in a photo |
-| Silkscreen | 5 warnings: the relay outline crosses the routed isolation slot (as on the real board), one text overlap |
+| Schematic parity (`kicad-cli pcb drc --schematic-parity`) | 0 issues |
+| Copper DRC (clearance, shorts, edge clearance) | 0 errors |
+| Unconnected items | 57: 50 on the display board and 7 between the boards. The power board has none |
+| Courtyards | U101 and the LCD pin row DS101 overlap, as they do on the real board (photo 28) |
+| Silkscreen | 5 warnings where the relay outline crosses the routed isolation slot (as on the real board), 1 text overlap |
 
-The 75 unconnected items are: 16 power-board connections that were not
-followed in photo 9 (mostly GND, VDD and V_RAW), and 59 on the display board,
-whose underside was never photographed. The signals between the boards
-(RELAY, BUZZER, NTC_SENSE, HDR5, HDR6, VDD, GND) are counted too, because the
-two boards are separate outlines in the file; on the real unit they are
-joined by the 7-pad joint J10 and the tabs P1 and P2.
+The display board's underside was never photographed, so its connections are
+ratsnest lines. The 7 between the boards (RELAY, BUZZER, NTC_SENSE, HDR5,
+HDR6, VDD, GND) count because the two boards are separate outlines in the
+file; on the unit they are joined by the 7-pad joint J10 and the tab P2.
 
-KiCad's "footprint differs from library" check is switched off in the project
-file: the solder-side parts are stored mirrored, and KiCad's library copy of a
+KiCad's "footprint differs from library" check is off in the project file:
+the solder-side parts are stored mirrored, and KiCad's library copy of a
 flipped part never compares equal.
 
 ## 2. PCB against photos
 
-Images (same scale side by side, and overlaid):
+The overlays in [`overlay/`](overlay/) put the PCB on the photos and name
+every copper area and part:
 
-- `compare/power-solder-side.png`, `compare/power-solder-side-overlay.png` (photo 9)
-- `compare/power-component-side.png`, `compare/power-component-side-overlay.png` (photo 10)
-- `compare/display-component-side.png` against `compare/display-photos-27-28.png`
+| Image | What it shows |
+|---|---|
+| `power-solder-side.png` and `-zoom-1` to `-4` | Photo 9: every copper area named by net, KiCad pads, hidden joins |
+| `power-component-side.png` | Photo 10: parts, terminals with their nets, the three wire links |
+| `display-photo-27.png`, `display-photo-28.png` | The display board's MCU end: pads named by net, parts |
 
 Scale: the power board measures 88 x 52 mm from the relay's 12 mm coil-pin
 spacing, the 5 mm terminal pitch, the 2.54 mm joint pitch and the buzzer's
-pins, which agree to about 5 %. All pads land on the photographed pads within
-about 0.5 mm except where listed.
+pins, which agree to about 5 %. On photo 9 the PCB copper is the traced copper,
+so it matches by construction. Photo 10 and the display photos are mapped with
+a homography fitted to board-level points; the fit errors are printed on each
+image (about 1 mm on photo 10, under 0.5 mm on photo 28).
 
-### Differences found and fixed
+### Solder-side copper
 
-| What | Found | Fix |
-|---|---|---|
-| Relay K1 coil pins | In the SRD footprint the coil pin in line with the NO contact is pin 2. That pin is the one traced to the U2/E3 side (V_RAW); the one by Q3 is pin 5. Revision B had them the other way round | Schematic: pin 2 = V_RAW, pin 5 = RLY_DRV. The coil isn't polarised, so the circuit is unchanged |
-| R4, R5, R7, C1 size | Pad spacing 3.3 to 4.2 mm: these are 1206 parts, not 0805 | Footprints changed to 1206 |
-| Transformer pins | Four pins on a 16 x 20.5 mm rectangle. The big solder blob beside BD1 is BD1's AC lead on the AC1 copper, not a fifth pin | Confirmed; footprint drawn with four pins |
-| P1, P2, J10 pin 1 | Photo 10's silkscreen puts P2 at the backup-cell end and J10's "+" pad at the E3 end | Confirmed; drawn that way |
-| MCU orientation | U101 sits at 45 degrees (photo 28) | Drawn at 45 degrees |
-| U101 pin numbers | Symbol pins had function names only | Numbered by the SH79F3283 LQFP-44 pinout (see README) |
+`tools/photo_trace.py` finds the copper in photo 9 by colour (copper under
+the green mask shows lighter than bare board), splits it into separate
+areas, and names each area from a seed point checked by eye on zoomed crops.
+Each area becomes a KiCad zone. Joins the photo can't show are listed in the
+script and drawn dashed in the overlays:
 
-### Differences left as they are
+- copper running under a part's body, between its pads: R6, R4 and D4 (GND)
+- copper hidden under pads and their silkscreen outlines: between R6/C4 and the sense track
+- narrow necks the colour threshold breaks: the sense track at the buzzer, JP3 to the buzzer + pad, BD1's AC lead to T1
+- pads that touch directly: Q3 base to R4, R5 to Q4 base
+- one solder blob over two pads: U2's input and JP2
 
-| What | Detail |
-|---|---|
-| Q4 pad fit | Worst pad 1.1 mm off a SOT-23: pad 3 is further from pads 1 and 2 than SOT-23 allows. Possibly a SOT-23 with long leads, or the solder hides the pad edge |
-| Q3 and R4 fit | 0.75 mm and 0.64 mm worst pad error |
-| Board size | About +-5 % (from part spacings, no ruler in the photos). Top-left mounting hole is hidden under the bracket screw and placed by symmetry |
-| Unexplained hole | A through-hole pad at solder-side (41.3, 30.4) mm beside U2 belongs to no part in the schematic; not drawn |
-| Thin tracks | Photo 9 shows thin tracks round the joint, the buzzer and the sensor area that were not followed; they stay as ratsnest lines |
+The battery - pad is under blue glue; its copper is drawn hatched as hidden.
 
-## 3. Schematic against photos (open questions)
+### Changes in revision D
 
-These are places where the photos and the schematic don't agree, or where
-the photos can't decide. A meter on the real board would settle 1 to 3.
+Tracing the copper as areas settled the earlier open questions and corrected
+four connections:
 
-1. **Large copper area at P1.** On the solder side (bottom-left of photo 9) one
-   copper area appears to hold the P1 tab, one of BD1's DC leads, R7's lower
-   pad and one E3 lead. The schematic puts these on VDD, GND, V_RAW and V_RAW,
-   so they can't all be right. Check continuity between P1, BD1's leads, R7
-   and E3.
-2. **D5 and J3.** D5's cathode track appears to run to one of J3's pads, so J3
-   may carry V_RAW across other tracks. The schematic still treats J3 as
-   unknown.
-3. **E3.** The trace log has one E3 lead on the copper of J10 pad 1 ("+"); the
-   schematic has E3 on V_RAW as the bridge's reservoir capacitor.
-4. **"Q1" by the transformer.** Printed on the component side, but no
+| What | Revision C | Photo 9 shows | Now |
+|---|---|---|---|
+| Bridge BD1 | + lead to R7, R7 in series to V_RAW | One DC lead sits on the big copper area with E3 + and R7's other pad; the other DC lead goes to R7 and on to GND | BD1 + straight onto V_RAW; R7 is across V_RAW and GND (a bleeder) |
+| C1 | On the 78L05 output (+5V) | One pad on the E3 + / U2 input strip, the other on U2's middle lead | Input capacitor (V_RAW) |
+| Sensor input | P3 - R6 - wire link J1 - C4 / sense | P3 pin 1, R6 and C4 share the sense track to J10 pad N; R6's other end goes through J1 to VDD | R6 (marked 101) feeds the probe from VDD; NTC_A and NTC_J1 are gone |
+| Relay coil feed | K1 pin 2 on V_RAW, J3 unknown | K1 pin 2's track ends at a second wire link beside U2 (now JP2) that lands on U2's input; J3 carries the same feed on to D5 and the buzzer + pad | JP2 and JP3 added on V_RAW |
+| Tab P1 | VDD | Sits on the V_RAW copper area | V_RAW |
+| J10 pads 5 and 6 | "track runs towards the battery" | No track leaves either pad; the B track passes just above them | Unused on this side |
+| MCU position | (61.2, 13.1) | Body centre mapped from photo 28 | (62.5, 12.0) |
+
+The track that looped round P3's sensor pad and under R6 is GND: it runs on
+round the buzzer to Q3's emitter, under R4 and D4, to U2's middle lead.
+
+## 3. Open questions
+
+A meter on the real board would settle 1 and 2.
+
+1. **R6 is 100 ohm.** Its marking reads 101, and it is the only thing between
+   VDD and the probe on the power board. That is low for a 10k NTC. Either the
+   marking is misread, the probe isn't an NTC, or the display board's
+   resistors (R104, R103) do more than the schematic assumes. Measure R6 and
+   the probe.
+2. **Probable joins.** BD1's - lead and E3's - track reach R7 only up to R7's
+   silkscreen outline, and the buzzer + pad joins the JP3 copper at a narrow
+   neck. Both are drawn as joined (marked ? in the overlays).
+3. **"Q1" by the transformer.** Printed on the component side, but no
    transistor is fitted there.
-5. **Display board.** Only the component side near the MCU end was
-   photographed, at an angle. Positions beyond photos 27 and 28 (the far end,
-   C101 and the four buttons) are placeholders, and none of its copper is
-   known. Which MCU port drives the relay, backlight, keys, ADC and J10 pads 5
-   and 6 is a placeholder too.
+4. **The round footprint D101** on the display board has the half-shaded
+   marking often used for capacitors and no part on this side. It may be the
+   backlight LED fitted from the LCD side, or an unfitted part.
+5. **Display board.** Only the MCU end of the component side was
+   photographed, at an angle. The far end, C101 and the four buttons are
+   placeholders, none of its copper is known, and which MCU port drives the
+   relay, backlight, keys, ADC and J10 pads 5 and 6 is a placeholder.
 
-Photos that would settle the rest: the display board's underside; photo 9
-retaken straight on and sharp around BD1, E3 and the joint; and a ruler next
-to the power board for scale.
+Photos that would settle the rest: the display board's underside, and a ruler
+next to the power board for scale.

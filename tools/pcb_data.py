@@ -37,7 +37,7 @@ POWER = {
     "K1": dict(kind="lib", lib="Relay_SPST_SANYOU_SRD_Series_Form_A", side="F",
                pads={"1": (43.8, 25.7), "2": (37.9, 23.6), "5": (49.6, 23.6), "3": (38.25, 11.75)}),
     "BD1": dict(kind="smd4", side="B",
-                pads={"3": (19.6, 34.2), "4": (23.4, 34.2), "2": (19.8, 40.6), "1": (22.7, 40.6)}),
+                pads={"3": (19.6, 34.2), "4": (23.4, 34.2), "1": (19.8, 40.6), "2": (22.7, 40.6)}),
     "R7": dict(kind="lib", lib="R_1206_3216Metric", side="B", pads={"1": (25.0, 40.8), "2": (25.0, 44.6)}),
     "E3": dict(kind="radial", side="F", pads={"1": (31.25, 43.1), "2": (29.2, 40.5)}, dia=8.0),
     "U2": dict(kind="to92", side="F", pads={"1": (39.1, 33.1), "2": (39.0, 35.4), "3": (38.9, 37.5)}),
@@ -47,6 +47,7 @@ POWER = {
     "Q3": dict(kind="lib", lib="SOT-23", side="B", pads={"3": (52.0, 29.0), "1": (51.0, 32.0), "2": (52.95, 32.0)}),
     "R4": dict(kind="lib", lib="R_1206_3216Metric", side="B", pads={"2": (49.05, 34.4), "1": (49.05, 38.6)}),
     "JP3": dict(kind="link", side="F", pads={"1": (47.1, 32.6), "2": (55.0, 32.6)}),
+    "JP2": dict(kind="link", side="F", pads={"1": (41.3, 30.4), "2": (41.5, 37.6)}),
     "BZ1": dict(kind="buzzer", side="F", pads={"1": (58.7, 34.4), "2": (63.5, 39.2)}, dia=12.0),
     "Q4": dict(kind="lib", lib="SOT-23", side="B", pads={"1": (59.7, 42.3), "2": (59.7, 44.2), "3": (63.25, 43.25)}),
     "R5": dict(kind="lib", lib="R_1206_3216Metric", side="B", pads={"1": (54.7, 41.9), "2": (58.0, 41.9)}),
@@ -66,36 +67,17 @@ POWER_HOLES = [(3.0, 3.0, "inferred: hidden under the bracket screw"), (84.9, 4.
 RELAY_SLOT = [(40.0, 21.2), (41.0, 21.2), (41.0, 27.6), (46.7, 27.6), (46.7, 21.2), (47.7, 21.2),
               (47.7, 28.4), (40.0, 28.4)]
 
-# Copper followed in photo 9 (solder side). Zones for the wide mains areas and
-# islands, tracks for the thin ones. Anything not listed here was not followed
-# and stays as a ratsnest line in the PCB.
-POWER_ZONES = [
-    ("MAINS_L", [(7.0, 0.8), (12.6, 0.8), (12.6, 18.6), (29.5, 18.6), (36.8, 11.0), (39.8, 10.4), (40.0, 13.0),
-                 (31.2, 22.9), (7.0, 22.9)]),
-    ("MAINS_N", [(15.2, 0.8), (32.6, 0.8), (32.6, 7.4), (30.1, 10.0), (30.1, 15.3), (22.0, 15.3), (19.6, 12.9),
-                 (19.6, 7.8), (17.8, 6.0), (15.2, 6.0)]),
-    ("FAN_L_SW", [(34.9, 0.8), (45.3, 0.8), (45.3, 27.2), (42.0, 27.2), (42.0, 5.6), (34.9, 5.6)]),
-    ("AC1", [(1.2, 31.6), (20.4, 31.6), (20.4, 35.2), (16.4, 35.2), (14.4, 38.5), (1.2, 38.5)]),
-    ("AC2", [(21.7, 31.6), (30.3, 31.6), (30.3, 35.2), (21.7, 35.2)]),
-    ("GND", [(59.3, 0.8), (87.2, 0.8), (87.2, 38.6), (79.4, 38.6), (79.4, 8.4), (66.2, 8.4), (66.2, 10.8),
-             (62.7, 10.8), (62.7, 7.0), (59.3, 7.0)]),
-    ("VDD", [(70.0, 38.9), (83.4, 38.9), (83.4, 51.2), (70.0, 51.2)]),
-    ("BAT+", [(74.4, 18.4), (78.3, 18.4), (78.3, 26.7), (74.4, 26.7)]),
-]
-# tracks: (from pad, to pad, via points in the solder-side view, width)
+# Copper on the solder side comes from tools/photo_copper.json (made by photo_trace.py from
+# photo 9). These short tracks add the joins the photo cannot show as copper: pads that touch
+# directly, and joins hidden under a solder blob or a silkscreen outline.
+# (from pad, to pad, via points in the solder-side view, width, basis)
 POWER_TRACKS = [
-    (("K1", "5"), ("D5", "2"), [(51.4, 25.4)], 0.8),
-    (("D5", "2"), ("Q3", "3"), [(52.0, 27.2)], 0.8),
-    (("Q3", "1"), ("R4", "2"), [(51.0, 33.2), (49.85, 34.4)], 0.5),
-    (("R5", "2"), ("Q4", "1"), [], 0.5),
-    (("BZ1", "2"), ("Q4", "3"), [(63.5, 41.8)], 0.8),
-    (("J10", "4"), ("R5", "1"), [(44.17, 41.4), (53.9, 41.4)], 0.6),
-    (("P3", "1"), ("R6", "1"), [(56.8, 6.6), (58.7, 8.0)], 0.6),
-    (("R6", "2"), ("JP1", "1"), [(53.8, 10.4)], 0.6),
-    (("C4", "1"), ("JP1", "2"), [(61.4, 12.2), (63.5, 14.3)], 0.6),
-    (("BD1", "1"), ("R7", "1"), [], 0.6),
-    (("U2", "1"), ("D4", "2"), [(41.0, 33.0)], 0.6),
-    (("U2", "2"), ("C1", "2"), [(36.2, 35.4), (35.8, 35.0)], 0.6),
+    (("Q3", "1"), ("R4", "2"), [(51.0, 33.2), (49.85, 34.4)], 0.5, "pads touch"),
+    (("R5", "2"), ("Q4", "1"), [], 0.5, "pads touch"),
+    (("BD1", "2"), ("R7", "1"), [], 0.6, "short copper between the pads, probable"),
+    (("R7", "1"), ("E3", "2"), [(27.0, 40.8)], 0.6, "copper from E3 - stops at R7's outline, probable"),
+    (("JP3", "2"), ("BZ1", "1"), [(56.6, 33.6)], 0.6, "narrow neck, probable"),
+    (("U2", "3"), ("JP2", "2"), [], 1.0, "one solder blob covers both"),
 ]
 POWER_TEXT = [("LF5390B 1405 V1.0 20150302", 64.0, 22.5)]
 
@@ -105,7 +87,7 @@ POWER_TEXT = [("LF5390B 1405 V1.0 20150302", 64.0, 22.5)]
 # ---------------------------------------------------------------------------
 DISPLAY = {
     "DS101": dict(lib="PinHeader_1x15_P2.54mm_Vertical", x=82.1, y=2.7, rot=270, basis="photo 28 (pin column)"),
-    "U101": dict(lib="LQFP-44_10x10mm_P0.8mm", x=61.2, y=13.1, rot=45, basis="photo 28"),
+    "U101": dict(lib="LQFP-44_10x10mm_P0.8mm", x=62.5, y=12.0, rot=45, basis="photo 28 (body centre mapped from the photo)"),
     "R104": dict(lib="R_0805_2012Metric", x=42.5, y=13.1, rot=90, basis="photo 28 (silkscreen R4)"),
     "R103": dict(lib="R_0805_2012Metric", x=42.5, y=18.9, rot=90, basis="photo 28 (silkscreen R3)"),
     "J101": dict(lib="PinHeader_1x06_P2.54mm_Vertical", x=28.1, y=16.8, rot=180, basis="photos 27 and 28"),

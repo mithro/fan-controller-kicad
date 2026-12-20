@@ -65,3 +65,22 @@ underside, so the display-board nets in the schematic are inferred.
   (photos 45-49).
 - Two tabs on the display board are soldered into the power board's P1 and P2
   pads, and its top edge is soldered to the 7-pad joint.
+
+## Revision D: the solder side traced as copper areas (photo 9)
+
+The tables above record the first pass, track by track. In revision D the
+whole solder side was traced again as copper areas (`tools/photo_trace.py`),
+each area named from a point checked on zoomed crops of photo 9. Where that
+pass disagrees with the tables above, it wins; the changes are listed in
+[cross-check.md](cross-check.md#changes-in-revision-d). In short:
+
+| Area | What the copper shows |
+|---|---|
+| Bottom-left corner | One area holds the P1 tab, one BD1 DC lead, R7's lower pad and E3 +, and runs as a strip to C1 and U2's input: V_RAW |
+| BD1's other DC lead | A short piece to R7's upper pad, and E3 - copper reaching R7's outline: GND (probable) |
+| K1 coil pin 2 | Track to the top end of a vertical wire link beside U2 (JP2), whose lower end shares a solder blob with U2's input; on along the relay to wire link J3, whose far end runs to D5's cathode and the buzzer + pad |
+| P3 sensor pin | Short track to R6 and C4, then a long track round the buzzer to J10 pad N |
+| R6's other end | Track to wire link J1; J1's far end is on the band that runs down the right side to the VDD area |
+| Loop round P3 | GND: from the frame, under R6, round the buzzer, to Q3's emitter, under R4 and D4, to U2's middle lead and C1 |
+| J10 pad + | The band along the bottom edge from D4's cathode to the VDD area with E5 +, R1 and the P2 tab |
+| J10 pads 5 and 6 | No track |

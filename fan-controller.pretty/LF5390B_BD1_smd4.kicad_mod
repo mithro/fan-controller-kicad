@@ -29,16 +29,16 @@
     (layer "F.Fab")
     (uuid "1716ee52-6f9c-5a6c-8ac5-41e13bc5f04b"))
   (pad "1" smd rect
-    (at -1.325 3.2 0)
-    (size 1.1 1.6)
-    (layers "F.Cu" "F.Mask" "F.Paste")
-    (net 41 "Net-(BD1-+)")
-    (uuid "31e5b4ca-27ab-5151-8f53-4f05407de081"))
-  (pad "2" smd rect
     (at 1.575 3.2 0)
     (size 1.1 1.6)
     (layers "F.Cu" "F.Mask" "F.Paste")
-    (net 37 "GND")
+    (net 34 "/Power board/V_RAW")
+    (uuid "31e5b4ca-27ab-5151-8f53-4f05407de081"))
+  (pad "2" smd rect
+    (at -1.325 3.2 0)
+    (size 1.1 1.6)
+    (layers "F.Cu" "F.Mask" "F.Paste")
+    (net 36 "GND")
     (uuid "a4d4ab13-4012-5289-ac03-2ee0485d2901"))
   (pad "3" smd rect
     (at 1.775 -3.2 0)
