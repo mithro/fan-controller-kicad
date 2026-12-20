@@ -373,7 +373,7 @@ def fit(src, dst, what):
 # ---------------------------------------------------------------------------
 # board-level features on photo 10 (straightened, 12 px/mm), as mm on that image, matched to
 # pads in the component-side view (x = X - 100, y = Y - 100). Tall parts lean in the photo, so
-# only things at board level are used: wire-link ends, the tab pads and the corner screws.
+# only things at board level are used: wire-link ends, the P1/P2 pads and the corner screws.
 TOP_MATCH = [
     (("JP1", "2"), (24.4, 18.3)), (("JP1", "1"), (34.1, 18.3)),
     (("JP3", "2"), (31.6, 36.1)), (("JP3", "1"), (40.0, 36.1)),
@@ -431,7 +431,7 @@ def component_side():
     leg = legend_strip(img.width, "Power board, component side: photo 10 straightened, with the KiCad PCB on top", rows,
                        "This side carries the parts; all the copper tracks are on the solder side (see power-solder-side.png).\n"
                        "The three wire links are the only conductors here. The PCB is mapped onto the photo with board-level\n"
-                       f"points (wire-link ends, tab pads, corner screws): {mean:.1f} px mean, {worst:.1f} px worst at 20 px per mm.\n"
+                       f"points (wire-link ends, P1/P2 pads, corner screws): {mean:.1f} px mean, {worst:.1f} px worst at 20 px per mm.\n"
                        "Tall parts lean in the photo, so their pads sit under the parts, not under their tops.", size=16)
     return stack(img, leg)
 

@@ -24,7 +24,7 @@ top-left corner.
 The display board's underside was never photographed, so its connections are
 ratsnest lines. The 7 between the boards (RELAY, BUZZER, NTC_SENSE, HDR5,
 HDR6, VDD, GND) count because the two boards are separate outlines in the
-file; on the unit they are joined by the 7-pad joint J10 and the tab P2.
+file; on the unit they are joined only by the 7-pin header J10 (P1 and P2 are unfitted, photos 34, 35, 37).
 
 KiCad's "footprint differs from library" check is off in the project file:
 the solder-side parts are stored mirrored, and KiCad's library copy of a
@@ -76,7 +76,7 @@ four connections:
 | C1 | On the 78L05 output (+5V) | One pad on the E3 + / U2 input strip, the other on U2's middle lead | Input capacitor (V_RAW) |
 | Sensor input | P3 - R6 - wire link J1 - C4 / sense | P3 pin 1, R6 and C4 share the sense track to J10 pad N; R6's other end goes through J1 to VDD | R6 (marked 101) feeds the probe from VDD; NTC_A and NTC_J1 are gone |
 | Relay coil feed | K1 pin 2 on V_RAW, J3 unknown | K1 pin 2's track ends at a second wire link beside U2 (now JP2) that lands on U2's input; J3 carries the same feed on to D5 and the buzzer + pad | JP2 and JP3 added on V_RAW |
-| Tab P1 | VDD | Sits on the V_RAW copper area | V_RAW |
+| P1 | VDD | Sits on the V_RAW copper area | V_RAW |
 | J10 pads 5 and 6 | "track runs towards the battery" | No track leaves either pad; the B track passes just above them | Unused on this side |
 | MCU position | (61.2, 13.1) | Body centre mapped from photo 28 | (62.5, 12.0) |
 

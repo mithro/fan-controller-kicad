@@ -422,7 +422,7 @@ S.label("BAT+", 196.85, 55.88)
 
 # --- C: board-to-board joint --------------------------------------------------------
 S.box(228.6, 22.86, 405.13, 86.36, "TO THE DISPLAY BOARD",
-      "J10: 7-pad right-angle solder joint. P1, P2: display-board tabs (P1 sits on V_RAW copper, P2 on VDD)")
+      "J10: 7-pin right-angle header to the display board. P1, P2: unfitted 3-pin footprints (P1 on V_RAW copper, P2 on VDD)")
 S.place("J10", 259.08, 55.88, fld=("R", 13.97, -7.62))
 for num, net, shape in [("2", "RELAY", "input"), ("3", "NTC_SENSE", "output"), ("4", "BUZZER", "input"), ("5", "HDR5", "bidirectional"), ("6", "HDR6", "bidirectional")]:
     x, y = S.P("J10", num)
@@ -738,9 +738,9 @@ sheet_sym(S, 25.4, 50.8, 127.0, 38.1,
           "Traced from photo 9 (solder side) and photo 10 (component side).")
 sheet_sym(Dd, 177.8, 50.8, 127.0, 38.1,
           "Microcontroller U101 (unmarked LQFP-44,\nprobably Sino Wealth SH79F3283), 15-pin segment LCD DS101,\nfour buttons (CLOCK SET, TEMP SET, UP, DOWN), ISP header J101\n(G K I O S V), probe divider R103/R104, backlight D101/R102/Q101.\n\n"
-          "Only the top side was photographed: all of its nets are inferred.")
+          "Only the top side was photographed: nets not traced on photo 27 are inferred.")
 R.text("The boards are joined by J10, a 7-pad right-angle solder joint (silkscreen + R N B _ _ G),\n"
-       "and by the display board's two tabs (P1, P2). The signals between the sheets use global labels:\n"
+       "and stands on spacers; P1 and P2 are unfitted. The signals between the sheets use global labels:\n"
        "RELAY, BUZZER, NTC_SENSE, HDR5, HDR6, plus the VDD and GND power nets.", 25.4, 106.68, 1.524)
 R.text("HOW IT WORKS", 25.4, 125.73, 1.778, True)
 R.text("The MCU reads the probe through the NTC_SENSE divider and compares it with the set temperature.\n"

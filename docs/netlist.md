@@ -53,14 +53,14 @@ Transistor pins: 1 = base, 2 = emitter, 3 = collector (SOT-23 order).
 | Q101_B | Partly traced | Q101.2, R101.1 | R101 pad 1 to Q101 pad 2 (base): a short track from under Q101's body (photo 27; the end under the body is hidden). |
 | RELAY | Traced | J10.2, R4.1, U101.42 | J10 pad R to R4, photo 9. |
 | RLY_DRV | Traced | D5.2, K1.5, Q3.3 | K1 coil pin (next to the slot), D5 one end, Q3 collector, photo 9. |
-| VDD | Traced | C101.1, C102.1, D4.1, D101.2, E5.1, J10.1, J101.1, JP1.1, JP1.2, P2.1, P2.2, P2.3, R1.1, R6.2, U101.12 | Photo 9: D4 cathode, J10 pad +, a band along the bottom edge, the copper area with E5 +, R1 and the P2 tab, and on up the right side to wire link JP1, whose other end feeds R6. The display-board side is inferred. |
-| V_RAW | Traced | BD1.1, BZ1.1, C1.1, D5.1, E3.1, JP2.1, JP2.2, JP3.1, JP3.2, K1.2, P1.1, P1.2, P1.3, R7.2, U2.3 | Unregulated DC rail (about 12-16 V from a 12 VAC secondary). Photo 9: BD1 + lead, R7, E3 + and the P1 tab share the copper area at the bottom-left corner; a strip runs on to C1 and the U2 input; wire link JP2 takes it to K1 coil pin 2, and wire link JP3 on to D5 and the buzzer + pad (that last join is a narrow neck, probable). |
+| VDD | Traced | C101.1, C102.1, D4.1, D101.2, E5.1, J10.1, J101.1, JP1.1, JP1.2, P2.1, P2.2, P2.3, R1.1, R6.2, U101.12 | Photo 9: D4 cathode, J10 pad +, a band along the bottom edge, the copper area with E5 +, R1 and the unfitted P2 footprint, and on up the right side to wire link JP1, whose other end feeds R6. The display-board side is inferred. |
+| V_RAW | Traced | BD1.1, BZ1.1, C1.1, D5.1, E3.1, JP2.1, JP2.2, JP3.1, JP3.2, K1.2, P1.1, P1.2, P1.3, R7.2, U2.3 | Unregulated DC rail (about 12-16 V from a 12 VAC secondary). Photo 9: BD1 + lead, R7, E3 + and the unfitted P1 footprint share the copper area at the bottom-left corner; a strip runs on to C1 and the U2 input; wire link JP2 takes it to K1 coil pin 2, and wire link JP3 on to D5 and the buzzer + pad (that last join is a narrow neck, probable). |
 
 ## Parts
 
 | Ref | Board | Silkscreen | Value / marking | Footprint (best match) | Evidence | Source | Photos | Notes |
 |---|---|---|---|---|---|---|---|---|
-| P5 | Power board LF5390B | P5 | MAINS IN 110VAC | LF5390B_P5_terminal | R T | Read (terminal); use given by the owner; pin roles traced | 9, 10, 20 | Black sheathed cable. The owner says the terminals go to the sensor, the fans and mains; tracing shows this one feeds the transformer, so it is the mains input. |
+| P5 | Power board LF5390B | P5 | MAINS IN 110VAC | LF5390B_P5_terminal | R T | Read (terminal); use given by the owner; pin roles traced | 9, 10, 20, 37, 41 | Two grey wires (photos 37, 41). The owner says the terminals go to the sensor, the fans and mains; tracing shows this one feeds the transformer, so it is the mains input. |
 | T1 | Power board LF5390B | (none) | TDB-1-10 110V:12V 1W | LF5390B_T1_transformer | R T | Read (label); pins traced | 9, 10, 23-26 | Cixi City Xiangshun Electric Appliances Factory. Rated 110-130 VAC, which matches the 110 V supply. |
 | K1 | Power board LF5390B | J2 (read upside down, low confidence) | SRD-12VDC-SL-A | Relay_SPST_SANYOU_SRD_Series_Form_A | R T | Read (part); contact and coil pins traced | 9, 10, 13, 19 | COM pin sits inside a routed isolation slot. Contacts 10 A 250 VAC. Pin 1 COM, pin 3 NO, pins 2/5 coil. Pin 2 is the coil pin in line with NO (footprint geometry), which puts V_RAW on pin 2 and Q3 on pin 5. |
 | P4 | Power board LF5390B | P4 | FAN OUT 110VAC | LF5390B_P4_terminal | R T | Read (terminal); pin roles traced | 9, 10, 20 | Brown and blue wires. Switched by K1. |
@@ -84,8 +84,8 @@ Transistor pins: 1 = base, 2 = emitter, 3 = collector (SOT-23 order).
 | JP1 | Power board LF5390B | J1 | wire link | LF5390B_JP1_link | R T | Read (wire link on top side); both pads traced | 9, 10 | Takes VDD over the GND and sense tracks to R6. |
 | C4 | Power board LF5390B | C4 | not read | C_0805_2012Metric | R T | Read (label); both ends traced | 9 |  |
 | J10 | Power board LF5390B | + R N B G | + R N B _ _ G | LF5390B_J10_joint | R T | Read (7 pads, labels + R N B G); pads +, R, N, B, G traced; 5 and 6 have no track | 9, 10, 14 | Right-angle solder joint between the power board edge and the display board, 7 pads. Pads 5 and 6 have no label. |
-| P1 | Power board LF5390B | P1 | display tab | LF5390B_P1_tab | R | Read (label); sits on the V_RAW copper area | 9, 10, 16, 17 | Display board tab soldered here (photo 9 corner). The copper round it is V_RAW; whether the tab carries current or only holds the board is not known. |
-| P2 | Power board LF5390B | P2 | display tab | LF5390B_P2_tab | R T | Read (label); copper traced to E5 and PR | 9, 10, 22 | Display board tab soldered here (photo 9 corner). |
+| P1 | Power board LF5390B | P1 | unfitted | LF5390B_P1_tab | R | Read (label); sits on the V_RAW copper area | 9, 10, 16, 17, 34, 35, 37 | Unfitted 3-pin footprint: its holes are empty (photos 34, 35, 37). The copper round it is V_RAW. |
+| P2 | Power board LF5390B | P2 | unfitted | LF5390B_P2_tab | R T | Read (label); copper traced to E5 and PR | 9, 10, 22, 37, 38 | Unfitted 3-pin footprint: its holes are empty (photos 37, 38). |
 | JP3 | Power board LF5390B | J3 (read upside down) | wire link | LF5390B_JP3_link | R T | Read (wire link); both pads traced | 9, 10 | Carries V_RAW from the K1 coil feed to D5 and the buzzer. |
 | JP2 | Power board LF5390B | not read | wire link | LF5390B_JP2_link | R T | Read (wire link beside U2); both pads traced | 9, 10 | Vertical wire next to U2 on the component side. Joins the U2 input / E3 + land to the K1 coil feed. |
 | U101 | Display board | IC1 | SH79F3283? (inferred) | LQFP-44_10x10mm_P0.8mm | R I | Read (44 leads, no marking); part number and all pin functions inferred | 15, 27-33 | Unmarked LQFP-44, mounted at 45 degrees. Best guess Sino Wealth SH79F3283 (8051 with LCD driver): the ISP header G K I O S V matches its 4-wire debug port TCK/TDI/TDO/TMS (P1.3/P1.2/P1.0/P1.1). Pin numbers follow its LQFP-44 pinout; see U101_PINS for which are placeholders. |
@@ -93,7 +93,7 @@ Transistor pins: 1 = base, 2 = emitter, 3 = collector (SOT-23 order).
 | J101 | Display board | G K I O S V | ISP V S O I K G | PinHeader_1x06_P2.54mm_Vertical | R T I | Read (labels, V is the square pad); G traced towards Q1; others inferred | 27-29 | Pin 1 = V (square pad). |
 | C102 | Display board | (none seen) | 470uF 10V | CP_Radial_D6.3mm_P2.50mm | R I | Read (sleeve); nets inferred | 27, 30 |  |
 | C101 | Display board | C1 | not read | C_0805_2012Metric | R I | Read (label); nets inferred | 30, 33 |  |
-| R104 | Display board | R4 | 10k? (103) | R_1206_3216Metric | R T | Read (marking unclear: 103, or possibly 100); pad 2 traced to header G | 27, 28 | Lower leg of the probe divider: pad 2 has a track to J101 G (photos 27, 28). |
+| R104 | Display board | R4 | 10k (103) | R_1206_3216Metric | R T | Read (marking 103, clear in photos 29 and 32); pad 2 traced to header G | 27, 28, 29, 32 | Lower leg of the probe divider: pad 2 has a track to J101 G (photos 27, 28). |
 | R103 | Display board | R3 | 47k (473) | R_1206_3216Metric | R I | Read (marking 473); nets inferred | 27, 29, 31 | Series resistor into the ADC pin (inferred). |
 | SW101 | Display board | (front panel) | 1 CLOCK SET | SW_PUSH_6mm | R I | Read (front panel label); nets inferred | 9, 45-49 |  |
 | SW102 | Display board | (front panel) | 2. TEMP SET | SW_PUSH_6mm | R I | Read (front panel label); nets inferred | 9, 45-49 |  |
