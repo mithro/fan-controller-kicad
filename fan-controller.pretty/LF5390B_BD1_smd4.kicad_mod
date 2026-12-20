@@ -1,0 +1,55 @@
+(footprint "LF5390B_BD1_smd4"
+  (version 20241229)
+  (generator "fan-controller-gen")
+  (generator_version "9.0")
+  (layer "F.Cu")
+  (descr "Drawn from the photographed LF5390B board: pad positions measured on photo 9")
+  (property "Reference" "REF**"
+    (at 0 0 0)
+    (layer "F.SilkS")
+    (effects
+      (font
+        (size 1 1)
+        (thickness 0.15))))
+  (property "Value" "LF5390B_BD1_smd4"
+    (at 0 1.5 0)
+    (layer "F.Fab")
+    (effects
+      (font
+        (size 1 1)
+        (thickness 0.15))))
+  (attr smd)
+  (fp_rect
+    (start 3.225 -4.4)
+    (end -2.975 4.4)
+    (stroke
+      (width 0.1)
+      (type solid))
+    (fill no)
+    (layer "F.Fab")
+    (uuid "1716ee52-6f9c-5a6c-8ac5-41e13bc5f04b"))
+  (pad "1" smd rect
+    (at -1.325 3.2 0)
+    (size 1.1 1.6)
+    (layers "F.Cu" "F.Mask" "F.Paste")
+    (net 41 "Net-(BD1-+)")
+    (uuid "31e5b4ca-27ab-5151-8f53-4f05407de081"))
+  (pad "2" smd rect
+    (at 1.575 3.2 0)
+    (size 1.1 1.6)
+    (layers "F.Cu" "F.Mask" "F.Paste")
+    (net 37 "GND")
+    (uuid "a4d4ab13-4012-5289-ac03-2ee0485d2901"))
+  (pad "3" smd rect
+    (at 1.775 -3.2 0)
+    (size 1.1 1.6)
+    (layers "F.Cu" "F.Mask" "F.Paste")
+    (net 26 "/Power board/AC1")
+    (uuid "d615d73c-38d8-5fbb-88c3-cc5bca6f2160"))
+  (pad "4" smd rect
+    (at -2.025 -3.2 0)
+    (size 1.1 1.6)
+    (layers "F.Cu" "F.Mask" "F.Paste")
+    (net 27 "/Power board/AC2")
+    (uuid "d218bd23-3aea-5efd-a7e6-d260e2ae0bec"))
+  (embedded_fonts no))

@@ -1,0 +1,45 @@
+(footprint "LF5390B_JP1_link"
+  (version 20241229)
+  (generator "fan-controller-gen")
+  (generator_version "9.0")
+  (layer "F.Cu")
+  (descr "Drawn from the photographed LF5390B board: pad positions measured on photo 9")
+  (property "Reference" "REF**"
+    (at 0 0 0)
+    (layer "F.SilkS")
+    (effects
+      (font
+        (size 1 1)
+        (thickness 0.15))))
+  (property "Value" "LF5390B_JP1_link"
+    (at 0 1.5 0)
+    (layer "F.Fab")
+    (effects
+      (font
+        (size 1 1)
+        (thickness 0.15))))
+  (attr through_hole)
+  (fp_rect
+    (start -6.05 -1.2)
+    (end 6.05 1.2)
+    (stroke
+      (width 0.1)
+      (type solid))
+    (fill no)
+    (layer "F.Fab")
+    (uuid "75a2b4a9-20e4-58e4-84d3-ffb0dfbdfca6"))
+  (pad "1" thru_hole circle
+    (at 4.85 0 0)
+    (size 1.8 1.8)
+    (drill 0.9)
+    (layers "*.Cu" "*.Mask")
+    (net 44 "Net-(JP1-A)")
+    (uuid "cb132b4b-05a0-5b82-8c42-ad302f0018f1"))
+  (pad "2" thru_hole circle
+    (at -4.85 0 0)
+    (size 1.8 1.8)
+    (drill 0.9)
+    (layers "*.Cu" "*.Mask")
+    (net 40 "NTC_SENSE")
+    (uuid "09a622fd-2833-5510-baa9-f0f4c0aff476"))
+  (embedded_fonts no))

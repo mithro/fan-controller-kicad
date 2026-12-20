@@ -68,9 +68,9 @@ part("T1", "Device", "Transformer_1P_1S", 96.52, 66.04, "TDB-1-10 110V:12V 1W",
      {"1": "MAINS_L", "2": "MAINS_N", "3": "AC2", "4": "AC1"}, "Read (label); pins traced",
      silk="(none)", photos="9, 10, 23-26", notes="Cixi City Xiangshun Electric Appliances Factory. Rated 110-130 VAC, which matches the 110 V supply.")
 part("K1", "Relay", "SANYOU_SRD_Form_A", 157.48, 68.58, "SRD-12VDC-SL-A",
-     {"1": "FAN_L_SW", "3": "MAINS_L", "5": "V_RAW", "2": "RLY_DRV"}, "Read (part); contact pins traced; coil polarity inferred",
+     {"1": "FAN_L_SW", "3": "MAINS_L", "2": "V_RAW", "5": "RLY_DRV"}, "Read (part); contact and coil pins traced",
      silk="J2 (read upside down, low confidence)", photos="9, 10, 13, 19",
-     notes="COM pin sits inside a routed isolation slot. Contacts 10 A 250 VAC. Pin 1 COM, pin 3 NO, pins 2/5 coil (KiCad SRD symbol numbering).")
+     notes="COM pin sits inside a routed isolation slot. Contacts 10 A 250 VAC. Pin 1 COM, pin 3 NO, pins 2/5 coil. Pin 2 is the coil pin in line with NO (footprint geometry), which puts V_RAW on pin 2 and Q3 on pin 5.")
 part("P4", "Connector", "Screw_Terminal_01x02", 215.9, 66.04, "FAN OUT 110VAC",
      {"1": "MAINS_N", "2": "FAN_L_SW"}, "Read (terminal); pin roles traced",
      photos="9, 10, 20", notes="Brown and blue wires. Switched by K1.")
@@ -147,13 +147,32 @@ part("JP3", "Jumper", "Jumper_2_Bridged", 322.58, 165.1, "wire link",
      silk="J3 (read upside down)", photos="10")
 # --- Display board ------------------------------------------------------------
 DB = "Display board"
+# U101 pin numbers follow the SH79F3283 LQFP-44 pinout (datasheet table 4.1). VDD, VSS, the four
+# debug pins, BUZ (P5.3/BUZ) and the COM/SEG pins follow from the datasheet; which port drives the
+# relay, backlight, keys, ADC and pads 5/6 is a placeholder (see U101_PINS).
+U101_PINS = {  # number: (name, net, basis)
+    "12": ("VDD", "VDD", "datasheet"), "7": ("VSS", "GND", "datasheet"),
+    "27": ("P1.0/TDO", "ISP_O", "datasheet"), "28": ("P1.1/TMS", "ISP_S", "datasheet"),
+    "29": ("P1.2/TDI", "ISP_I", "datasheet"), "30": ("P1.3/TCK", "ISP_K", "datasheet"),
+    "11": ("P5.3/BUZ", "BUZZER", "datasheet function"),
+    "18": ("P4.0/AN0", "ADC_NTC", "placeholder"), "42": ("P2.7", "RELAY", "placeholder"),
+    "2": ("P0.3/PWM0A", "BL_CTRL", "placeholder"),
+    "17": ("P4.1", "KEY1", "placeholder"), "16": ("P4.2", "KEY2", "placeholder"),
+    "15": ("P4.3", "KEY3", "placeholder"), "4": ("P0.5", "KEY4", "placeholder"),
+    "43": ("P0.0", "HDR5", "placeholder"), "44": ("P0.1", "HDR6", "placeholder"),
+    "26": ("P3.0/COM1", "LCD1", "datasheet function"), "25": ("P3.1/COM2", "LCD2", "datasheet function"),
+    "24": ("P3.2/COM3", "LCD3", "datasheet function"), "23": ("P3.3/COM4", "LCD4", "datasheet function"),
+}
+for _i, (_n, _port) in enumerate(zip(range(31, 42), ["P1.4", "P1.5", "P1.6", "P1.7", "P2.0", "P2.1", "P2.2", "P2.3", "P2.4", "P2.5", "P2.6"])):
+    U101_PINS[str(_n)] = (f"{_port}/SEG{_i + 5}", f"LCD{_i + 5}", "datasheet function")
+for _n, _nm in [("1", "P0.2"), ("3", "P0.4"), ("5", "P0.6/XTALX2"), ("6", "P0.7/XTALX1"), ("8", "P5.0/XTAL1"),
+                ("9", "P5.1/XTAL2"), ("10", "P5.2/RST"), ("13", "P4.5"), ("14", "P4.4/AVREF"), ("19", "P3.7"),
+                ("20", "P3.6"), ("21", "P3.5"), ("22", "P3.4")]:
+    U101_PINS[_n] = (_nm, None, "not connected in this drawing")
 part("U101", "fan-controller", "MCU_LCD_44_Unmarked", 434.34, 116.84, "SH79F3283? (inferred)",
-     {"VDD": "VDD", "VSS": "GND", "ADC": "ADC_NTC", "RLY": "RELAY", "BUZ": "BUZZER",
-      "KEY1": "KEY1", "KEY2": "KEY2", "KEY3": "KEY3", "KEY4": "KEY4", "BL": "BL_CTRL",
-      "ISP_K": "ISP_K", "ISP_I": "ISP_I", "ISP_O": "ISP_O", "ISP_S": "ISP_S",
-      "IO5": "HDR5", "IO6": "HDR6", **{f"LCD{i}": f"LCD{i}" for i in range(1, 16)}},
+     {n: v[1] for n, v in U101_PINS.items()},
      "Read (44 leads, no marking); part number and all pin functions inferred", silk="IC1", photos="15, 27-33",
-     notes="Unmarked LQFP-44. Best guess Sino Wealth SH79F3283 (8051 with LCD driver): the ISP header G K I O S V matches its 4-wire debug port TCK/TDI/TDO/TMS (P1.3/P1.2/P1.0/P1.1). Pin names are functions, not package pin numbers.", board=DB)
+     notes="Unmarked LQFP-44, mounted at 45 degrees. Best guess Sino Wealth SH79F3283 (8051 with LCD driver): the ISP header G K I O S V matches its 4-wire debug port TCK/TDI/TDO/TMS (P1.3/P1.2/P1.0/P1.1). Pin numbers follow its LQFP-44 pinout; see U101_PINS for which are placeholders.", board=DB)
 part("DS101", "fan-controller", "LCD_Segment_15pin", 528.32, 116.84, "segment LCD",
      {str(i): f"LCD{i}" for i in range(1, 16)}, "Read (15 pins counted); nets inferred",
      silk="(glass)", photos="14, 30, 32, 44", notes="Silkscreen under the glass shows JET, CLOCK and digit outlines (photo 44).", board=DB)

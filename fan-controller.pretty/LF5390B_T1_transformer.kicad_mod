@@ -1,0 +1,59 @@
+(footprint "LF5390B_T1_transformer"
+  (version 20241229)
+  (generator "fan-controller-gen")
+  (generator_version "9.0")
+  (layer "F.Cu")
+  (descr "Drawn from the photographed LF5390B board: pad positions measured on photo 9")
+  (property "Reference" "REF**"
+    (at 0 0 0)
+    (layer "F.SilkS")
+    (effects
+      (font
+        (size 1 1)
+        (thickness 0.15))))
+  (property "Value" "LF5390B_T1_transformer"
+    (at 0 1.5 0)
+    (layer "F.Fab")
+    (effects
+      (font
+        (size 1 1)
+        (thickness 0.15))))
+  (attr through_hole)
+  (fp_rect
+    (start -15.1 -13.375)
+    (end 14.9 13.625)
+    (stroke
+      (width 0.1)
+      (type solid))
+    (fill no)
+    (layer "F.Fab")
+    (uuid "aed876ea-dde7-53ea-a87b-6059fb54b371"))
+  (pad "1" thru_hole circle
+    (at 7.9 -10.275 0)
+    (size 3 3)
+    (drill 1.2)
+    (layers "*.Cu" "*.Mask")
+    (net 31 "/Power board/MAINS_L")
+    (uuid "07b96ea9-68ee-5bdc-8f6c-a03d9bd47ebf"))
+  (pad "2" thru_hole circle
+    (at -8.2 -10.175 0)
+    (size 3 3)
+    (drill 1.2)
+    (layers "*.Cu" "*.Mask")
+    (net 32 "/Power board/MAINS_N")
+    (uuid "760233cb-2e8b-5409-89c4-edb4a9b93564"))
+  (pad "3" thru_hole circle
+    (at -8.2 10.225 0)
+    (size 3 3)
+    (drill 1.2)
+    (layers "*.Cu" "*.Mask")
+    (net 27 "/Power board/AC2")
+    (uuid "e75f1b2d-5cc8-5a94-b668-01fe14fc1ae4"))
+  (pad "4" thru_hole circle
+    (at 8.5 10.225 0)
+    (size 3 3)
+    (drill 1.2)
+    (layers "*.Cu" "*.Mask")
+    (net 26 "/Power board/AC1")
+    (uuid "2452770c-50fc-5464-800d-974498ee58e9"))
+  (embedded_fonts no))

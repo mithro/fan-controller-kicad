@@ -1,0 +1,52 @@
+(footprint "LF5390B_U2_to92"
+  (version 20241229)
+  (generator "fan-controller-gen")
+  (generator_version "9.0")
+  (layer "F.Cu")
+  (descr "Drawn from the photographed LF5390B board: pad positions measured on photo 9")
+  (property "Reference" "REF**"
+    (at 0 0 0)
+    (layer "F.SilkS")
+    (effects
+      (font
+        (size 1 1)
+        (thickness 0.15))))
+  (property "Value" "LF5390B_U2_to92"
+    (at 0 1.5 0)
+    (layer "F.Fab")
+    (effects
+      (font
+        (size 1 1)
+        (thickness 0.15))))
+  (attr through_hole)
+  (fp_rect
+    (start -1.3 -3.433)
+    (end 1.3 3.367)
+    (stroke
+      (width 0.1)
+      (type solid))
+    (fill no)
+    (layer "F.Fab")
+    (uuid "91f177c9-453f-50fe-98fa-6c0c1b205033"))
+  (pad "1" thru_hole circle
+    (at -0.1 -2.233 0)
+    (size 1.5 1.5)
+    (drill 0.8)
+    (layers "*.Cu" "*.Mask")
+    (net 1 "+5V")
+    (uuid "fa049aa5-6617-541a-af3c-437bb311da29"))
+  (pad "2" thru_hole circle
+    (at 0 0.067 0)
+    (size 1.5 1.5)
+    (drill 0.8)
+    (layers "*.Cu" "*.Mask")
+    (net 37 "GND")
+    (uuid "a09e1bc4-0efc-5d1c-8afc-b3a4fd8d5d04"))
+  (pad "3" thru_hole circle
+    (at 0.1 2.167 0)
+    (size 1.5 1.5)
+    (drill 0.8)
+    (layers "*.Cu" "*.Mask")
+    (net 35 "/Power board/V_RAW")
+    (uuid "a5a07a8d-157f-560b-9dc3-bc44c8b99132"))
+  (embedded_fonts no))

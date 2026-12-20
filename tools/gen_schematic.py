@@ -58,40 +58,11 @@ def r3(v):
 ROOT_UUID = uid("root")
 PARTS = {p["ref"]: p for p in D.P}
 
-FOOTPRINTS = {
-    "P5": "TerminalBlock_Phoenix:TerminalBlock_Phoenix_MKDS-1,5-2-5.08_1x02_P5.08mm_Horizontal",
-    "P4": "TerminalBlock_Phoenix:TerminalBlock_Phoenix_MKDS-1,5-2-5.08_1x02_P5.08mm_Horizontal",
-    "P3": "TerminalBlock_Phoenix:TerminalBlock_Phoenix_MKDS-1,5-2-5.08_1x02_P5.08mm_Horizontal",
-    "T1": "Transformer_THT:Transformer_CHK_EI30-2VA_1xSec",
-    "K1": "Relay_THT:Relay_SPST_SANYOU_SRD_Series_Form_A",
-    "BD1": "Diode_SMD:Diode_Bridge_Vishay_MBLS",
-    "U2": "Package_TO_SOT_THT:TO-92_Inline",
-    "E3": "Capacitor_THT:CP_Radial_D5.0mm_P2.00mm",
-    "E5": "Capacitor_THT:CP_Radial_D5.0mm_P2.00mm",
-    "C102": "Capacitor_THT:CP_Radial_D6.3mm_P2.50mm",
-    "R1": "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal",
-    "BT1": "Connector_Wire:SolderWire-0.15sqmm_1x02_P4mm_D0.5mm_OD1.5mm",
-    "BZ1": "Buzzer_Beeper:Buzzer_12x9.5RM7.6",
-    "JP1": "Resistor_THT:R_Axial_DIN0204_L3.6mm_D1.6mm_P7.62mm_Horizontal",
-    "JP3": "Resistor_THT:R_Axial_DIN0204_L3.6mm_D1.6mm_P7.62mm_Horizontal",
-    "J10": "Connector_PinHeader_2.54mm:PinHeader_1x07_P2.54mm_Vertical",
-    "P1": "Connector_PinHeader_2.54mm:PinHeader_1x03_P2.54mm_Vertical",
-    "P2": "Connector_PinHeader_2.54mm:PinHeader_1x03_P2.54mm_Vertical",
-    "J101": "Connector_PinHeader_2.54mm:PinHeader_1x06_P2.54mm_Vertical",
-    "DS101": "Connector_PinHeader_2.54mm:PinHeader_1x15_P2.54mm_Vertical",
-    "U101": "Package_QFP:LQFP-44_10x10mm_P0.8mm",
-    "D101": "LED_THT:LED_D3.0mm",
-}
-for r in ("R4", "R5", "R6", "R7", "R101", "R102", "R103", "R104"):
-    FOOTPRINTS[r] = "Resistor_SMD:R_0805_2012Metric"
-for r in ("C1", "C4", "C101"):
-    FOOTPRINTS[r] = "Capacitor_SMD:C_0805_2012Metric"
-for r in ("D4", "D5"):
-    FOOTPRINTS[r] = "Diode_SMD:D_MiniMELF"
-for r in ("Q3", "Q4", "Q101"):
-    FOOTPRINTS[r] = "Package_TO_SOT_SMD:SOT-23"
-for r in ("SW101", "SW102", "SW103", "SW104"):
-    FOOTPRINTS[r] = "Button_Switch_THT:SW_PUSH_6mm"
+import pcb_data  # noqa: E402
+FOOTPRINTS = {p["ref"]: pcb_data.footprint_id(p["ref"]) for p in D.P}
+missing_fp = [r for r, v in FOOTPRINTS.items() if not v]
+if missing_fp:
+    raise SystemExit(f"no footprint for {missing_fp}")
 
 # ---------------------------------------------------------------------------
 # Symbol libraries
@@ -125,30 +96,35 @@ def custom_symbol(name, ref, left, right, width, desc, hide_numbers=False):
     return parse("\n".join(lines))[0]
 
 
-MCU_LEFT = [None] * 22
-MCU_LEFT[0] = ("VDD", "VDD", "power_in")
-MCU_LEFT[2] = ("ADC", "ADC", "input")
-for i, (k, lab) in enumerate([("KEY1", "CLOCK SET"), ("KEY2", "TEMP SET"), ("KEY3", "UP"), ("KEY4", "DOWN")]):
-    MCU_LEFT[6 + i] = (k, k, "input")
-MCU_LEFT[15] = ("ISP_S", "P1.1/TMS", "bidirectional")
-MCU_LEFT[16] = ("ISP_O", "P1.0/TDO", "bidirectional")
-MCU_LEFT[17] = ("ISP_I", "P1.2/TDI", "bidirectional")
-MCU_LEFT[18] = ("ISP_K", "P1.3/TCK", "bidirectional")
-MCU_LEFT[21] = ("VSS", "VSS", "power_in")
-MCU_RIGHT = [None] * 22
-MCU_RIGHT[0] = ("BL", "BL", "output")
-MCU_RIGHT[1] = ("RLY", "RELAY", "output")
-MCU_RIGHT[2] = ("BUZ", "BUZZER", "output")
-MCU_RIGHT[4] = ("IO5", "IO5", "bidirectional")
-MCU_RIGHT[5] = ("IO6", "IO6", "bidirectional")
-for i in range(15):
-    MCU_RIGHT[7 + i] = (f"LCD{i + 1}", f"COM/SEG{i + 1}", "output")
+LEFT_ROWS = ["12", "8", "18", "9", "10", "14", "17", "16", "15", "4", "3", "5", "6", "13", "19", "28", "27", "29", "30", "20", "21", "7"]
+RIGHT_ROWS = ["2", "42", "11", "1", "43", "44", "22", "26", "25", "24", "23"] + [str(n) for n in range(31, 42)]
+assert sorted(LEFT_ROWS + RIGHT_ROWS, key=int) == [str(n) for n in range(1, 45)]
+
+
+def _mcu_pin(n):
+    name, net, basis = D.U101_PINS[n]
+    if net is None:
+        typ = "no_connect"
+    elif net in ("VDD", "GND"):
+        typ = "power_in"
+    elif net.startswith("LCD") or net in ("RELAY", "BL_CTRL", "BUZZER"):
+        typ = "output"
+    elif net.startswith("KEY") or net == "ADC_NTC":
+        typ = "input"
+    else:
+        typ = "bidirectional"
+    return (n, name, typ)
+
+
+MCU_LEFT = [_mcu_pin(n) for n in LEFT_ROWS]
+MCU_RIGHT = [_mcu_pin(n) for n in RIGHT_ROWS]
+U_NUM = {v[1]: n for n, v in D.U101_PINS.items() if v[1]}   # net -> pin number
 
 CUSTOM = {
     "MCU_LCD_44_Unmarked": custom_symbol(
         "MCU_LCD_44_Unmarked", "U", MCU_LEFT, MCU_RIGHT, 35.56,
-        "Unmarked 44-lead QFP microcontroller with segment LCD driver. Pin names are functions; package pin numbers unknown. Best guess Sino Wealth SH79F3283.",
-        hide_numbers=True),
+        "Unmarked 44-lead QFP microcontroller with segment LCD driver. Numbered as a Sino Wealth SH79F3283 (LQFP-44), the best guess.",
+        hide_numbers=False),
     "LCD_Segment_15pin": custom_symbol(
         "LCD_Segment_15pin", "DS", [(str(i), f"P{i}", "passive") for i in range(1, 16)], [], 10.16,
         "Segment LCD glass, 15 metal pins, segment map unknown"),
@@ -184,9 +160,12 @@ def lib_pins(sym):
 
 
 def xform(px, py, ang, rot, mirror):
-    """Library pin -> offset in schematic coordinates (y down) and outward unit vector."""
-    if mirror:
+    """Library pin -> offset in schematic coordinates (y down) and outward unit vector.
+    mirror: True or "y" flips left-right, "x" flips top-bottom."""
+    if mirror is True or mirror == "y":
         px, ang = -px, 180 - ang
+    elif mirror == "x":
+        py, ang = -py, -ang
     c, s = round(math.cos(math.radians(rot))), round(math.sin(math.radians(rot)))
     lx, ly = px * c - py * s, px * s + py * c
     out = (ang + rot + 180) % 360
@@ -223,6 +202,9 @@ class Sheet:
             dx, dy, d = xform(px, py, ang, rot, mirror)
             pos = (r3(x + dx), r3(y + dy))
             self.pinpos[(ref, num)] = (pos[0], pos[1], d)
+            if p["pins"][num] is None:
+                self.body.append(f'(no_connect (at {f(pos[0])} {f(pos[1])}) (uuid {q(nuid())}))')
+                continue
             self.conn.append((pos[0], pos[1], "pin", (ref, num)))
         src = p["source"].lower()
         tag = " ".join(t for t, k in (("R", ("read",)), ("T", ("traced",)), ("I", ("inferred", "not followed", "unknown", "not read")))
@@ -245,7 +227,7 @@ class Sheet:
         for k, v in hidden:
             props.append(f'(property {q(k)} {q(v)} (at {f(x)} {f(y)} 0) (effects (font (size 1.27 1.27)) (hide yes)))')
         pin_lines = " ".join(f'(pin {q(n)} (uuid {q(nuid())}))' for n in lp)
-        mir = " (mirror y)" if mirror else ""
+        mir = {True: " (mirror y)", "y": " (mirror y)", "x": " (mirror x)"}.get(mirror, "")
         self.body.append(
             f'(symbol (lib_id {q(lib_id)}) (at {f(x)} {f(y)} {rot}){mir} (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid {q(uid("sym-" + ref))}) '
             + " ".join(props) + " " + pin_lines +
@@ -464,7 +446,7 @@ S.text("JP3: the pads this link bridges\nwere not followed [unknown]", 365.76, 6
 # --- D: relay driver and fan output ------------------------------------------------
 S.box(15.24, 93.98, 152.4, 180.34, "RELAY DRIVER AND FAN OUTPUT",
       "MCU RELAY pin > Q3 > K1 coil (12 V). K1 contact switches the live through to P4 (fans)")
-S.place("K1", 68.58, 129.54, fld=("R", 10.16, -2.54))
+S.place("K1", 68.58, 129.54, mirror="x", fld=("R", 10.16, -2.54))
 S.place("Q3", 60.96, 157.48, fld=("R", 6.35, -2.54))
 S.place("R4", 45.72, 157.48, rot=90, fld=("C", 0, -7.62))
 S.place("D5", 50.8, 129.54, rot=270, fld=("L", -2.54, -1.27))
@@ -472,17 +454,17 @@ S.w(("R4", "1"), (30.48, 157.48))
 S.glabel("RELAY", 30.48, 157.48, "L", "input")
 S.w(("R4", "2"), ("Q3", "1"))
 S.power("GND", *S.P("Q3", "2"))
-S.w(("Q3", "3"), ("K1", "2"))
+S.w(("Q3", "3"), ("K1", "5"))
 S.w(("D5", "2"), (50.8, 144.78), (63.5, 144.78))
-S.w(("D5", "1"), (50.8, 116.84), (63.5, 116.84), ("K1", "5"))
+S.w(("D5", "1"), (50.8, 116.84), (63.5, 116.84), ("K1", "2"))
 S.w((50.8, 116.84), (40.64, 116.84))
 S.label("V_RAW", 40.64, 116.84, "L")
-S.w(("K1", "3"), (73.66, 111.76), (88.9, 111.76))
-S.label("MAINS_L", 88.9, 111.76)
-S.place("P4", 116.84, 139.7, fld=("R", 2.54, -3.81))
-S.w(("K1", "1"), (73.66, 142.24), ("P4", "2"))
-S.w(("P4", "1"), (101.6, 139.7))
-S.label("MAINS_N", 101.6, 139.7, "L")
+S.w(("K1", "3"), (73.66, 142.24), (88.9, 142.24))
+S.label("MAINS_L", 88.9, 142.24)
+S.place("P4", 116.84, 114.3, fld=("R", 2.54, -3.81))
+S.w(("K1", "1"), (73.66, 116.84), ("P4", "2"))
+S.w(("P4", "1"), (101.6, 114.3))
+S.label("MAINS_N", 101.6, 114.3, "L")
 S.text("Contact 10 A 250 VAC.\nCOM sits inside a routed\nisolation slot (photo 9).", 78.74, 160.02, 1.27)
 
 # --- E: buzzer driver -------------------------------------------------------------
@@ -523,7 +505,7 @@ S.text("1. Board: LF5390B 1405 V1.0 20150302 (\"Laifa ELECTRON\"). Photos are nu
        "3. Which P5 wire is live is not marked; L and N names are inferred. The supply is 110 VAC (stated by Tim).\n"
        "4. BD1 sits directly on T1's secondary pins. Which BD1 DC lead is + was not read.\n"
        "5. The clear part at the board corner sealed with blue glue is BT1's top lead, not an LED.\n"
-       "6. Footprints are best matches to the photographed parts, not measured.\n"
+       "6. Footprints: pad positions measured on photo 9 (see tools/pcb_data.py); custom ones are named fan-controller:LF5390B_*.\n"
        "7. " + LEGEND.split("\n")[0], 15.24, 193.04, 1.27)
 
 # ===========================================================================
@@ -537,14 +519,14 @@ Dd.box(15.24, 58.42, 405.13, 200.66, "DISPLAY BOARD (FRONT PANEL)",
 MX, MY = 200.66, 127.0
 Dd.place("U101", MX, MY, fld=("C", 0, -38.1))
 # supply
-Dd.w(("U101", "VDD"), (172.72, 99.06), (172.72, 93.98))
+Dd.w(("U101", U_NUM["VDD"]), (172.72, 99.06), (172.72, 93.98))
 Dd.power("VDD", 172.72, 93.98)
-Dd.w(("U101", "VSS"), (172.72, 152.4), (172.72, 157.48))
+Dd.w(("U101", U_NUM["GND"]), (172.72, 152.4), (172.72, 157.48))
 Dd.power("GND", 172.72, 157.48)
 # NTC divider into the ADC
 Dd.place("R103", 165.1, 104.14, rot=90, fld=("C", 0, -7.62))
 Dd.place("R104", 152.4, 96.52, fld=("L", -2.54, -2.54))
-Dd.w(("R103", "2"), ("U101", "ADC"))
+Dd.w(("R103", "2"), ("U101", U_NUM["ADC_NTC"]))
 Dd.w(("R103", "1"), (152.4, 104.14), ("R104", "2"))
 Dd.power("VDD", *Dd.P("R104", "1"))
 Dd.w((152.4, 104.14), (137.16, 104.14))
@@ -552,7 +534,7 @@ Dd.glabel("NTC_SENSE", 137.16, 104.14, "L", "input")
 Dd.text("NTC divider: VDD - R104 - NTC_SENSE - probe - GND.\nR103 feeds the ADC pin.", 116.84, 83.82, 1.27)
 # keys
 for i in range(4):
-    x, y = Dd.P("U101", f"KEY{i + 1}")
+    x, y = Dd.P("U101", U_NUM[f"KEY{i + 1}"])
     Dd.w((x, y), (172.72, y))
     Dd.label(f"KEY{i + 1}", 172.72, y, "L")
 for i in range(4):
@@ -567,7 +549,7 @@ Dd.text("FRONT-PANEL BUTTONS", 78.74, 99.06, 1.524, True)
 # ISP header
 Dd.place("J101", 157.48, 139.7, mirror=True, fld=("L", -8.89, -12.7))
 for n, k in (("2", "ISP_S"), ("3", "ISP_O"), ("4", "ISP_I"), ("5", "ISP_K")):
-    Dd.w(("J101", n), ("U101", k))
+    Dd.w(("J101", n), ("U101", U_NUM[k]))
 Dd.w(("J101", "1"), (167.64, 134.62), (167.64, 129.54))
 Dd.power("VDD", 167.64, 129.54)
 Dd.w(("J101", "6"), (167.64, 147.32), (167.64, 149.86))
@@ -576,8 +558,8 @@ for i, s in enumerate(["V", "S", "O", "I", "K", "G"]):
     Dd.text(s, 153.67, 134.62 + G * i, 1.27, just="right")
 Dd.text("ISP / debug header: silkscreen G K I O S V,\nV is the square pad. Matches Sino Wealth's\n4-wire debug port (TCK, TDI, TDO, TMS).", 116.84, 160.02, 1.27)
 # outputs to the power board
-for k, net in (("RLY", "RELAY"), ("BUZ", "BUZZER"), ("IO5", "HDR5"), ("IO6", "HDR6")):
-    x, y = Dd.P("U101", k)
+for net in ("RELAY", "BUZZER", "HDR5", "HDR6"):
+    x, y = Dd.P("U101", U_NUM[net])
     Dd.w((x, y), (233.68, y))
     Dd.glabel(net, 233.68, y, "R", "output" if net in ("RELAY", "BUZZER") else "bidirectional")
 # backlight
@@ -585,7 +567,7 @@ Dd.place("R101", 259.08, 99.06, rot=90, fld=("C", 0, -7.62))
 Dd.place("Q101", 274.32, 99.06, fld=("R", 6.35, 2.54))
 Dd.place("D101", 276.86, 86.36, rot=90, fld=("R", 3.81, -2.54))
 Dd.place("R102", 276.86, 74.93, fld=("R", 2.54, -2.54))
-Dd.w(("U101", "BL"), ("R101", "1"))
+Dd.w(("U101", U_NUM["BL_CTRL"]), ("R101", "1"))
 Dd.w(("R101", "2"), ("Q101", "1"))
 Dd.power("GND", *Dd.P("Q101", "2"))
 Dd.w(("Q101", "3"), ("D101", "1"))
@@ -595,7 +577,7 @@ Dd.text("LCD BACKLIGHT (inferred)", 289.56, 71.12, 1.524, True)
 # LCD
 Dd.place("DS101", 256.54, 134.62, fld=("R", 7.62, -17.78))
 for i in range(1, 16):
-    Dd.w(("U101", f"LCD{i}"), ("DS101", str(i)))
+    Dd.w(("U101", U_NUM[f"LCD{i}"]), ("DS101", str(i)))
 Dd.text("15 direct COM/SEG lines; which pins are\ncommons and which are segments is not known.\nGlass silkscreen shows JET, CLOCK and digit\noutlines (photo 44).", 264.16, 157.48, 1.27)
 # decoupling
 Dd.text("SUPPLY DECOUPLING", 297.18, 116.84, 1.524, True)
@@ -605,18 +587,18 @@ for ref, x in (("C102", 307.34), ("C101", 332.74)):
     Dd.power("GND", *Dd.P(ref, "2"))
 Dd.text("U101: unmarked 44-lead QFP. Best guess Sino Wealth SH79F3283 (8051 with LCD driver), moderate confidence:\n"
         "the ISP header letters match its 4-wire debug port (TCK P1.3, TDI P1.2, TDO P1.0, TMS P1.1), it comes in LQFP-44,\n"
-        "drives segment LCDs directly and has a 12-bit ADC. Pin names here are functions; package pin numbers are unknown.",
+        "drives segment LCDs directly and has a 12-bit ADC. Pin numbers follow its LQFP-44 pinout; the ports for the relay,\nbacklight, keys, ADC and J10 pads 5 and 6 are placeholders (see tools/netlist_data.py).",
         116.84, 176.53, 1.27)
 
 # --- net names on the drawn wires (so KiCad's netlist uses the documented names) ---
-for name, x, y in (("AC1", 91.44, 43.18), ("AC2", 91.44, 68.58), ("FAN_L_SW", 78.74, 142.24),
+for name, x, y in (("AC1", 91.44, 43.18), ("AC2", 91.44, 68.58), ("FAN_L_SW", 78.74, 116.84),
                    ("RLY_DRV", 52.07, 144.78), ("BUZ_N", 208.28, 130.81)):
     S.label(name, x, y)
 Dd.label("BL_CTRL", 240.03, 99.06)
 for k in ("ISP_S", "ISP_O", "ISP_I", "ISP_K"):
-    Dd.label(k, 165.1, Dd.P("U101", k)[1])
+    Dd.label(k, 165.1, Dd.P("U101", U_NUM[k])[1])
 for i in range(1, 16):
-    Dd.label(f"LCD{i}", 227.33, Dd.P("U101", f"LCD{i}")[1])
+    Dd.label(f"LCD{i}", 227.33, Dd.P("U101", U_NUM[f"LCD{i}"])[1])
 
 # ===========================================================================
 # connectivity check against netlist_data
@@ -660,7 +642,8 @@ def check():
     groups = {}
     for p in D.P:
         for num, net in p["pins"].items():
-            groups.setdefault(net, set()).add(find_(("pin", p["ref"], num)))
+            if net is not None:
+                groups.setdefault(net, set()).add(find_(("pin", p["ref"], num)))
     root_of = {}
     for net, roots in groups.items():
         if len(roots) != 1:
@@ -679,6 +662,8 @@ def check():
     # unconnected pins
     for p in D.P:
         for num in p["pins"]:
+            if p["pins"][num] is None:
+                continue
             r = find_(("pin", p["ref"], num))
             members = [k for k, v in parent.items() if find_(k) == r and k[0] == "pin"]
             if len(members) < 2 and p["pins"][num] not in ("GND", "VDD", "+5V"):
@@ -710,7 +695,7 @@ def title_block(title, rev, comments):
 
 HEADER = ["(kicad_sch", "(version 20250114)", '(generator "eeschema")', '(generator_version "9.0")']
 for sh in SHEETS:
-    doc = HEADER + [f"(uuid {q(sh.uuid)})", '(paper "A3")', title_block(sh.title, "B", sh.comments),
+    doc = HEADER + [f"(uuid {q(sh.uuid)})", '(paper "A3")', title_block(sh.title, "C", sh.comments),
                     "(lib_symbols", *lib_block(sh.used), ")", *sh.final, "(embedded_fonts no)", ")"]
     open(os.path.join(OUT, sh.fname), "w").write("\n".join(doc) + "\n")
 
@@ -747,7 +732,7 @@ R.text("LEGEND", 25.4, 148.59, 1.778, True)
 R.text(LEGEND + "\nSee README.md for the MCU identification, the header pin tables and the photos that would settle open questions.",
        25.4, 152.4, 1.524)
 root = HEADER + [f"(uuid {q(ROOT_UUID)})", '(paper "A3")',
-                 title_block("LF5390B fan controller: overview", "B",
+                 title_block("LF5390B fan controller: overview", "C",
                              ["Sheet 2: power board. Sheet 3: display board.", TB_COMMON]),
                  "(lib_symbols)", *R.body, '(sheet_instances (path "/" (page "1")))', "(embedded_fonts no)", ")"]
 open(os.path.join(OUT, PROJECT + ".kicad_sch"), "w").write("\n".join(root) + "\n")
@@ -765,7 +750,8 @@ open(os.path.join(OUT, f"{PROJECT}.kicad_sym"), "w").write("\n".join(lib) + "\n"
 members = {}
 for p in D.P:
     for num, net in p["pins"].items():
-        members.setdefault(net, []).append(f'{p["ref"]}.{num}')
+        if net is not None:
+            members.setdefault(net, []).append(f'{p["ref"]}.{num}')
 
 
 def natkey(n):

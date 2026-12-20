@@ -1,0 +1,80 @@
+(footprint "LF5390B_J10_joint"
+  (version 20241229)
+  (generator "fan-controller-gen")
+  (generator_version "9.0")
+  (layer "F.Cu")
+  (descr "Drawn from the photographed LF5390B board: pad positions measured on photo 9")
+  (property "Reference" "REF**"
+    (at 0 0 0)
+    (layer "F.SilkS")
+    (effects
+      (font
+        (size 1 1)
+        (thickness 0.15))))
+  (property "Value" "LF5390B_J10_joint"
+    (at 0 1.5 0)
+    (layer "F.Fab")
+    (effects
+      (font
+        (size 1 1)
+        (thickness 0.15))))
+  (attr through_hole)
+  (fp_rect
+    (start -8.67 -1.2)
+    (end 8.67 1.2)
+    (stroke
+      (width 0.1)
+      (type solid))
+    (fill no)
+    (layer "F.Fab")
+    (uuid "e4eb1d8d-c612-5f16-8a40-bae1e2a3b52f"))
+  (pad "1" thru_hole rect
+    (at 7.47 0 0)
+    (size 1.6 2.4)
+    (drill 0.9)
+    (layers "*.Cu" "*.Mask")
+    (net 51 "VDD")
+    (uuid "dde5c8cd-c400-5558-adc7-fba0fc226e9e"))
+  (pad "2" thru_hole oval
+    (at 4.98 0 0)
+    (size 1.6 2.4)
+    (drill 0.9)
+    (layers "*.Cu" "*.Mask")
+    (net 50 "RELAY")
+    (uuid "170d92f5-67d0-5539-ab1b-e2683997a208"))
+  (pad "3" thru_hole oval
+    (at 2.49 0 0)
+    (size 1.6 2.4)
+    (drill 0.9)
+    (layers "*.Cu" "*.Mask")
+    (net 40 "NTC_SENSE")
+    (uuid "12ff475a-275d-56e6-9d47-baf6ff7e51d7"))
+  (pad "4" thru_hole oval
+    (at 0 0 0)
+    (size 1.6 2.4)
+    (drill 0.9)
+    (layers "*.Cu" "*.Mask")
+    (net 36 "BUZZER")
+    (uuid "5df69748-c7ee-5848-8620-e0499ee58bd3"))
+  (pad "5" thru_hole oval
+    (at -2.49 0 0)
+    (size 1.6 2.4)
+    (drill 0.9)
+    (layers "*.Cu" "*.Mask")
+    (net 38 "HDR5")
+    (uuid "ee30f2b9-8b01-5da6-ab8b-c66d9bd09d22"))
+  (pad "6" thru_hole oval
+    (at -4.98 0 0)
+    (size 1.6 2.4)
+    (drill 0.9)
+    (layers "*.Cu" "*.Mask")
+    (net 39 "HDR6")
+    (uuid "2403c5aa-33d2-5d36-a4f4-109e6f1dc3d8"))
+  (pad "7" thru_hole oval
+    (at -7.47 0 0)
+    (size 1.6 2.4)
+    (drill 0.9)
+    (layers "*.Cu" "*.Mask")
+    (net 37 "GND")
+    (uuid "741a06c8-ce7f-5c4b-92fa-a002c97c5b46"))
+  (embedded_fonts no))

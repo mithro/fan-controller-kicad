@@ -1,0 +1,4 @@
+(fp_lib_table
+  (version 7)
+  (lib (name "fan-controller")(type "KiCad")(uri "${KIPRJMOD}/fan-controller.pretty")(options "")(descr "Footprints drawn from the photographed LF5390B boards"))
+)

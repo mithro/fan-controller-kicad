@@ -1,6 +1,6 @@
 # LF5390B temperature-controlled fan controller: reverse-engineered schematic
 
-A KiCad 9 schematic (revision B, 2026-12-20) of the mains relay thermostat in
+A KiCad 9 schematic and PCB (revision C, 2026-12-20) of the mains relay thermostat in
 the "Fans and Fan Controllers" photo album (58 photos, taken 20 Dec 2026).
 The unit has two boards:
 
@@ -20,6 +20,8 @@ signal flowing left to right, uses power symbols instead of long supply
 rails, and names the signals that cross between the boards with global
 labels (RELAY, BUZZER, NTC_SENSE, HDR5, HDR6).
 
+There is also a KiCad PCB of both boards as photographed (see [PCB](#pcb)).
+
 ![Power board](docs/svg/power-board.svg)
 
 ![Display board](docs/svg/display-board.svg)
@@ -32,11 +34,16 @@ labels (RELAY, BUZZER, NTC_SENSE, HDR5, HDR6).
 | `power.kicad_sch`, `display.kicad_sch` | The power-board and display-board sheets |
 | `fan-controller.kicad_sym`, `sym-lib-table` | Project library with the two custom symbols (the unmarked MCU and the LCD glass) |
 | `fan-controller.pdf`, `docs/svg/*.svg` | Plots of all three sheets |
+| `fan-controller.kicad_pcb`, `fan-controller-pcb.pdf` | Both boards as photographed: component side and solder side |
+| `fan-controller.pretty/`, `fp-lib-table` | Footprints drawn from the measured pads (transformer, terminals, tabs, joint and so on) |
+| `docs/cross-check.md`, `docs/compare/` | PCB vs schematic vs photos: findings and comparison images |
+| `docs/drc.rpt` | KiCad DRC report with schematic parity |
 | `docs/fan-controller.net` | KiCad netlist exported from the schematic |
 | `docs/netlist.md` | Every net with its members and confidence, and every part with its source (generated) |
 | `docs/trace-log.md` | How each connection was found, photo by photo |
 | `docs/erc.rpt` | KiCad ERC report (0 errors, 0 warnings) |
 | `tools/netlist_data.py` | The traced netlist: every part, pin, net and its evidence (single source of truth) |
+| `tools/pcb_data.py`, `tools/gen_pcb.py` | Measured part positions and copper; builds the PCB |
 | `tools/gen_schematic.py` | Draws the schematic from `netlist_data.py`, checks the drawing connects exactly those nets, and writes `docs/netlist.md` |
 
 ## Read, traced and inferred
@@ -120,6 +127,29 @@ and PR (VDD, traced). P1 sits on the large copper area round header pad 1
 If Tim meant something other than the board connectors by "headers" (for
 example the KiCad file headers), say so and I'll cover that too.
 
+## PCB
+
+`fan-controller.kicad_pcb` recreates both boards from the photos:
+
+- **Power board**, about 88 x 52 mm (+-5 %), measured on photo 9 after
+  straightening it, and checked against photo 10. Every part sits on its
+  photographed pads; through-hole parts are on the component side and the SMD
+  parts on the solder side, as on the real board. The copper that was
+  followed in photo 9 is drawn on the solder side: the mains areas, the
+  transformer to BD1 islands, the GND frame, the VDD and battery areas and the
+  thin tracks round Q3, Q4, R5, R6, C4 and the wire links. The relay's routed
+  isolation slot is in the outline.
+- **Display board**, about 125 x 32 mm, from photos 27 and 28 (component side
+  only, at an angle). The MCU end is measured; the far end, C101 and the four
+  buttons are placeholders, marked on the board. No copper is drawn.
+
+Connections that were not followed stay as ratsnest lines. KiCad's schematic
+parity check finds no differences and DRC finds no copper errors; see
+[docs/cross-check.md](docs/cross-check.md) for the three-way check against the
+photos, what it changed, and the open questions.
+
+![Solder side: photo 9 and the PCB overlaid](docs/compare/power-solder-side-overlay.png)
+
 ## Which MCU
 
 U101 is an unmarked 44-lead QFP. The best guess is a **Sino Wealth
@@ -136,8 +166,13 @@ the display board's underside was not photographed.
 | Clock with a backup cell | It runs from 2.0 V to 5.5 V and takes a 32.768 kHz watch crystal |
 
 Runners-up: other Sino Wealth SH79F parts that have an LCD driver and a
-44-lead package. The schematic's MCU symbol uses function names, not
-package pin numbers, for this reason.
+44-lead package.
+
+The MCU symbol and footprint are numbered by the SH79F3283's LQFP-44 pinout.
+VDD (12), VSS (7), the debug pins (27 to 30), BUZ (11) and the COM/SEG pins
+follow from its datasheet. Which port drives the relay, backlight, keys, ADC
+and J10 pads 5 and 6 is a placeholder (`U101_PINS` in `tools/netlist_data.py`),
+because the display board's underside wasn't photographed.
 
 ## Reading the firmware
 
@@ -203,6 +238,9 @@ kicad-cli sch erc --severity-all -o docs/erc.rpt fan-controller.kicad_sch
 kicad-cli sch export pdf -o fan-controller.pdf fan-controller.kicad_sch
 kicad-cli sch export svg -o docs/svg fan-controller.kicad_sch
 kicad-cli sch export netlist -o docs/fan-controller.net fan-controller.kicad_sch
+python3 -I tools/gen_pcb.py /usr/share/kicad/footprints-flat .   # a folder of the library .kicad_mod files it uses
+# fill the zones (pcbnew Python: ZONE_FILLER), then:
+kicad-cli pcb drc --schematic-parity --severity-all -o docs/drc.rpt fan-controller.kicad_pcb
 ```
 
 Change connections in `tools/netlist_data.py`. The generator refuses to write

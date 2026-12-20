@@ -4,7 +4,7 @@
 (generator_version "9.0")
 (uuid "34550beb-3f50-5dde-8610-a846dc2d5d06")
 (paper "A3")
-(title_block (title "LF5390B fan controller: display board") (date "2026-12-20") (rev "B") (company "Tim 'mithro' Ansell") (comment 1 "Only the top side was photographed: every connection on this sheet is inferred.") (comment 2 "U101 is unmarked; best guess Sino Wealth SH79F3283 (see README).") (comment 3 "Reverse-engineered from photos (20 Dec 2026). Not checked with a meter."))
+(title_block (title "LF5390B fan controller: display board") (date "2026-12-20") (rev "C") (company "Tim 'mithro' Ansell") (comment 1 "Only the top side was photographed: every connection on this sheet is inferred.") (comment 2 "U101 is unmarked; best guess Sino Wealth SH79F3283 (see README).") (comment 3 "Reverse-engineered from photos (20 Dec 2026). Not checked with a meter."))
 (lib_symbols
 (symbol "Connector_Generic:Conn_01x06"
       (pin_names
@@ -1052,8 +1052,6 @@
                 (size 1.27 1.27))))))
       (embedded_fonts no))
 (symbol "fan-controller:MCU_LCD_44_Unmarked"
-      (pin_numbers
-        (hide yes))
       (pin_names
         (offset 1.016))
       (exclude_from_sim no)
@@ -1081,7 +1079,7 @@
           (font
             (size 1.27 1.27))
           (hide yes)))
-      (property "Description" "Unmarked 44-lead QFP microcontroller with segment LCD driver. Pin names are functions; package pin numbers unknown. Best guess Sino Wealth SH79F3283."
+      (property "Description" "Unmarked 44-lead QFP microcontroller with segment LCD driver. Numbered as a Sino Wealth SH79F3283 (LQFP-44), the best guess."
         (at 0 0 0)
         (effects
           (font
@@ -1104,62 +1102,161 @@
             (effects
               (font
                 (size 1.27 1.27))))
-          (number "VDD"
+          (number "12"
+            (effects
+              (font
+                (size 1.27 1.27)))))
+        (pin no_connect line
+          (at -20.32 25.4 0)
+          (length 2.54)
+          (name "P5.0/XTAL1"
+            (effects
+              (font
+                (size 1.27 1.27))))
+          (number "8"
             (effects
               (font
                 (size 1.27 1.27)))))
         (pin input line
           (at -20.32 22.86 0)
           (length 2.54)
-          (name "ADC"
+          (name "P4.0/AN0"
             (effects
               (font
                 (size 1.27 1.27))))
-          (number "ADC"
+          (number "18"
+            (effects
+              (font
+                (size 1.27 1.27)))))
+        (pin no_connect line
+          (at -20.32 20.32 0)
+          (length 2.54)
+          (name "P5.1/XTAL2"
+            (effects
+              (font
+                (size 1.27 1.27))))
+          (number "9"
+            (effects
+              (font
+                (size 1.27 1.27)))))
+        (pin no_connect line
+          (at -20.32 17.78 0)
+          (length 2.54)
+          (name "P5.2/RST"
+            (effects
+              (font
+                (size 1.27 1.27))))
+          (number "10"
+            (effects
+              (font
+                (size 1.27 1.27)))))
+        (pin no_connect line
+          (at -20.32 15.24 0)
+          (length 2.54)
+          (name "P4.4/AVREF"
+            (effects
+              (font
+                (size 1.27 1.27))))
+          (number "14"
             (effects
               (font
                 (size 1.27 1.27)))))
         (pin input line
           (at -20.32 12.7 0)
           (length 2.54)
-          (name "KEY1"
+          (name "P4.1"
             (effects
               (font
                 (size 1.27 1.27))))
-          (number "KEY1"
+          (number "17"
             (effects
               (font
                 (size 1.27 1.27)))))
         (pin input line
           (at -20.32 10.16 0)
           (length 2.54)
-          (name "KEY2"
+          (name "P4.2"
             (effects
               (font
                 (size 1.27 1.27))))
-          (number "KEY2"
+          (number "16"
             (effects
               (font
                 (size 1.27 1.27)))))
         (pin input line
           (at -20.32 7.62 0)
           (length 2.54)
-          (name "KEY3"
+          (name "P4.3"
             (effects
               (font
                 (size 1.27 1.27))))
-          (number "KEY3"
+          (number "15"
             (effects
               (font
                 (size 1.27 1.27)))))
         (pin input line
           (at -20.32 5.08 0)
           (length 2.54)
-          (name "KEY4"
+          (name "P0.5"
             (effects
               (font
                 (size 1.27 1.27))))
-          (number "KEY4"
+          (number "4"
+            (effects
+              (font
+                (size 1.27 1.27)))))
+        (pin no_connect line
+          (at -20.32 2.54 0)
+          (length 2.54)
+          (name "P0.4"
+            (effects
+              (font
+                (size 1.27 1.27))))
+          (number "3"
+            (effects
+              (font
+                (size 1.27 1.27)))))
+        (pin no_connect line
+          (at -20.32 0 0)
+          (length 2.54)
+          (name "P0.6/XTALX2"
+            (effects
+              (font
+                (size 1.27 1.27))))
+          (number "5"
+            (effects
+              (font
+                (size 1.27 1.27)))))
+        (pin no_connect line
+          (at -20.32 -2.54 0)
+          (length 2.54)
+          (name "P0.7/XTALX1"
+            (effects
+              (font
+                (size 1.27 1.27))))
+          (number "6"
+            (effects
+              (font
+                (size 1.27 1.27)))))
+        (pin no_connect line
+          (at -20.32 -5.08 0)
+          (length 2.54)
+          (name "P4.5"
+            (effects
+              (font
+                (size 1.27 1.27))))
+          (number "13"
+            (effects
+              (font
+                (size 1.27 1.27)))))
+        (pin no_connect line
+          (at -20.32 -7.62 0)
+          (length 2.54)
+          (name "P3.7"
+            (effects
+              (font
+                (size 1.27 1.27))))
+          (number "19"
             (effects
               (font
                 (size 1.27 1.27)))))
@@ -1170,7 +1267,7 @@
             (effects
               (font
                 (size 1.27 1.27))))
-          (number "ISP_S"
+          (number "28"
             (effects
               (font
                 (size 1.27 1.27)))))
@@ -1181,7 +1278,7 @@
             (effects
               (font
                 (size 1.27 1.27))))
-          (number "ISP_O"
+          (number "27"
             (effects
               (font
                 (size 1.27 1.27)))))
@@ -1192,7 +1289,7 @@
             (effects
               (font
                 (size 1.27 1.27))))
-          (number "ISP_I"
+          (number "29"
             (effects
               (font
                 (size 1.27 1.27)))))
@@ -1203,7 +1300,29 @@
             (effects
               (font
                 (size 1.27 1.27))))
-          (number "ISP_K"
+          (number "30"
+            (effects
+              (font
+                (size 1.27 1.27)))))
+        (pin no_connect line
+          (at -20.32 -20.32 0)
+          (length 2.54)
+          (name "P3.6"
+            (effects
+              (font
+                (size 1.27 1.27))))
+          (number "20"
+            (effects
+              (font
+                (size 1.27 1.27)))))
+        (pin no_connect line
+          (at -20.32 -22.86 0)
+          (length 2.54)
+          (name "P3.5"
+            (effects
+              (font
+                (size 1.27 1.27))))
+          (number "21"
             (effects
               (font
                 (size 1.27 1.27)))))
@@ -1214,227 +1333,249 @@
             (effects
               (font
                 (size 1.27 1.27))))
-          (number "VSS"
+          (number "7"
             (effects
               (font
                 (size 1.27 1.27)))))
         (pin output line
           (at 20.32 27.94 180)
           (length 2.54)
-          (name "BL"
+          (name "P0.3/PWM0A"
             (effects
               (font
                 (size 1.27 1.27))))
-          (number "BL"
+          (number "2"
             (effects
               (font
                 (size 1.27 1.27)))))
         (pin output line
           (at 20.32 25.4 180)
           (length 2.54)
-          (name "RELAY"
+          (name "P2.7"
             (effects
               (font
                 (size 1.27 1.27))))
-          (number "RLY"
+          (number "42"
             (effects
               (font
                 (size 1.27 1.27)))))
         (pin output line
           (at 20.32 22.86 180)
           (length 2.54)
-          (name "BUZZER"
+          (name "P5.3/BUZ"
             (effects
               (font
                 (size 1.27 1.27))))
-          (number "BUZ"
+          (number "11"
+            (effects
+              (font
+                (size 1.27 1.27)))))
+        (pin no_connect line
+          (at 20.32 20.32 180)
+          (length 2.54)
+          (name "P0.2"
+            (effects
+              (font
+                (size 1.27 1.27))))
+          (number "1"
             (effects
               (font
                 (size 1.27 1.27)))))
         (pin bidirectional line
           (at 20.32 17.78 180)
           (length 2.54)
-          (name "IO5"
+          (name "P0.0"
             (effects
               (font
                 (size 1.27 1.27))))
-          (number "IO5"
+          (number "43"
             (effects
               (font
                 (size 1.27 1.27)))))
         (pin bidirectional line
           (at 20.32 15.24 180)
           (length 2.54)
-          (name "IO6"
+          (name "P0.1"
             (effects
               (font
                 (size 1.27 1.27))))
-          (number "IO6"
+          (number "44"
+            (effects
+              (font
+                (size 1.27 1.27)))))
+        (pin no_connect line
+          (at 20.32 12.7 180)
+          (length 2.54)
+          (name "P3.4"
+            (effects
+              (font
+                (size 1.27 1.27))))
+          (number "22"
             (effects
               (font
                 (size 1.27 1.27)))))
         (pin output line
           (at 20.32 10.16 180)
           (length 2.54)
-          (name "COM/SEG1"
+          (name "P3.0/COM1"
             (effects
               (font
                 (size 1.27 1.27))))
-          (number "LCD1"
+          (number "26"
             (effects
               (font
                 (size 1.27 1.27)))))
         (pin output line
           (at 20.32 7.62 180)
           (length 2.54)
-          (name "COM/SEG2"
+          (name "P3.1/COM2"
             (effects
               (font
                 (size 1.27 1.27))))
-          (number "LCD2"
+          (number "25"
             (effects
               (font
                 (size 1.27 1.27)))))
         (pin output line
           (at 20.32 5.08 180)
           (length 2.54)
-          (name "COM/SEG3"
+          (name "P3.2/COM3"
             (effects
               (font
                 (size 1.27 1.27))))
-          (number "LCD3"
+          (number "24"
             (effects
               (font
                 (size 1.27 1.27)))))
         (pin output line
           (at 20.32 2.54 180)
           (length 2.54)
-          (name "COM/SEG4"
+          (name "P3.3/COM4"
             (effects
               (font
                 (size 1.27 1.27))))
-          (number "LCD4"
+          (number "23"
             (effects
               (font
                 (size 1.27 1.27)))))
         (pin output line
           (at 20.32 0 180)
           (length 2.54)
-          (name "COM/SEG5"
+          (name "P1.4/SEG5"
             (effects
               (font
                 (size 1.27 1.27))))
-          (number "LCD5"
+          (number "31"
             (effects
               (font
                 (size 1.27 1.27)))))
         (pin output line
           (at 20.32 -2.54 180)
           (length 2.54)
-          (name "COM/SEG6"
+          (name "P1.5/SEG6"
             (effects
               (font
                 (size 1.27 1.27))))
-          (number "LCD6"
+          (number "32"
             (effects
               (font
                 (size 1.27 1.27)))))
         (pin output line
           (at 20.32 -5.08 180)
           (length 2.54)
-          (name "COM/SEG7"
+          (name "P1.6/SEG7"
             (effects
               (font
                 (size 1.27 1.27))))
-          (number "LCD7"
+          (number "33"
             (effects
               (font
                 (size 1.27 1.27)))))
         (pin output line
           (at 20.32 -7.62 180)
           (length 2.54)
-          (name "COM/SEG8"
+          (name "P1.7/SEG8"
             (effects
               (font
                 (size 1.27 1.27))))
-          (number "LCD8"
+          (number "34"
             (effects
               (font
                 (size 1.27 1.27)))))
         (pin output line
           (at 20.32 -10.16 180)
           (length 2.54)
-          (name "COM/SEG9"
+          (name "P2.0/SEG9"
             (effects
               (font
                 (size 1.27 1.27))))
-          (number "LCD9"
+          (number "35"
             (effects
               (font
                 (size 1.27 1.27)))))
         (pin output line
           (at 20.32 -12.7 180)
           (length 2.54)
-          (name "COM/SEG10"
+          (name "P2.1/SEG10"
             (effects
               (font
                 (size 1.27 1.27))))
-          (number "LCD10"
+          (number "36"
             (effects
               (font
                 (size 1.27 1.27)))))
         (pin output line
           (at 20.32 -15.24 180)
           (length 2.54)
-          (name "COM/SEG11"
+          (name "P2.2/SEG11"
             (effects
               (font
                 (size 1.27 1.27))))
-          (number "LCD11"
+          (number "37"
             (effects
               (font
                 (size 1.27 1.27)))))
         (pin output line
           (at 20.32 -17.78 180)
           (length 2.54)
-          (name "COM/SEG12"
+          (name "P2.3/SEG12"
             (effects
               (font
                 (size 1.27 1.27))))
-          (number "LCD12"
+          (number "38"
             (effects
               (font
                 (size 1.27 1.27)))))
         (pin output line
           (at 20.32 -20.32 180)
           (length 2.54)
-          (name "COM/SEG13"
+          (name "P2.4/SEG13"
             (effects
               (font
                 (size 1.27 1.27))))
-          (number "LCD13"
+          (number "39"
             (effects
               (font
                 (size 1.27 1.27)))))
         (pin output line
           (at 20.32 -22.86 180)
           (length 2.54)
-          (name "COM/SEG14"
+          (name "P2.5/SEG14"
             (effects
               (font
                 (size 1.27 1.27))))
-          (number "LCD14"
+          (number "40"
             (effects
               (font
                 (size 1.27 1.27)))))
         (pin output line
           (at 20.32 -25.4 180)
           (length 2.54)
-          (name "COM/SEG15"
+          (name "P2.6/SEG15"
             (effects
               (font
                 (size 1.27 1.27))))
-          (number "LCD15"
+          (number "41"
             (effects
               (font
                 (size 1.27 1.27))))))
@@ -1601,157 +1742,170 @@
 (rectangle (start 15.24 58.42) (end 405.13 200.66) (stroke (width 0.254) (type dash) (color 72 72 72 1)) (fill (type none)) (uuid "d9cab8c5-0850-5dfb-a7d8-83da506c47d8"))
 (text "DISPLAY BOARD (FRONT PANEL)" (exclude_from_sim no) (at 16.51 59.69 0) (effects (font (size 1.778 1.778) (bold yes)) (justify left top)) (uuid "83ace765-6326-5ee9-8ef6-b1a0b6796eb8"))
 (text "Underside not photographed, so all nets here are inferred from the parts, the ISP silkscreen and the power board" (exclude_from_sim no) (at 16.51 62.484 0) (effects (font (size 1.27 1.27) (italic yes)) (justify left top)) (uuid "728c20b9-3336-5619-a7e4-9b85e93a26f0"))
-(symbol (lib_id "fan-controller:MCU_LCD_44_Unmarked") (at 200.66 127 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "69997293-0054-5933-9808-32195b5ed2d0") (property "Reference" "U101" (at 200.66 88.9 0) (effects (font (size 1.27 1.27)))) (property "Value" "SH79F3283? (inferred)" (at 200.66 91.44 0) (effects (font (size 1.27 1.27)))) (property "Evidence" "[R I]" (at 200.66 93.98 0) (effects (font (size 1.0 1.0) (italic yes)))) (property "Footprint" "Package_QFP:LQFP-44_10x10mm_P0.8mm" (at 200.66 127 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Datasheet" "" (at 200.66 127 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Silkscreen" "IC1" (at 200.66 127 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Source" "Read (44 leads, no marking); part number and all pin functions inferred" (at 200.66 127 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Board" "Display board" (at 200.66 127 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Photos" "15, 27-33" (at 200.66 127 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Notes" "Unmarked LQFP-44. Best guess Sino Wealth SH79F3283 (8051 with LCD driver): the ISP header G K I O S V matches its 4-wire debug port TCK/TDI/TDO/TMS (P1.3/P1.2/P1.0/P1.1). Pin names are functions, not package pin numbers." (at 200.66 127 0) (effects (font (size 1.27 1.27)) (hide yes))) (pin "VDD" (uuid "43aa4c86-02c5-5993-a20b-b04db87aa7cd")) (pin "ADC" (uuid "fa5c55b8-961a-5b5d-ba5c-0f85f4c17b87")) (pin "KEY1" (uuid "c85f0f91-a378-55ec-a96b-357b401f687a")) (pin "KEY2" (uuid "301cf7ec-484d-5c26-aaf2-81ae19fdfce3")) (pin "KEY3" (uuid "90ef459f-0581-5c72-864e-dbc709a3af00")) (pin "KEY4" (uuid "855f19dc-3033-5146-85aa-5b9665561614")) (pin "ISP_S" (uuid "5f7fbefe-9e77-57e8-8fa2-b53e8e2854da")) (pin "ISP_O" (uuid "59f699ed-bd6c-5de2-9bbd-08e707ad4ddf")) (pin "ISP_I" (uuid "236b8c09-2f28-56af-98f5-757c60769315")) (pin "ISP_K" (uuid "8c2c3c2e-4958-5d09-97c2-0a3ae107d435")) (pin "VSS" (uuid "14ea1034-0ff7-58bd-8b40-0caaac268d3c")) (pin "BL" (uuid "b47172f6-3a3b-510c-b474-6d559a7eb4b4")) (pin "RLY" (uuid "a47779e1-b1cb-51b0-bfcb-f1153a75c0dc")) (pin "BUZ" (uuid "5d16f4e3-7a7f-5b6f-a7e5-3299109eeb67")) (pin "IO5" (uuid "b0c4b157-300c-5916-9eb7-2b803230778d")) (pin "IO6" (uuid "c203174b-eb58-5088-b3d0-3d25fef41990")) (pin "LCD1" (uuid "cd674672-0839-51a1-9a6d-6e86d71d00e0")) (pin "LCD2" (uuid "ff9f5236-b576-571c-8e88-7d11d1685791")) (pin "LCD3" (uuid "b8eba974-c487-5348-a38c-325f608ddd58")) (pin "LCD4" (uuid "61353d1e-1bec-563b-af3b-731b2378e2be")) (pin "LCD5" (uuid "bbdc44d9-7816-5b5f-9c15-c3b5990e3278")) (pin "LCD6" (uuid "62849bc7-2a67-5b70-8a8a-60f56d7e9c0c")) (pin "LCD7" (uuid "6774ab46-2e61-549a-b1f4-3255e5b3b9ef")) (pin "LCD8" (uuid "8b00398d-e8ee-5da9-976c-9a1504cb0c8f")) (pin "LCD9" (uuid "2fbd5b07-037e-524a-b979-a2a6eef122fb")) (pin "LCD10" (uuid "86950ebc-23ac-514f-8b5c-2c4787d774a2")) (pin "LCD11" (uuid "6531c41e-c9de-5bb8-b791-dbc5ca2cf8df")) (pin "LCD12" (uuid "03e144a8-d2c1-5c84-b6bd-52034c0d4c5b")) (pin "LCD13" (uuid "6ac0e8f6-1a67-5c5a-a4cf-62ac8ffcaff2")) (pin "LCD14" (uuid "4a3c24d6-0a49-55da-9cb5-667db5c80cd3")) (pin "LCD15" (uuid "1d6a44f8-f4d7-5727-bd5b-bf2550c1bea3")) (instances (project "fan-controller" (path "/2779cfa7-1c9d-53ba-a1e3-f25c8c2b00de/34550beb-3f50-5dde-8610-a846dc2d5d06" (reference "U101") (unit 1)))))
-(symbol (lib_id "power:VDD") (at 172.72 93.98 0) (unit 1) (exclude_from_sim no) (in_bom no) (on_board no) (dnp no) (uuid "91d441db-6039-5f18-ba9c-f71d6436efaa") (property "Reference" "#PWR301" (at 172.72 93.98 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Value" "VDD" (at 172.72 90.17 0) (effects (font (size 1.27 1.27)))) (property "Footprint" "" (at 172.72 93.98 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Datasheet" "" (at 172.72 93.98 0) (effects (font (size 1.27 1.27)) (hide yes))) (pin "1" (uuid "dc7d2893-4f5f-5ecd-a54a-76f095e73fbc")) (instances (project "fan-controller" (path "/2779cfa7-1c9d-53ba-a1e3-f25c8c2b00de/34550beb-3f50-5dde-8610-a846dc2d5d06" (reference "#PWR301") (unit 1)))))
-(symbol (lib_id "power:GND") (at 172.72 157.48 0) (unit 1) (exclude_from_sim no) (in_bom no) (on_board no) (dnp no) (uuid "36cfbc24-5c14-5500-9803-704378eac14c") (property "Reference" "#PWR302" (at 172.72 157.48 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Value" "GND" (at 172.72 161.29 0) (effects (font (size 1.27 1.27)))) (property "Footprint" "" (at 172.72 157.48 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Datasheet" "" (at 172.72 157.48 0) (effects (font (size 1.27 1.27)) (hide yes))) (pin "1" (uuid "59c4af23-480a-5413-85ce-9a97214cfbbd")) (instances (project "fan-controller" (path "/2779cfa7-1c9d-53ba-a1e3-f25c8c2b00de/34550beb-3f50-5dde-8610-a846dc2d5d06" (reference "#PWR302") (unit 1)))))
-(symbol (lib_id "Device:R") (at 165.1 104.14 90) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "7f292459-a92c-567f-8be5-8f0671545f68") (property "Reference" "R103" (at 165.1 96.52 90) (effects (font (size 1.27 1.27)))) (property "Value" "47k (473)" (at 165.1 99.06 90) (effects (font (size 1.27 1.27)))) (property "Evidence" "[R I]" (at 165.1 101.6 90) (effects (font (size 1.0 1.0) (italic yes)))) (property "Footprint" "Resistor_SMD:R_0805_2012Metric" (at 165.1 104.14 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Datasheet" "" (at 165.1 104.14 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Silkscreen" "R3" (at 165.1 104.14 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Source" "Read (marking 473); nets inferred" (at 165.1 104.14 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Board" "Display board" (at 165.1 104.14 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Photos" "27, 29, 31" (at 165.1 104.14 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Notes" "Series resistor into the ADC pin (inferred)." (at 165.1 104.14 0) (effects (font (size 1.27 1.27)) (hide yes))) (pin "1" (uuid "12389268-b072-5605-9be8-5876a609eb55")) (pin "2" (uuid "bb6a15d5-1ca2-585a-9b19-aec5b8f03235")) (instances (project "fan-controller" (path "/2779cfa7-1c9d-53ba-a1e3-f25c8c2b00de/34550beb-3f50-5dde-8610-a846dc2d5d06" (reference "R103") (unit 1)))))
-(symbol (lib_id "Device:R") (at 152.4 96.52 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "e29c6dae-7137-592f-813a-5a3576d7b9af") (property "Reference" "R104" (at 149.86 93.98 0) (effects (font (size 1.27 1.27)) (justify right))) (property "Value" "10k (103)" (at 149.86 96.52 0) (effects (font (size 1.27 1.27)) (justify right))) (property "Evidence" "[R I]" (at 149.86 99.06 0) (effects (font (size 1.0 1.0) (italic yes)) (justify right))) (property "Footprint" "Resistor_SMD:R_0805_2012Metric" (at 152.4 96.52 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Datasheet" "" (at 152.4 96.52 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Silkscreen" "R4" (at 152.4 96.52 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Source" "Read (marking 103); nets inferred" (at 152.4 96.52 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Board" "Display board" (at 152.4 96.52 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Photos" "29, 31" (at 152.4 96.52 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Notes" "Pull-up for the NTC divider (inferred)." (at 152.4 96.52 0) (effects (font (size 1.27 1.27)) (hide yes))) (pin "1" (uuid "f1b55a61-335f-580d-b40f-477566da6045")) (pin "2" (uuid "dc5f7c79-9002-5f14-a048-d7c4d56a4c36")) (instances (project "fan-controller" (path "/2779cfa7-1c9d-53ba-a1e3-f25c8c2b00de/34550beb-3f50-5dde-8610-a846dc2d5d06" (reference "R104") (unit 1)))))
-(symbol (lib_id "power:VDD") (at 152.4 92.71 0) (unit 1) (exclude_from_sim no) (in_bom no) (on_board no) (dnp no) (uuid "ede4c1bb-3f75-5bd0-b874-efd8c61beb29") (property "Reference" "#PWR303" (at 152.4 92.71 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Value" "VDD" (at 152.4 88.9 0) (effects (font (size 1.27 1.27)))) (property "Footprint" "" (at 152.4 92.71 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Datasheet" "" (at 152.4 92.71 0) (effects (font (size 1.27 1.27)) (hide yes))) (pin "1" (uuid "2b69c946-221e-5589-8f53-1702add00616")) (instances (project "fan-controller" (path "/2779cfa7-1c9d-53ba-a1e3-f25c8c2b00de/34550beb-3f50-5dde-8610-a846dc2d5d06" (reference "#PWR303") (unit 1)))))
-(global_label "NTC_SENSE" (shape input) (at 137.16 104.14 180) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify right)) (uuid "1dee2e07-8e1e-5ab9-9315-e43f6bf0410a") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 137.16 104.14 0) (effects (font (size 1.27 1.27)) (hide yes))))
-(text "NTC divider: VDD - R104 - NTC_SENSE - probe - GND.\nR103 feeds the ADC pin." (exclude_from_sim no) (at 116.84 83.82 0) (effects (font (size 1.27 1.27)) (justify left top)) (uuid "6f470edc-bf94-55de-9570-49b3d7ff84ec"))
-(label "KEY1" (at 172.72 114.3 180) (effects (font (size 1.27 1.27)) (justify right bottom)) (uuid "d6c200c9-7480-5ff5-b8c5-3a00285c6876"))
-(label "KEY2" (at 172.72 116.84 180) (effects (font (size 1.27 1.27)) (justify right bottom)) (uuid "2c348fac-d1b3-5a8c-b048-1b2b4bc13612"))
-(label "KEY3" (at 172.72 119.38 180) (effects (font (size 1.27 1.27)) (justify right bottom)) (uuid "c1ce9588-313f-5584-9af9-bf60caab0dfe"))
-(label "KEY4" (at 172.72 121.92 180) (effects (font (size 1.27 1.27)) (justify right bottom)) (uuid "aa649632-41e6-5538-b491-ebcd26670ea7"))
-(symbol (lib_id "Switch:SW_Push") (at 93.98 116.84 0) (mirror y) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "968805e0-3625-5a32-a951-e17fc2b3d66b") (property "Reference" "SW101" (at 93.98 107.95 0) (effects (font (size 1.27 1.27)))) (property "Value" "1 CLOCK SET" (at 93.98 110.49 0) (effects (font (size 1.27 1.27)))) (property "Evidence" "[R I]" (at 93.98 113.03 0) (effects (font (size 1.0 1.0) (italic yes)))) (property "Footprint" "Button_Switch_THT:SW_PUSH_6mm" (at 93.98 116.84 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Datasheet" "" (at 93.98 116.84 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Silkscreen" "(front panel)" (at 93.98 116.84 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Source" "Read (front panel label); nets inferred" (at 93.98 116.84 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Board" "Display board" (at 93.98 116.84 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Photos" "9, 45-49" (at 93.98 116.84 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Notes" "" (at 93.98 116.84 0) (effects (font (size 1.27 1.27)) (hide yes))) (pin "1" (uuid "e0879dc2-6543-5a73-88dd-e9ea853548cc")) (pin "2" (uuid "d279b900-02a5-53d0-a98f-cf0e6c1b48e9")) (instances (project "fan-controller" (path "/2779cfa7-1c9d-53ba-a1e3-f25c8c2b00de/34550beb-3f50-5dde-8610-a846dc2d5d06" (reference "SW101") (unit 1)))))
-(label "KEY1" (at 109.22 116.84 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "f5e54a0e-7f11-501c-a708-7f1886666661"))
-(symbol (lib_id "power:GND") (at 83.82 119.38 0) (unit 1) (exclude_from_sim no) (in_bom no) (on_board no) (dnp no) (uuid "95ef18ca-9d27-5cd4-9c33-09b61481546d") (property "Reference" "#PWR304" (at 83.82 119.38 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Value" "GND" (at 83.82 123.19 0) (effects (font (size 1.27 1.27)))) (property "Footprint" "" (at 83.82 119.38 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Datasheet" "" (at 83.82 119.38 0) (effects (font (size 1.27 1.27)) (hide yes))) (pin "1" (uuid "7e3443fc-24f1-5e47-89ab-2f3ab42ead1f")) (instances (project "fan-controller" (path "/2779cfa7-1c9d-53ba-a1e3-f25c8c2b00de/34550beb-3f50-5dde-8610-a846dc2d5d06" (reference "#PWR304") (unit 1)))))
-(symbol (lib_id "Switch:SW_Push") (at 93.98 132.08 0) (mirror y) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "60e90165-3994-5d63-a372-1b866ad2a9f1") (property "Reference" "SW102" (at 93.98 123.19 0) (effects (font (size 1.27 1.27)))) (property "Value" "2. TEMP SET" (at 93.98 125.73 0) (effects (font (size 1.27 1.27)))) (property "Evidence" "[R I]" (at 93.98 128.27 0) (effects (font (size 1.0 1.0) (italic yes)))) (property "Footprint" "Button_Switch_THT:SW_PUSH_6mm" (at 93.98 132.08 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Datasheet" "" (at 93.98 132.08 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Silkscreen" "(front panel)" (at 93.98 132.08 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Source" "Read (front panel label); nets inferred" (at 93.98 132.08 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Board" "Display board" (at 93.98 132.08 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Photos" "9, 45-49" (at 93.98 132.08 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Notes" "" (at 93.98 132.08 0) (effects (font (size 1.27 1.27)) (hide yes))) (pin "1" (uuid "f09da8a4-dfc7-5e20-a677-4c2054e6fa8a")) (pin "2" (uuid "2ca2fffc-1c8f-55d0-aaa3-1801ec70bb15")) (instances (project "fan-controller" (path "/2779cfa7-1c9d-53ba-a1e3-f25c8c2b00de/34550beb-3f50-5dde-8610-a846dc2d5d06" (reference "SW102") (unit 1)))))
-(label "KEY2" (at 109.22 132.08 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "48d13be6-bdfe-5594-a0df-6b17ac3cf95b"))
-(symbol (lib_id "power:GND") (at 83.82 134.62 0) (unit 1) (exclude_from_sim no) (in_bom no) (on_board no) (dnp no) (uuid "730c54c0-8cd6-57e2-8191-cb82198351b1") (property "Reference" "#PWR305" (at 83.82 134.62 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Value" "GND" (at 83.82 138.43 0) (effects (font (size 1.27 1.27)))) (property "Footprint" "" (at 83.82 134.62 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Datasheet" "" (at 83.82 134.62 0) (effects (font (size 1.27 1.27)) (hide yes))) (pin "1" (uuid "bc49c68a-d9a5-50fc-9472-cdf6acd1c07e")) (instances (project "fan-controller" (path "/2779cfa7-1c9d-53ba-a1e3-f25c8c2b00de/34550beb-3f50-5dde-8610-a846dc2d5d06" (reference "#PWR305") (unit 1)))))
-(symbol (lib_id "Switch:SW_Push") (at 93.98 147.32 0) (mirror y) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "a51f3509-236d-52e2-8d38-01b098bd9c6f") (property "Reference" "SW103" (at 93.98 138.43 0) (effects (font (size 1.27 1.27)))) (property "Value" "3. UP" (at 93.98 140.97 0) (effects (font (size 1.27 1.27)))) (property "Evidence" "[R I]" (at 93.98 143.51 0) (effects (font (size 1.0 1.0) (italic yes)))) (property "Footprint" "Button_Switch_THT:SW_PUSH_6mm" (at 93.98 147.32 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Datasheet" "" (at 93.98 147.32 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Silkscreen" "(front panel)" (at 93.98 147.32 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Source" "Read (front panel label); nets inferred" (at 93.98 147.32 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Board" "Display board" (at 93.98 147.32 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Photos" "9, 45-49" (at 93.98 147.32 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Notes" "" (at 93.98 147.32 0) (effects (font (size 1.27 1.27)) (hide yes))) (pin "1" (uuid "cf442d06-d559-5849-8f0e-70b00f3c0296")) (pin "2" (uuid "57eb6e93-8fc8-5f8d-aa55-ae4e001bcccc")) (instances (project "fan-controller" (path "/2779cfa7-1c9d-53ba-a1e3-f25c8c2b00de/34550beb-3f50-5dde-8610-a846dc2d5d06" (reference "SW103") (unit 1)))))
-(label "KEY3" (at 109.22 147.32 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "bff7ab4f-ab6e-5c56-801b-c2b1937e8774"))
-(symbol (lib_id "power:GND") (at 83.82 149.86 0) (unit 1) (exclude_from_sim no) (in_bom no) (on_board no) (dnp no) (uuid "96feee81-26cf-5798-81f4-44da91c963b4") (property "Reference" "#PWR306" (at 83.82 149.86 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Value" "GND" (at 83.82 153.67 0) (effects (font (size 1.27 1.27)))) (property "Footprint" "" (at 83.82 149.86 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Datasheet" "" (at 83.82 149.86 0) (effects (font (size 1.27 1.27)) (hide yes))) (pin "1" (uuid "63c41a65-4c18-509e-ac08-624157d56fc8")) (instances (project "fan-controller" (path "/2779cfa7-1c9d-53ba-a1e3-f25c8c2b00de/34550beb-3f50-5dde-8610-a846dc2d5d06" (reference "#PWR306") (unit 1)))))
-(symbol (lib_id "Switch:SW_Push") (at 93.98 162.56 0) (mirror y) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "b827cc79-8c80-5ac4-bb35-954af5c516fc") (property "Reference" "SW104" (at 93.98 153.67 0) (effects (font (size 1.27 1.27)))) (property "Value" "4. DOWN" (at 93.98 156.21 0) (effects (font (size 1.27 1.27)))) (property "Evidence" "[R I]" (at 93.98 158.75 0) (effects (font (size 1.0 1.0) (italic yes)))) (property "Footprint" "Button_Switch_THT:SW_PUSH_6mm" (at 93.98 162.56 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Datasheet" "" (at 93.98 162.56 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Silkscreen" "(front panel)" (at 93.98 162.56 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Source" "Read (front panel label); nets inferred" (at 93.98 162.56 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Board" "Display board" (at 93.98 162.56 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Photos" "9, 45-49" (at 93.98 162.56 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Notes" "" (at 93.98 162.56 0) (effects (font (size 1.27 1.27)) (hide yes))) (pin "1" (uuid "8c588be0-394c-56eb-a6e1-f5b429d33458")) (pin "2" (uuid "8853fe47-0bcb-53da-96f3-de82ead2b79d")) (instances (project "fan-controller" (path "/2779cfa7-1c9d-53ba-a1e3-f25c8c2b00de/34550beb-3f50-5dde-8610-a846dc2d5d06" (reference "SW104") (unit 1)))))
-(label "KEY4" (at 109.22 162.56 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "d4deed59-c90b-55e1-8d24-ea34050f9220"))
-(symbol (lib_id "power:GND") (at 83.82 165.1 0) (unit 1) (exclude_from_sim no) (in_bom no) (on_board no) (dnp no) (uuid "c1d76b36-d5fc-58d3-9331-650ea7e0ca53") (property "Reference" "#PWR307" (at 83.82 165.1 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Value" "GND" (at 83.82 168.91 0) (effects (font (size 1.27 1.27)))) (property "Footprint" "" (at 83.82 165.1 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Datasheet" "" (at 83.82 165.1 0) (effects (font (size 1.27 1.27)) (hide yes))) (pin "1" (uuid "43290310-6214-5769-91a9-168acbc88cac")) (instances (project "fan-controller" (path "/2779cfa7-1c9d-53ba-a1e3-f25c8c2b00de/34550beb-3f50-5dde-8610-a846dc2d5d06" (reference "#PWR307") (unit 1)))))
-(text "FRONT-PANEL BUTTONS" (exclude_from_sim no) (at 78.74 99.06 0) (effects (font (size 1.524 1.524) (bold yes)) (justify left top)) (uuid "ba36ea51-59f1-5100-803d-c265dac7a6a6"))
-(symbol (lib_id "Connector_Generic:Conn_01x06") (at 157.48 139.7 0) (mirror y) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "8cbcc65d-4f40-5f50-8b8c-b10899c306be") (property "Reference" "J101" (at 148.59 127 0) (effects (font (size 1.27 1.27)) (justify right))) (property "Value" "ISP G K I O S V" (at 148.59 129.54 0) (effects (font (size 1.27 1.27)) (justify right))) (property "Evidence" "[R T I]" (at 148.59 132.08 0) (effects (font (size 1.0 1.0) (italic yes)) (justify right))) (property "Footprint" "Connector_PinHeader_2.54mm:PinHeader_1x06_P2.54mm_Vertical" (at 157.48 139.7 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Datasheet" "" (at 157.48 139.7 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Silkscreen" "G K I O S V" (at 157.48 139.7 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Source" "Read (labels, V is the square pad); G traced towards Q1; others inferred" (at 157.48 139.7 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Board" "Display board" (at 157.48 139.7 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Photos" "27-29" (at 157.48 139.7 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Notes" "Pin 1 = V (square pad)." (at 157.48 139.7 0) (effects (font (size 1.27 1.27)) (hide yes))) (pin "1" (uuid "111f20b9-2d28-5018-aceb-385fd6d7d573")) (pin "2" (uuid "c920c397-c309-572c-8553-fdd75e6dc819")) (pin "3" (uuid "c101c9d8-4bf4-5f9b-80be-27d4f5e46ff4")) (pin "4" (uuid "e612c3d2-6b90-58e5-9f6e-51d74eea5921")) (pin "5" (uuid "0fc588e1-73da-5c9a-a611-f6a9c337703e")) (pin "6" (uuid "033633f8-dacd-5027-b316-af6dbc21d6ec")) (instances (project "fan-controller" (path "/2779cfa7-1c9d-53ba-a1e3-f25c8c2b00de/34550beb-3f50-5dde-8610-a846dc2d5d06" (reference "J101") (unit 1)))))
-(symbol (lib_id "power:VDD") (at 167.64 129.54 0) (unit 1) (exclude_from_sim no) (in_bom no) (on_board no) (dnp no) (uuid "0cc632d7-942a-5497-b436-608fa36ae0b0") (property "Reference" "#PWR308" (at 167.64 129.54 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Value" "VDD" (at 167.64 125.73 0) (effects (font (size 1.27 1.27)))) (property "Footprint" "" (at 167.64 129.54 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Datasheet" "" (at 167.64 129.54 0) (effects (font (size 1.27 1.27)) (hide yes))) (pin "1" (uuid "39488443-0264-53a0-b3b6-b0155bde534c")) (instances (project "fan-controller" (path "/2779cfa7-1c9d-53ba-a1e3-f25c8c2b00de/34550beb-3f50-5dde-8610-a846dc2d5d06" (reference "#PWR308") (unit 1)))))
-(symbol (lib_id "power:GND") (at 167.64 149.86 0) (unit 1) (exclude_from_sim no) (in_bom no) (on_board no) (dnp no) (uuid "fa29bc4f-b00a-5a08-bc4f-8e574e355df8") (property "Reference" "#PWR309" (at 167.64 149.86 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Value" "GND" (at 167.64 153.67 0) (effects (font (size 1.27 1.27)))) (property "Footprint" "" (at 167.64 149.86 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Datasheet" "" (at 167.64 149.86 0) (effects (font (size 1.27 1.27)) (hide yes))) (pin "1" (uuid "d54826a6-14b1-5d22-ac45-20aacbb97a0f")) (instances (project "fan-controller" (path "/2779cfa7-1c9d-53ba-a1e3-f25c8c2b00de/34550beb-3f50-5dde-8610-a846dc2d5d06" (reference "#PWR309") (unit 1)))))
-(text "V" (exclude_from_sim no) (at 153.67 134.62 0) (effects (font (size 1.27 1.27)) (justify right)) (uuid "005a0419-42fc-5cfa-9d72-657c6ad569d6"))
-(text "S" (exclude_from_sim no) (at 153.67 137.16 0) (effects (font (size 1.27 1.27)) (justify right)) (uuid "abcde491-d8a7-564f-a1d5-0ebe1b941e15"))
-(text "O" (exclude_from_sim no) (at 153.67 139.7 0) (effects (font (size 1.27 1.27)) (justify right)) (uuid "dbfc7695-8009-5910-bd59-8882fd4cce72"))
-(text "I" (exclude_from_sim no) (at 153.67 142.24 0) (effects (font (size 1.27 1.27)) (justify right)) (uuid "4e2b3ee4-1345-57ab-b923-5d0e295cef1d"))
-(text "K" (exclude_from_sim no) (at 153.67 144.78 0) (effects (font (size 1.27 1.27)) (justify right)) (uuid "b6aa990d-51a2-54d1-8be0-5b41e139d865"))
-(text "G" (exclude_from_sim no) (at 153.67 147.32 0) (effects (font (size 1.27 1.27)) (justify right)) (uuid "f255f955-897b-5d08-b40c-0b11114e0e0f"))
-(text "ISP / debug header: silkscreen G K I O S V,\nV is the square pad. Matches Sino Wealth's\n4-wire debug port (TCK, TDI, TDO, TMS)." (exclude_from_sim no) (at 116.84 160.02 0) (effects (font (size 1.27 1.27)) (justify left top)) (uuid "4c6e8a0e-5c1e-595b-8ed2-0037fbbea80b"))
-(global_label "RELAY" (shape output) (at 233.68 101.6 0) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify left)) (uuid "934d5da8-bca3-5862-bd96-adcc89dcdd3a") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 233.68 101.6 0) (effects (font (size 1.27 1.27)) (hide yes))))
-(global_label "BUZZER" (shape output) (at 233.68 104.14 0) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify left)) (uuid "c44d4e90-0d58-55d7-9045-ad2b792bfc9b") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 233.68 104.14 0) (effects (font (size 1.27 1.27)) (hide yes))))
-(global_label "HDR5" (shape bidirectional) (at 233.68 109.22 0) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify left)) (uuid "be00bbd1-08e0-56a9-a1b7-340032a25fd0") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 233.68 109.22 0) (effects (font (size 1.27 1.27)) (hide yes))))
-(global_label "HDR6" (shape bidirectional) (at 233.68 111.76 0) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify left)) (uuid "2257cecf-7de5-57fa-9124-1d5e759ea216") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 233.68 111.76 0) (effects (font (size 1.27 1.27)) (hide yes))))
-(symbol (lib_id "Device:R") (at 259.08 99.06 90) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "2eba482f-d542-58ec-94c6-d160dc77b3f2") (property "Reference" "R101" (at 259.08 91.44 90) (effects (font (size 1.27 1.27)))) (property "Value" "not read" (at 259.08 93.98 90) (effects (font (size 1.27 1.27)))) (property "Evidence" "[R I]" (at 259.08 96.52 90) (effects (font (size 1.0 1.0) (italic yes)))) (property "Footprint" "Resistor_SMD:R_0805_2012Metric" (at 259.08 99.06 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Datasheet" "" (at 259.08 99.06 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Silkscreen" "R1" (at 259.08 99.06 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Source" "Read (label); nets inferred" (at 259.08 99.06 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Board" "Display board" (at 259.08 99.06 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Photos" "27" (at 259.08 99.06 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Notes" "" (at 259.08 99.06 0) (effects (font (size 1.27 1.27)) (hide yes))) (pin "1" (uuid "ec1a470c-631a-54b9-8f57-bde36de407c8")) (pin "2" (uuid "6b62b244-870d-509b-a4ed-9cc06411e8a5")) (instances (project "fan-controller" (path "/2779cfa7-1c9d-53ba-a1e3-f25c8c2b00de/34550beb-3f50-5dde-8610-a846dc2d5d06" (reference "R101") (unit 1)))))
-(symbol (lib_id "Transistor_BJT:Q_NPN_BEC") (at 274.32 99.06 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "3ace669e-166f-5b68-93b5-30d3e5452e18") (property "Reference" "Q101" (at 280.67 101.6 0) (effects (font (size 1.27 1.27)) (justify left))) (property "Value" "NPN? SOT-23" (at 280.67 104.14 0) (effects (font (size 1.27 1.27)) (justify left))) (property "Evidence" "[R I]" (at 280.67 106.68 0) (effects (font (size 1.0 1.0) (italic yes)) (justify left))) (property "Footprint" "Package_TO_SOT_SMD:SOT-23" (at 274.32 99.06 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Datasheet" "" (at 274.32 99.06 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Silkscreen" "Q1" (at 274.32 99.06 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Source" "Read (label); emitter towards header G seen; rest inferred" (at 274.32 99.06 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Board" "Display board" (at 274.32 99.06 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Photos" "27" (at 274.32 99.06 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Notes" "" (at 274.32 99.06 0) (effects (font (size 1.27 1.27)) (hide yes))) (pin "1" (uuid "3ff946da-03dd-542f-9e0f-39285b1cccd3")) (pin "3" (uuid "b70ef1a6-27e2-590d-be7e-6748c26110b7")) (pin "2" (uuid "0a802dcb-08aa-58e8-8592-83a4d811d0a5")) (instances (project "fan-controller" (path "/2779cfa7-1c9d-53ba-a1e3-f25c8c2b00de/34550beb-3f50-5dde-8610-a846dc2d5d06" (reference "Q101") (unit 1)))))
-(symbol (lib_id "Device:LED") (at 276.86 86.36 90) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "97b4e990-14c3-5ffb-9ac0-dc7cacc7f791") (property "Reference" "D101" (at 280.67 83.82 90) (effects (font (size 1.27 1.27)) (justify right))) (property "Value" "LED?" (at 280.67 86.36 90) (effects (font (size 1.27 1.27)) (justify right))) (property "Evidence" "[R I]" (at 280.67 88.9 90) (effects (font (size 1.0 1.0) (italic yes)) (justify right))) (property "Footprint" "LED_THT:LED_D3.0mm" (at 276.86 86.36 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Datasheet" "" (at 276.86 86.36 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Silkscreen" "(round outline)" (at 276.86 86.36 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Source" "Read (footprint); LED and nets inferred" (at 276.86 86.36 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Board" "Display board" (at 276.86 86.36 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Photos" "27" (at 276.86 86.36 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Notes" "Probably the LCD backlight LED." (at 276.86 86.36 0) (effects (font (size 1.27 1.27)) (hide yes))) (pin "1" (uuid "7ffc45e8-5acd-5164-b039-ced1b26ca3d3")) (pin "2" (uuid "a12dc635-8883-5089-af07-31a6b4168b86")) (instances (project "fan-controller" (path "/2779cfa7-1c9d-53ba-a1e3-f25c8c2b00de/34550beb-3f50-5dde-8610-a846dc2d5d06" (reference "D101") (unit 1)))))
-(symbol (lib_id "Device:R") (at 276.86 74.93 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "375b0998-6702-5731-a326-470feb5a73e5") (property "Reference" "R102" (at 279.4 72.39 0) (effects (font (size 1.27 1.27)) (justify left))) (property "Value" "68R (680)" (at 279.4 74.93 0) (effects (font (size 1.27 1.27)) (justify left))) (property "Evidence" "[R I]" (at 279.4 77.47 0) (effects (font (size 1.0 1.0) (italic yes)) (justify left))) (property "Footprint" "Resistor_SMD:R_0805_2012Metric" (at 276.86 74.93 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Datasheet" "" (at 276.86 74.93 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Silkscreen" "R2" (at 276.86 74.93 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Source" "Read (marking 680); nets inferred" (at 276.86 74.93 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Board" "Display board" (at 276.86 74.93 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Photos" "27" (at 276.86 74.93 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Notes" "" (at 276.86 74.93 0) (effects (font (size 1.27 1.27)) (hide yes))) (pin "1" (uuid "c5a58974-f2e9-5052-b1c1-070dc6708364")) (pin "2" (uuid "bacfd1cc-3d5a-5734-a439-82a7f503eb4b")) (instances (project "fan-controller" (path "/2779cfa7-1c9d-53ba-a1e3-f25c8c2b00de/34550beb-3f50-5dde-8610-a846dc2d5d06" (reference "R102") (unit 1)))))
-(symbol (lib_id "power:GND") (at 276.86 104.14 0) (unit 1) (exclude_from_sim no) (in_bom no) (on_board no) (dnp no) (uuid "69a9d98b-0e0e-542f-a31b-341a21bfe3b0") (property "Reference" "#PWR310" (at 276.86 104.14 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Value" "GND" (at 276.86 107.95 0) (effects (font (size 1.27 1.27)))) (property "Footprint" "" (at 276.86 104.14 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Datasheet" "" (at 276.86 104.14 0) (effects (font (size 1.27 1.27)) (hide yes))) (pin "1" (uuid "9589f70a-6e60-58d3-ad2b-d3bfe0663283")) (instances (project "fan-controller" (path "/2779cfa7-1c9d-53ba-a1e3-f25c8c2b00de/34550beb-3f50-5dde-8610-a846dc2d5d06" (reference "#PWR310") (unit 1)))))
-(symbol (lib_id "power:VDD") (at 276.86 71.12 0) (unit 1) (exclude_from_sim no) (in_bom no) (on_board no) (dnp no) (uuid "4e4b9fbf-0cf2-5f72-b687-cb44a8eb98d1") (property "Reference" "#PWR311" (at 276.86 71.12 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Value" "VDD" (at 276.86 67.31 0) (effects (font (size 1.27 1.27)))) (property "Footprint" "" (at 276.86 71.12 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Datasheet" "" (at 276.86 71.12 0) (effects (font (size 1.27 1.27)) (hide yes))) (pin "1" (uuid "522dc562-0feb-58a1-8d21-c283f4283a88")) (instances (project "fan-controller" (path "/2779cfa7-1c9d-53ba-a1e3-f25c8c2b00de/34550beb-3f50-5dde-8610-a846dc2d5d06" (reference "#PWR311") (unit 1)))))
-(text "LCD BACKLIGHT (inferred)" (exclude_from_sim no) (at 289.56 71.12 0) (effects (font (size 1.524 1.524) (bold yes)) (justify left top)) (uuid "9016e159-08b4-521b-be3b-8ee50d32b4a4"))
-(symbol (lib_id "fan-controller:LCD_Segment_15pin") (at 256.54 134.62 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "3d032fc1-970a-5c18-9adc-fd1c87f5f086") (property "Reference" "DS101" (at 264.16 116.84 0) (effects (font (size 1.27 1.27)) (justify left))) (property "Value" "segment LCD" (at 264.16 119.38 0) (effects (font (size 1.27 1.27)) (justify left))) (property "Evidence" "[R I]" (at 264.16 121.92 0) (effects (font (size 1.0 1.0) (italic yes)) (justify left))) (property "Footprint" "Connector_PinHeader_2.54mm:PinHeader_1x15_P2.54mm_Vertical" (at 256.54 134.62 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Datasheet" "" (at 256.54 134.62 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Silkscreen" "(glass)" (at 256.54 134.62 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Source" "Read (15 pins counted); nets inferred" (at 256.54 134.62 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Board" "Display board" (at 256.54 134.62 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Photos" "14, 30, 32, 44" (at 256.54 134.62 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Notes" "Silkscreen under the glass shows JET, CLOCK and digit outlines (photo 44)." (at 256.54 134.62 0) (effects (font (size 1.27 1.27)) (hide yes))) (pin "1" (uuid "ff0ca611-e81f-5f20-8ad4-8d502477d8ca")) (pin "2" (uuid "26470999-093f-5e7c-9715-65b7321d3705")) (pin "3" (uuid "afbf2bee-917d-55e4-b1d6-991879fb0ddb")) (pin "4" (uuid "46cfc7ff-7cdd-5a86-a1d3-a149cf7281a3")) (pin "5" (uuid "e8aaf2de-1570-5984-b034-d7f699b1233f")) (pin "6" (uuid "72b701a2-2a10-56b8-8d31-e9e7992d9191")) (pin "7" (uuid "76eac8d6-fec3-5d34-9b7a-3966e45b988a")) (pin "8" (uuid "cef725ad-9356-54e8-bf22-a43521752659")) (pin "9" (uuid "65382013-9d33-5581-8e5b-5b04a8769ae6")) (pin "10" (uuid "a7eba6ee-08ff-5cc8-a315-27646295cf10")) (pin "11" (uuid "6d63a4b1-cb69-5d4f-83ad-53c23189332d")) (pin "12" (uuid "db329da3-1745-5f91-8ee6-e9225352d8ca")) (pin "13" (uuid "41721775-3699-5484-8e95-a942c25365fc")) (pin "14" (uuid "57f9ad99-9431-5dd8-8a99-889c1dabd56f")) (pin "15" (uuid "0361c4d5-8b1a-5ea5-9656-6942e049c3f9")) (instances (project "fan-controller" (path "/2779cfa7-1c9d-53ba-a1e3-f25c8c2b00de/34550beb-3f50-5dde-8610-a846dc2d5d06" (reference "DS101") (unit 1)))))
-(text "15 direct COM/SEG lines; which pins are\ncommons and which are segments is not known.\nGlass silkscreen shows JET, CLOCK and digit\noutlines (photo 44)." (exclude_from_sim no) (at 264.16 157.48 0) (effects (font (size 1.27 1.27)) (justify left top)) (uuid "7e0089eb-7d4f-596d-811f-6ec3feb9b8ee"))
-(text "SUPPLY DECOUPLING" (exclude_from_sim no) (at 297.18 116.84 0) (effects (font (size 1.524 1.524) (bold yes)) (justify left top)) (uuid "454da59d-2c51-54a1-8f00-c7af9700d5de"))
-(symbol (lib_id "Device:C_Polarized") (at 307.34 134.62 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "332bafdd-6902-5bce-b384-ceaf3dfce82a") (property "Reference" "C102" (at 309.88 133.35 0) (effects (font (size 1.27 1.27)) (justify left))) (property "Value" "470uF 10V" (at 309.88 135.89 0) (effects (font (size 1.27 1.27)) (justify left))) (property "Evidence" "[R I]" (at 309.88 138.43 0) (effects (font (size 1.0 1.0) (italic yes)) (justify left))) (property "Footprint" "Capacitor_THT:CP_Radial_D6.3mm_P2.50mm" (at 307.34 134.62 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Datasheet" "" (at 307.34 134.62 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Silkscreen" "(none seen)" (at 307.34 134.62 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Source" "Read (sleeve); nets inferred" (at 307.34 134.62 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Board" "Display board" (at 307.34 134.62 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Photos" "27, 30" (at 307.34 134.62 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Notes" "" (at 307.34 134.62 0) (effects (font (size 1.27 1.27)) (hide yes))) (pin "1" (uuid "f2726120-1faa-5556-a832-1ce55828a871")) (pin "2" (uuid "1f973382-5151-50ef-bcf2-9b3db2af80b6")) (instances (project "fan-controller" (path "/2779cfa7-1c9d-53ba-a1e3-f25c8c2b00de/34550beb-3f50-5dde-8610-a846dc2d5d06" (reference "C102") (unit 1)))))
-(symbol (lib_id "power:VDD") (at 307.34 130.81 0) (unit 1) (exclude_from_sim no) (in_bom no) (on_board no) (dnp no) (uuid "e5e3e9c9-e0e9-514b-bcb9-b5f57ffdf9c7") (property "Reference" "#PWR312" (at 307.34 130.81 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Value" "VDD" (at 307.34 127 0) (effects (font (size 1.27 1.27)))) (property "Footprint" "" (at 307.34 130.81 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Datasheet" "" (at 307.34 130.81 0) (effects (font (size 1.27 1.27)) (hide yes))) (pin "1" (uuid "7e782752-efe1-5dbc-ad2d-254e6bbc0643")) (instances (project "fan-controller" (path "/2779cfa7-1c9d-53ba-a1e3-f25c8c2b00de/34550beb-3f50-5dde-8610-a846dc2d5d06" (reference "#PWR312") (unit 1)))))
-(symbol (lib_id "power:GND") (at 307.34 138.43 0) (unit 1) (exclude_from_sim no) (in_bom no) (on_board no) (dnp no) (uuid "eb7079b0-b980-5705-8294-e759bd494856") (property "Reference" "#PWR313" (at 307.34 138.43 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Value" "GND" (at 307.34 142.24 0) (effects (font (size 1.27 1.27)))) (property "Footprint" "" (at 307.34 138.43 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Datasheet" "" (at 307.34 138.43 0) (effects (font (size 1.27 1.27)) (hide yes))) (pin "1" (uuid "ae425eb4-580b-52bd-9ebe-3520cd7b7334")) (instances (project "fan-controller" (path "/2779cfa7-1c9d-53ba-a1e3-f25c8c2b00de/34550beb-3f50-5dde-8610-a846dc2d5d06" (reference "#PWR313") (unit 1)))))
-(symbol (lib_id "Device:C") (at 332.74 134.62 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "65d77f9e-2540-50e5-ad7f-4790b9361afa") (property "Reference" "C101" (at 335.28 133.35 0) (effects (font (size 1.27 1.27)) (justify left))) (property "Value" "not read" (at 335.28 135.89 0) (effects (font (size 1.27 1.27)) (justify left))) (property "Evidence" "[R I]" (at 335.28 138.43 0) (effects (font (size 1.0 1.0) (italic yes)) (justify left))) (property "Footprint" "Capacitor_SMD:C_0805_2012Metric" (at 332.74 134.62 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Datasheet" "" (at 332.74 134.62 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Silkscreen" "C1" (at 332.74 134.62 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Source" "Read (label); nets inferred" (at 332.74 134.62 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Board" "Display board" (at 332.74 134.62 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Photos" "30, 33" (at 332.74 134.62 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Notes" "" (at 332.74 134.62 0) (effects (font (size 1.27 1.27)) (hide yes))) (pin "1" (uuid "84a1f963-2343-5312-9cfa-45c028ab3364")) (pin "2" (uuid "15e427b7-d7f7-5750-b831-569f8d97eae3")) (instances (project "fan-controller" (path "/2779cfa7-1c9d-53ba-a1e3-f25c8c2b00de/34550beb-3f50-5dde-8610-a846dc2d5d06" (reference "C101") (unit 1)))))
-(symbol (lib_id "power:VDD") (at 332.74 130.81 0) (unit 1) (exclude_from_sim no) (in_bom no) (on_board no) (dnp no) (uuid "08b69484-78c7-5e0c-abbe-98283dfa4d53") (property "Reference" "#PWR314" (at 332.74 130.81 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Value" "VDD" (at 332.74 127 0) (effects (font (size 1.27 1.27)))) (property "Footprint" "" (at 332.74 130.81 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Datasheet" "" (at 332.74 130.81 0) (effects (font (size 1.27 1.27)) (hide yes))) (pin "1" (uuid "eaf8b595-fef1-5385-98f4-20693a87e199")) (instances (project "fan-controller" (path "/2779cfa7-1c9d-53ba-a1e3-f25c8c2b00de/34550beb-3f50-5dde-8610-a846dc2d5d06" (reference "#PWR314") (unit 1)))))
-(symbol (lib_id "power:GND") (at 332.74 138.43 0) (unit 1) (exclude_from_sim no) (in_bom no) (on_board no) (dnp no) (uuid "f913bc94-9f36-5768-a27f-6b977399a652") (property "Reference" "#PWR315" (at 332.74 138.43 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Value" "GND" (at 332.74 142.24 0) (effects (font (size 1.27 1.27)))) (property "Footprint" "" (at 332.74 138.43 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Datasheet" "" (at 332.74 138.43 0) (effects (font (size 1.27 1.27)) (hide yes))) (pin "1" (uuid "ec4e1db3-72e0-5b5a-8ca7-24c0ecc50472")) (instances (project "fan-controller" (path "/2779cfa7-1c9d-53ba-a1e3-f25c8c2b00de/34550beb-3f50-5dde-8610-a846dc2d5d06" (reference "#PWR315") (unit 1)))))
-(text "U101: unmarked 44-lead QFP. Best guess Sino Wealth SH79F3283 (8051 with LCD driver), moderate confidence:\nthe ISP header letters match its 4-wire debug port (TCK P1.3, TDI P1.2, TDO P1.0, TMS P1.1), it comes in LQFP-44,\ndrives segment LCDs directly and has a 12-bit ADC. Pin names here are functions; package pin numbers are unknown." (exclude_from_sim no) (at 116.84 176.53 0) (effects (font (size 1.27 1.27)) (justify left top)) (uuid "231297ae-824a-5fa0-a855-4fddf7604efe"))
-(label "BL_CTRL" (at 240.03 99.06 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "22bc48c6-5f20-5fff-8180-1647a1852104"))
-(label "ISP_S" (at 165.1 137.16 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "c904c7fc-06a8-5324-a799-faf834b211d2"))
-(label "ISP_O" (at 165.1 139.7 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "ccc44141-fe50-56ce-914c-cbb49c25c986"))
-(label "ISP_I" (at 165.1 142.24 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "e20018dc-6601-5165-a980-c346c02669d8"))
-(label "ISP_K" (at 165.1 144.78 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "84c32f9d-8dfb-5c41-a979-5aa6c5674320"))
-(label "LCD1" (at 227.33 116.84 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "5b017a64-6adc-56d6-86eb-7457bfeb6730"))
-(label "LCD2" (at 227.33 119.38 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "ebbebd9f-6a56-51c1-8879-77b0a663299c"))
-(label "LCD3" (at 227.33 121.92 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "2e07b9d0-fa16-5679-9e4e-74d3b239686c"))
-(label "LCD4" (at 227.33 124.46 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "f41b7883-570e-5150-b96a-2a5cb81e95d9"))
-(label "LCD5" (at 227.33 127 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "bc3d13f1-ec69-5bc8-9486-761cee2844ba"))
-(label "LCD6" (at 227.33 129.54 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "c430c3ce-24b2-5bbf-be3f-2281132ab244"))
-(label "LCD7" (at 227.33 132.08 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "71bcb196-0b7e-53d4-b2b1-e74aaa5af8fb"))
-(label "LCD8" (at 227.33 134.62 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "af7e08b9-a166-5131-a4fc-d5158998a7c8"))
-(label "LCD9" (at 227.33 137.16 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "05fff181-2648-539e-8cc6-e6c83ce2af4f"))
-(label "LCD10" (at 227.33 139.7 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "0f111697-bb92-5786-afb3-24b198989107"))
-(label "LCD11" (at 227.33 142.24 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "7e9fee9d-a671-55b3-bb80-00393e466b06"))
-(label "LCD12" (at 227.33 144.78 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "242fb245-b879-561b-99da-faef0f8506e7"))
-(label "LCD13" (at 227.33 147.32 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "b5a0422f-e7e0-56ff-991d-bdbead4882c2"))
-(label "LCD14" (at 227.33 149.86 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "a207cbe1-3952-5298-8147-153dd63662e7"))
-(label "LCD15" (at 227.33 152.4 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "9939a724-b0a8-590d-8cbb-93e567f8210c"))
-(wire (pts (xy 180.34 99.06) (xy 172.72 99.06)) (stroke (width 0) (type default)) (uuid "21e3b2fa-8ca9-5140-ba50-bc6cd65f8f98"))
-(wire (pts (xy 172.72 99.06) (xy 172.72 93.98)) (stroke (width 0) (type default)) (uuid "c9fc1bb6-d162-5cd8-a990-803d3d747a40"))
-(wire (pts (xy 180.34 152.4) (xy 172.72 152.4)) (stroke (width 0) (type default)) (uuid "9726a1d1-4bd5-5e13-8823-5ea24cf8be1d"))
-(wire (pts (xy 172.72 152.4) (xy 172.72 157.48)) (stroke (width 0) (type default)) (uuid "1f39e324-e31a-551e-819a-16ee6d54ef18"))
-(wire (pts (xy 168.91 104.14) (xy 180.34 104.14)) (stroke (width 0) (type default)) (uuid "3b9c376b-a835-534d-bafc-115836dff6f5"))
-(wire (pts (xy 161.29 104.14) (xy 152.4 104.14)) (stroke (width 0) (type default)) (uuid "376fe48e-e451-54f1-93be-cabe6818c792"))
-(wire (pts (xy 152.4 104.14) (xy 152.4 100.33)) (stroke (width 0) (type default)) (uuid "f8cb8303-9a80-5f3e-b12a-7796bfec6879"))
-(wire (pts (xy 152.4 104.14) (xy 137.16 104.14)) (stroke (width 0) (type default)) (uuid "46b9cf7a-94d0-5f5b-81b9-a8ce8e9958fe"))
-(wire (pts (xy 180.34 114.3) (xy 172.72 114.3)) (stroke (width 0) (type default)) (uuid "fa9c674c-1ee2-5bd7-85c2-b49f3b2dbd25"))
-(wire (pts (xy 180.34 116.84) (xy 172.72 116.84)) (stroke (width 0) (type default)) (uuid "bf777dd2-9793-5925-8069-4f69727c20e6"))
-(wire (pts (xy 180.34 119.38) (xy 172.72 119.38)) (stroke (width 0) (type default)) (uuid "35bb337e-484f-57ec-90b4-5768515cefc3"))
-(wire (pts (xy 180.34 121.92) (xy 172.72 121.92)) (stroke (width 0) (type default)) (uuid "36fc1ae3-fe2a-5a66-94ae-3eaa8bbd8bda"))
-(wire (pts (xy 99.06 116.84) (xy 109.22 116.84)) (stroke (width 0) (type default)) (uuid "4a6404e1-31d2-53db-be89-1496c629382b"))
-(wire (pts (xy 88.9 116.84) (xy 83.82 116.84)) (stroke (width 0) (type default)) (uuid "0c94a601-3c29-5638-99d1-fae7b1b246fa"))
-(wire (pts (xy 83.82 116.84) (xy 83.82 119.38)) (stroke (width 0) (type default)) (uuid "8e3df017-9254-5981-9655-74618ae858f9"))
-(wire (pts (xy 99.06 132.08) (xy 109.22 132.08)) (stroke (width 0) (type default)) (uuid "800664b0-423f-5b58-a12d-bec0aba98530"))
-(wire (pts (xy 88.9 132.08) (xy 83.82 132.08)) (stroke (width 0) (type default)) (uuid "5c0e9d7f-b321-521a-bc21-268f852ad282"))
-(wire (pts (xy 83.82 132.08) (xy 83.82 134.62)) (stroke (width 0) (type default)) (uuid "10db1710-72d0-5554-b83f-873835bdd9c1"))
-(wire (pts (xy 99.06 147.32) (xy 109.22 147.32)) (stroke (width 0) (type default)) (uuid "16ed600f-1012-5bd8-a807-2a5fadc632d5"))
-(wire (pts (xy 88.9 147.32) (xy 83.82 147.32)) (stroke (width 0) (type default)) (uuid "b1326726-c40d-507d-be36-39a824195ae6"))
-(wire (pts (xy 83.82 147.32) (xy 83.82 149.86)) (stroke (width 0) (type default)) (uuid "dec5e478-5415-5ef3-bf73-f1755f60a05e"))
-(wire (pts (xy 99.06 162.56) (xy 109.22 162.56)) (stroke (width 0) (type default)) (uuid "527dc418-55e7-5f52-b529-9264c3ed3e91"))
-(wire (pts (xy 88.9 162.56) (xy 83.82 162.56)) (stroke (width 0) (type default)) (uuid "78b25838-220f-5753-bea9-72233064d7cb"))
-(wire (pts (xy 83.82 162.56) (xy 83.82 165.1)) (stroke (width 0) (type default)) (uuid "b105f325-334c-584b-afc3-453f053da41b"))
-(wire (pts (xy 162.56 137.16) (xy 165.1 137.16)) (stroke (width 0) (type default)) (uuid "52f71756-619c-5758-9b14-a6097483aabb"))
-(wire (pts (xy 165.1 137.16) (xy 180.34 137.16)) (stroke (width 0) (type default)) (uuid "905e10f8-affb-5c85-950e-449cf4d3bf86"))
-(wire (pts (xy 162.56 139.7) (xy 165.1 139.7)) (stroke (width 0) (type default)) (uuid "48174a53-eaaa-5024-a564-b8c449ffaaad"))
-(wire (pts (xy 165.1 139.7) (xy 180.34 139.7)) (stroke (width 0) (type default)) (uuid "8008c090-c546-517e-b743-3fd79568cc69"))
-(wire (pts (xy 162.56 142.24) (xy 165.1 142.24)) (stroke (width 0) (type default)) (uuid "0edbe3ed-7343-5712-a193-c04b7756d4b9"))
-(wire (pts (xy 165.1 142.24) (xy 180.34 142.24)) (stroke (width 0) (type default)) (uuid "068e49a8-4dcf-5164-9a9e-0dde75e9f323"))
-(wire (pts (xy 162.56 144.78) (xy 165.1 144.78)) (stroke (width 0) (type default)) (uuid "6a31561c-0974-5d07-b186-baaa7fb70c68"))
-(wire (pts (xy 165.1 144.78) (xy 180.34 144.78)) (stroke (width 0) (type default)) (uuid "6c157410-4580-579d-a56e-9c77b14e9ef8"))
-(wire (pts (xy 162.56 134.62) (xy 167.64 134.62)) (stroke (width 0) (type default)) (uuid "ac32d596-5841-54a9-816f-d7efb65c22ac"))
-(wire (pts (xy 167.64 134.62) (xy 167.64 129.54)) (stroke (width 0) (type default)) (uuid "a0ef2083-aed7-5abd-83a3-7250fa0aece8"))
-(wire (pts (xy 162.56 147.32) (xy 167.64 147.32)) (stroke (width 0) (type default)) (uuid "4652f7c5-4b81-50c5-a44a-a7f3fbc95fcf"))
-(wire (pts (xy 167.64 147.32) (xy 167.64 149.86)) (stroke (width 0) (type default)) (uuid "5076f1a1-e503-512f-b05a-e793a521ad5d"))
-(wire (pts (xy 220.98 101.6) (xy 233.68 101.6)) (stroke (width 0) (type default)) (uuid "afdaea4d-f84f-50db-816a-cf9602e5cd0d"))
-(wire (pts (xy 220.98 104.14) (xy 233.68 104.14)) (stroke (width 0) (type default)) (uuid "c6691aeb-6bf7-54b1-b54b-3ad33f0d9d04"))
-(wire (pts (xy 220.98 109.22) (xy 233.68 109.22)) (stroke (width 0) (type default)) (uuid "e5d28b0b-19ae-5f78-9218-917a14266224"))
-(wire (pts (xy 220.98 111.76) (xy 233.68 111.76)) (stroke (width 0) (type default)) (uuid "44524ef9-c138-540c-97c5-7cd326e19ea1"))
-(wire (pts (xy 220.98 99.06) (xy 240.03 99.06)) (stroke (width 0) (type default)) (uuid "33ad71e7-a3b3-576a-9320-0493537432ba"))
-(wire (pts (xy 240.03 99.06) (xy 255.27 99.06)) (stroke (width 0) (type default)) (uuid "20d992fa-5c73-5b9e-b612-76463ca4b4a6"))
-(wire (pts (xy 262.89 99.06) (xy 269.24 99.06)) (stroke (width 0) (type default)) (uuid "6aa15c6b-81e8-5299-91ed-378a0273cd44"))
-(wire (pts (xy 276.86 93.98) (xy 276.86 90.17)) (stroke (width 0) (type default)) (uuid "bdff4f12-2056-513a-8446-e4e5c3a1de36"))
-(wire (pts (xy 276.86 82.55) (xy 276.86 78.74)) (stroke (width 0) (type default)) (uuid "6da469a2-9983-5b3b-90e5-204ce15ae7b0"))
-(wire (pts (xy 220.98 116.84) (xy 227.33 116.84)) (stroke (width 0) (type default)) (uuid "e7ecb8ee-2453-5cea-b062-2bdebe1c8050"))
-(wire (pts (xy 227.33 116.84) (xy 248.92 116.84)) (stroke (width 0) (type default)) (uuid "4c406afe-9188-56f1-a1c6-6626e2d38b08"))
-(wire (pts (xy 220.98 119.38) (xy 227.33 119.38)) (stroke (width 0) (type default)) (uuid "599fa6be-f688-5600-beb2-9c3c23378075"))
-(wire (pts (xy 227.33 119.38) (xy 248.92 119.38)) (stroke (width 0) (type default)) (uuid "dd1cea37-001e-58e3-8541-3ca94a212542"))
-(wire (pts (xy 220.98 121.92) (xy 227.33 121.92)) (stroke (width 0) (type default)) (uuid "b85abee5-4553-5830-a60a-747443c4bf5b"))
-(wire (pts (xy 227.33 121.92) (xy 248.92 121.92)) (stroke (width 0) (type default)) (uuid "5d0b07c5-bc55-53ab-9f60-343a83a08a56"))
-(wire (pts (xy 220.98 124.46) (xy 227.33 124.46)) (stroke (width 0) (type default)) (uuid "bb67b4e7-a0ed-5bfd-bbf3-c0e2cc14962b"))
-(wire (pts (xy 227.33 124.46) (xy 248.92 124.46)) (stroke (width 0) (type default)) (uuid "5aa9bd7c-244d-534f-a2ab-fc711078511e"))
-(wire (pts (xy 220.98 127) (xy 227.33 127)) (stroke (width 0) (type default)) (uuid "3f982917-e8cb-5294-8ece-aca6ea88bbf5"))
-(wire (pts (xy 227.33 127) (xy 248.92 127)) (stroke (width 0) (type default)) (uuid "7dbf9452-ecda-5284-b9f9-f66ecfd6b9b3"))
-(wire (pts (xy 220.98 129.54) (xy 227.33 129.54)) (stroke (width 0) (type default)) (uuid "85036b4a-1d29-5593-93f2-b71c48ccd8fc"))
-(wire (pts (xy 227.33 129.54) (xy 248.92 129.54)) (stroke (width 0) (type default)) (uuid "c8fead3d-3b8d-5b7b-9534-a136db3ffe72"))
-(wire (pts (xy 220.98 132.08) (xy 227.33 132.08)) (stroke (width 0) (type default)) (uuid "de26182a-eadf-514e-82dc-5c4fde933b47"))
-(wire (pts (xy 227.33 132.08) (xy 248.92 132.08)) (stroke (width 0) (type default)) (uuid "379e0647-659a-500b-b071-42220742e70a"))
-(wire (pts (xy 220.98 134.62) (xy 227.33 134.62)) (stroke (width 0) (type default)) (uuid "d39b0dc8-1f56-5ebf-a905-2050e0acc47b"))
-(wire (pts (xy 227.33 134.62) (xy 248.92 134.62)) (stroke (width 0) (type default)) (uuid "5c6c99b3-99b4-5137-ad0f-db110b94c7be"))
-(wire (pts (xy 220.98 137.16) (xy 227.33 137.16)) (stroke (width 0) (type default)) (uuid "3961cf91-e648-568e-9ab8-0522d0ff7e34"))
-(wire (pts (xy 227.33 137.16) (xy 248.92 137.16)) (stroke (width 0) (type default)) (uuid "40e3edeb-488a-5286-8017-6a5b270a2635"))
-(wire (pts (xy 220.98 139.7) (xy 227.33 139.7)) (stroke (width 0) (type default)) (uuid "cd969c66-6037-5dda-b2f4-2bdcb22fee9f"))
-(wire (pts (xy 227.33 139.7) (xy 248.92 139.7)) (stroke (width 0) (type default)) (uuid "8409eba5-0810-5d9d-8dca-afa33574d5e6"))
-(wire (pts (xy 220.98 142.24) (xy 227.33 142.24)) (stroke (width 0) (type default)) (uuid "3d67215e-80d2-54d9-ba64-ad8d9b1edf03"))
-(wire (pts (xy 227.33 142.24) (xy 248.92 142.24)) (stroke (width 0) (type default)) (uuid "64aa74b1-3244-5b53-adae-e6e3dfaa513b"))
-(wire (pts (xy 220.98 144.78) (xy 227.33 144.78)) (stroke (width 0) (type default)) (uuid "19816c63-fc30-5287-802a-10aae47b3800"))
-(wire (pts (xy 227.33 144.78) (xy 248.92 144.78)) (stroke (width 0) (type default)) (uuid "0711fa48-743e-5d77-96e4-636c88dae624"))
-(wire (pts (xy 220.98 147.32) (xy 227.33 147.32)) (stroke (width 0) (type default)) (uuid "96cb5efa-2175-5774-b88d-22af4206def6"))
-(wire (pts (xy 227.33 147.32) (xy 248.92 147.32)) (stroke (width 0) (type default)) (uuid "d54de726-bd6e-5401-ba24-56aaf6a27d8d"))
-(wire (pts (xy 220.98 149.86) (xy 227.33 149.86)) (stroke (width 0) (type default)) (uuid "9868144e-4d28-50df-a076-4d9a9922c9f8"))
-(wire (pts (xy 227.33 149.86) (xy 248.92 149.86)) (stroke (width 0) (type default)) (uuid "37954d61-8f73-5be1-8833-595bdf94a18c"))
-(wire (pts (xy 220.98 152.4) (xy 227.33 152.4)) (stroke (width 0) (type default)) (uuid "ccf1cba9-9965-58ae-b7d8-0d1f8bc5dfe5"))
-(wire (pts (xy 227.33 152.4) (xy 248.92 152.4)) (stroke (width 0) (type default)) (uuid "444e9a1f-7463-540f-8f73-f887200b9725"))
-(junction (at 152.4 104.14) (diameter 0) (color 0 0 0 0) (uuid "84e98328-fedf-5f92-b647-3dcc19514c1c"))
+(no_connect (at 180.34 101.6) (uuid "43aa4c86-02c5-5993-a20b-b04db87aa7cd"))
+(no_connect (at 180.34 106.68) (uuid "fa5c55b8-961a-5b5d-ba5c-0f85f4c17b87"))
+(no_connect (at 180.34 109.22) (uuid "c85f0f91-a378-55ec-a96b-357b401f687a"))
+(no_connect (at 180.34 111.76) (uuid "301cf7ec-484d-5c26-aaf2-81ae19fdfce3"))
+(no_connect (at 180.34 124.46) (uuid "90ef459f-0581-5c72-864e-dbc709a3af00"))
+(no_connect (at 180.34 127) (uuid "855f19dc-3033-5146-85aa-5b9665561614"))
+(no_connect (at 180.34 129.54) (uuid "5f7fbefe-9e77-57e8-8fa2-b53e8e2854da"))
+(no_connect (at 180.34 132.08) (uuid "59f699ed-bd6c-5de2-9bbd-08e707ad4ddf"))
+(no_connect (at 180.34 134.62) (uuid "236b8c09-2f28-56af-98f5-757c60769315"))
+(no_connect (at 180.34 147.32) (uuid "8c2c3c2e-4958-5d09-97c2-0a3ae107d435"))
+(no_connect (at 180.34 149.86) (uuid "14ea1034-0ff7-58bd-8b40-0caaac268d3c"))
+(no_connect (at 220.98 106.68) (uuid "b47172f6-3a3b-510c-b474-6d559a7eb4b4"))
+(no_connect (at 220.98 114.3) (uuid "a47779e1-b1cb-51b0-bfcb-f1153a75c0dc"))
+(symbol (lib_id "fan-controller:MCU_LCD_44_Unmarked") (at 200.66 127 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "69997293-0054-5933-9808-32195b5ed2d0") (property "Reference" "U101" (at 200.66 88.9 0) (effects (font (size 1.27 1.27)))) (property "Value" "SH79F3283? (inferred)" (at 200.66 91.44 0) (effects (font (size 1.27 1.27)))) (property "Evidence" "[R I]" (at 200.66 93.98 0) (effects (font (size 1.0 1.0) (italic yes)))) (property "Footprint" "Package_QFP:LQFP-44_10x10mm_P0.8mm" (at 200.66 127 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Datasheet" "" (at 200.66 127 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Silkscreen" "IC1" (at 200.66 127 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Source" "Read (44 leads, no marking); part number and all pin functions inferred" (at 200.66 127 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Board" "Display board" (at 200.66 127 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Photos" "15, 27-33" (at 200.66 127 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Notes" "Unmarked LQFP-44, mounted at 45 degrees. Best guess Sino Wealth SH79F3283 (8051 with LCD driver): the ISP header G K I O S V matches its 4-wire debug port TCK/TDI/TDO/TMS (P1.3/P1.2/P1.0/P1.1). Pin numbers follow its LQFP-44 pinout; see U101_PINS for which are placeholders." (at 200.66 127 0) (effects (font (size 1.27 1.27)) (hide yes))) (pin "12" (uuid "5d16f4e3-7a7f-5b6f-a7e5-3299109eeb67")) (pin "8" (uuid "b0c4b157-300c-5916-9eb7-2b803230778d")) (pin "18" (uuid "c203174b-eb58-5088-b3d0-3d25fef41990")) (pin "9" (uuid "cd674672-0839-51a1-9a6d-6e86d71d00e0")) (pin "10" (uuid "ff9f5236-b576-571c-8e88-7d11d1685791")) (pin "14" (uuid "b8eba974-c487-5348-a38c-325f608ddd58")) (pin "17" (uuid "61353d1e-1bec-563b-af3b-731b2378e2be")) (pin "16" (uuid "bbdc44d9-7816-5b5f-9c15-c3b5990e3278")) (pin "15" (uuid "62849bc7-2a67-5b70-8a8a-60f56d7e9c0c")) (pin "4" (uuid "6774ab46-2e61-549a-b1f4-3255e5b3b9ef")) (pin "3" (uuid "8b00398d-e8ee-5da9-976c-9a1504cb0c8f")) (pin "5" (uuid "2fbd5b07-037e-524a-b979-a2a6eef122fb")) (pin "6" (uuid "86950ebc-23ac-514f-8b5c-2c4787d774a2")) (pin "13" (uuid "6531c41e-c9de-5bb8-b791-dbc5ca2cf8df")) (pin "19" (uuid "03e144a8-d2c1-5c84-b6bd-52034c0d4c5b")) (pin "28" (uuid "6ac0e8f6-1a67-5c5a-a4cf-62ac8ffcaff2")) (pin "27" (uuid "4a3c24d6-0a49-55da-9cb5-667db5c80cd3")) (pin "29" (uuid "1d6a44f8-f4d7-5727-bd5b-bf2550c1bea3")) (pin "30" (uuid "91d441db-6039-5f18-ba9c-f71d6436efaa")) (pin "20" (uuid "dc7d2893-4f5f-5ecd-a54a-76f095e73fbc")) (pin "21" (uuid "36cfbc24-5c14-5500-9803-704378eac14c")) (pin "7" (uuid "59c4af23-480a-5413-85ce-9a97214cfbbd")) (pin "2" (uuid "12389268-b072-5605-9be8-5876a609eb55")) (pin "42" (uuid "bb6a15d5-1ca2-585a-9b19-aec5b8f03235")) (pin "11" (uuid "f1b55a61-335f-580d-b40f-477566da6045")) (pin "1" (uuid "dc5f7c79-9002-5f14-a048-d7c4d56a4c36")) (pin "43" (uuid "ede4c1bb-3f75-5bd0-b874-efd8c61beb29")) (pin "44" (uuid "2b69c946-221e-5589-8f53-1702add00616")) (pin "22" (uuid "1dee2e07-8e1e-5ab9-9315-e43f6bf0410a")) (pin "26" (uuid "6f470edc-bf94-55de-9570-49b3d7ff84ec")) (pin "25" (uuid "d6c200c9-7480-5ff5-b8c5-3a00285c6876")) (pin "24" (uuid "2c348fac-d1b3-5a8c-b048-1b2b4bc13612")) (pin "23" (uuid "c1ce9588-313f-5584-9af9-bf60caab0dfe")) (pin "31" (uuid "aa649632-41e6-5538-b491-ebcd26670ea7")) (pin "32" (uuid "e0879dc2-6543-5a73-88dd-e9ea853548cc")) (pin "33" (uuid "d279b900-02a5-53d0-a98f-cf0e6c1b48e9")) (pin "34" (uuid "f5e54a0e-7f11-501c-a708-7f1886666661")) (pin "35" (uuid "95ef18ca-9d27-5cd4-9c33-09b61481546d")) (pin "36" (uuid "7e3443fc-24f1-5e47-89ab-2f3ab42ead1f")) (pin "37" (uuid "f09da8a4-dfc7-5e20-a677-4c2054e6fa8a")) (pin "38" (uuid "2ca2fffc-1c8f-55d0-aaa3-1801ec70bb15")) (pin "39" (uuid "48d13be6-bdfe-5594-a0df-6b17ac3cf95b")) (pin "40" (uuid "730c54c0-8cd6-57e2-8191-cb82198351b1")) (pin "41" (uuid "bc49c68a-d9a5-50fc-9472-cdf6acd1c07e")) (instances (project "fan-controller" (path "/2779cfa7-1c9d-53ba-a1e3-f25c8c2b00de/34550beb-3f50-5dde-8610-a846dc2d5d06" (reference "U101") (unit 1)))))
+(symbol (lib_id "power:VDD") (at 172.72 93.98 0) (unit 1) (exclude_from_sim no) (in_bom no) (on_board no) (dnp no) (uuid "cf442d06-d559-5849-8f0e-70b00f3c0296") (property "Reference" "#PWR301" (at 172.72 93.98 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Value" "VDD" (at 172.72 90.17 0) (effects (font (size 1.27 1.27)))) (property "Footprint" "" (at 172.72 93.98 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Datasheet" "" (at 172.72 93.98 0) (effects (font (size 1.27 1.27)) (hide yes))) (pin "1" (uuid "57eb6e93-8fc8-5f8d-aa55-ae4e001bcccc")) (instances (project "fan-controller" (path "/2779cfa7-1c9d-53ba-a1e3-f25c8c2b00de/34550beb-3f50-5dde-8610-a846dc2d5d06" (reference "#PWR301") (unit 1)))))
+(symbol (lib_id "power:GND") (at 172.72 157.48 0) (unit 1) (exclude_from_sim no) (in_bom no) (on_board no) (dnp no) (uuid "bff7ab4f-ab6e-5c56-801b-c2b1937e8774") (property "Reference" "#PWR302" (at 172.72 157.48 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Value" "GND" (at 172.72 161.29 0) (effects (font (size 1.27 1.27)))) (property "Footprint" "" (at 172.72 157.48 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Datasheet" "" (at 172.72 157.48 0) (effects (font (size 1.27 1.27)) (hide yes))) (pin "1" (uuid "96feee81-26cf-5798-81f4-44da91c963b4")) (instances (project "fan-controller" (path "/2779cfa7-1c9d-53ba-a1e3-f25c8c2b00de/34550beb-3f50-5dde-8610-a846dc2d5d06" (reference "#PWR302") (unit 1)))))
+(symbol (lib_id "Device:R") (at 165.1 104.14 90) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "7f292459-a92c-567f-8be5-8f0671545f68") (property "Reference" "R103" (at 165.1 96.52 90) (effects (font (size 1.27 1.27)))) (property "Value" "47k (473)" (at 165.1 99.06 90) (effects (font (size 1.27 1.27)))) (property "Evidence" "[R I]" (at 165.1 101.6 90) (effects (font (size 1.0 1.0) (italic yes)))) (property "Footprint" "Resistor_SMD:R_0805_2012Metric" (at 165.1 104.14 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Datasheet" "" (at 165.1 104.14 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Silkscreen" "R3" (at 165.1 104.14 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Source" "Read (marking 473); nets inferred" (at 165.1 104.14 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Board" "Display board" (at 165.1 104.14 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Photos" "27, 29, 31" (at 165.1 104.14 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Notes" "Series resistor into the ADC pin (inferred)." (at 165.1 104.14 0) (effects (font (size 1.27 1.27)) (hide yes))) (pin "1" (uuid "63c41a65-4c18-509e-ac08-624157d56fc8")) (pin "2" (uuid "8c588be0-394c-56eb-a6e1-f5b429d33458")) (instances (project "fan-controller" (path "/2779cfa7-1c9d-53ba-a1e3-f25c8c2b00de/34550beb-3f50-5dde-8610-a846dc2d5d06" (reference "R103") (unit 1)))))
+(symbol (lib_id "Device:R") (at 152.4 96.52 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "e29c6dae-7137-592f-813a-5a3576d7b9af") (property "Reference" "R104" (at 149.86 93.98 0) (effects (font (size 1.27 1.27)) (justify right))) (property "Value" "10k (103)" (at 149.86 96.52 0) (effects (font (size 1.27 1.27)) (justify right))) (property "Evidence" "[R I]" (at 149.86 99.06 0) (effects (font (size 1.0 1.0) (italic yes)) (justify right))) (property "Footprint" "Resistor_SMD:R_0805_2012Metric" (at 152.4 96.52 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Datasheet" "" (at 152.4 96.52 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Silkscreen" "R4" (at 152.4 96.52 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Source" "Read (marking 103); nets inferred" (at 152.4 96.52 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Board" "Display board" (at 152.4 96.52 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Photos" "29, 31" (at 152.4 96.52 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Notes" "Pull-up for the NTC divider (inferred)." (at 152.4 96.52 0) (effects (font (size 1.27 1.27)) (hide yes))) (pin "1" (uuid "8853fe47-0bcb-53da-96f3-de82ead2b79d")) (pin "2" (uuid "d4deed59-c90b-55e1-8d24-ea34050f9220")) (instances (project "fan-controller" (path "/2779cfa7-1c9d-53ba-a1e3-f25c8c2b00de/34550beb-3f50-5dde-8610-a846dc2d5d06" (reference "R104") (unit 1)))))
+(symbol (lib_id "power:VDD") (at 152.4 92.71 0) (unit 1) (exclude_from_sim no) (in_bom no) (on_board no) (dnp no) (uuid "c1d76b36-d5fc-58d3-9331-650ea7e0ca53") (property "Reference" "#PWR303" (at 152.4 92.71 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Value" "VDD" (at 152.4 88.9 0) (effects (font (size 1.27 1.27)))) (property "Footprint" "" (at 152.4 92.71 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Datasheet" "" (at 152.4 92.71 0) (effects (font (size 1.27 1.27)) (hide yes))) (pin "1" (uuid "43290310-6214-5769-91a9-168acbc88cac")) (instances (project "fan-controller" (path "/2779cfa7-1c9d-53ba-a1e3-f25c8c2b00de/34550beb-3f50-5dde-8610-a846dc2d5d06" (reference "#PWR303") (unit 1)))))
+(global_label "NTC_SENSE" (shape input) (at 137.16 104.14 180) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify right)) (uuid "ba36ea51-59f1-5100-803d-c265dac7a6a6") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 137.16 104.14 0) (effects (font (size 1.27 1.27)) (hide yes))))
+(text "NTC divider: VDD - R104 - NTC_SENSE - probe - GND.\nR103 feeds the ADC pin." (exclude_from_sim no) (at 116.84 83.82 0) (effects (font (size 1.27 1.27)) (justify left top)) (uuid "111f20b9-2d28-5018-aceb-385fd6d7d573"))
+(label "KEY1" (at 172.72 114.3 180) (effects (font (size 1.27 1.27)) (justify right bottom)) (uuid "c920c397-c309-572c-8553-fdd75e6dc819"))
+(label "KEY2" (at 172.72 116.84 180) (effects (font (size 1.27 1.27)) (justify right bottom)) (uuid "c101c9d8-4bf4-5f9b-80be-27d4f5e46ff4"))
+(label "KEY3" (at 172.72 119.38 180) (effects (font (size 1.27 1.27)) (justify right bottom)) (uuid "e612c3d2-6b90-58e5-9f6e-51d74eea5921"))
+(label "KEY4" (at 172.72 121.92 180) (effects (font (size 1.27 1.27)) (justify right bottom)) (uuid "0fc588e1-73da-5c9a-a611-f6a9c337703e"))
+(symbol (lib_id "Switch:SW_Push") (at 93.98 116.84 0) (mirror y) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "968805e0-3625-5a32-a951-e17fc2b3d66b") (property "Reference" "SW101" (at 93.98 107.95 0) (effects (font (size 1.27 1.27)))) (property "Value" "1 CLOCK SET" (at 93.98 110.49 0) (effects (font (size 1.27 1.27)))) (property "Evidence" "[R I]" (at 93.98 113.03 0) (effects (font (size 1.0 1.0) (italic yes)))) (property "Footprint" "Button_Switch_THT:SW_PUSH_6mm" (at 93.98 116.84 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Datasheet" "" (at 93.98 116.84 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Silkscreen" "(front panel)" (at 93.98 116.84 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Source" "Read (front panel label); nets inferred" (at 93.98 116.84 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Board" "Display board" (at 93.98 116.84 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Photos" "9, 45-49" (at 93.98 116.84 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Notes" "" (at 93.98 116.84 0) (effects (font (size 1.27 1.27)) (hide yes))) (pin "1" (uuid "033633f8-dacd-5027-b316-af6dbc21d6ec")) (pin "2" (uuid "0cc632d7-942a-5497-b436-608fa36ae0b0")) (instances (project "fan-controller" (path "/2779cfa7-1c9d-53ba-a1e3-f25c8c2b00de/34550beb-3f50-5dde-8610-a846dc2d5d06" (reference "SW101") (unit 1)))))
+(label "KEY1" (at 109.22 116.84 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "39488443-0264-53a0-b3b6-b0155bde534c"))
+(symbol (lib_id "power:GND") (at 83.82 119.38 0) (unit 1) (exclude_from_sim no) (in_bom no) (on_board no) (dnp no) (uuid "fa29bc4f-b00a-5a08-bc4f-8e574e355df8") (property "Reference" "#PWR304" (at 83.82 119.38 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Value" "GND" (at 83.82 123.19 0) (effects (font (size 1.27 1.27)))) (property "Footprint" "" (at 83.82 119.38 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Datasheet" "" (at 83.82 119.38 0) (effects (font (size 1.27 1.27)) (hide yes))) (pin "1" (uuid "d54826a6-14b1-5d22-ac45-20aacbb97a0f")) (instances (project "fan-controller" (path "/2779cfa7-1c9d-53ba-a1e3-f25c8c2b00de/34550beb-3f50-5dde-8610-a846dc2d5d06" (reference "#PWR304") (unit 1)))))
+(symbol (lib_id "Switch:SW_Push") (at 93.98 132.08 0) (mirror y) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "60e90165-3994-5d63-a372-1b866ad2a9f1") (property "Reference" "SW102" (at 93.98 123.19 0) (effects (font (size 1.27 1.27)))) (property "Value" "2. TEMP SET" (at 93.98 125.73 0) (effects (font (size 1.27 1.27)))) (property "Evidence" "[R I]" (at 93.98 128.27 0) (effects (font (size 1.0 1.0) (italic yes)))) (property "Footprint" "Button_Switch_THT:SW_PUSH_6mm" (at 93.98 132.08 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Datasheet" "" (at 93.98 132.08 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Silkscreen" "(front panel)" (at 93.98 132.08 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Source" "Read (front panel label); nets inferred" (at 93.98 132.08 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Board" "Display board" (at 93.98 132.08 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Photos" "9, 45-49" (at 93.98 132.08 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Notes" "" (at 93.98 132.08 0) (effects (font (size 1.27 1.27)) (hide yes))) (pin "1" (uuid "005a0419-42fc-5cfa-9d72-657c6ad569d6")) (pin "2" (uuid "abcde491-d8a7-564f-a1d5-0ebe1b941e15")) (instances (project "fan-controller" (path "/2779cfa7-1c9d-53ba-a1e3-f25c8c2b00de/34550beb-3f50-5dde-8610-a846dc2d5d06" (reference "SW102") (unit 1)))))
+(label "KEY2" (at 109.22 132.08 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "dbfc7695-8009-5910-bd59-8882fd4cce72"))
+(symbol (lib_id "power:GND") (at 83.82 134.62 0) (unit 1) (exclude_from_sim no) (in_bom no) (on_board no) (dnp no) (uuid "4e2b3ee4-1345-57ab-b923-5d0e295cef1d") (property "Reference" "#PWR305" (at 83.82 134.62 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Value" "GND" (at 83.82 138.43 0) (effects (font (size 1.27 1.27)))) (property "Footprint" "" (at 83.82 134.62 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Datasheet" "" (at 83.82 134.62 0) (effects (font (size 1.27 1.27)) (hide yes))) (pin "1" (uuid "b6aa990d-51a2-54d1-8be0-5b41e139d865")) (instances (project "fan-controller" (path "/2779cfa7-1c9d-53ba-a1e3-f25c8c2b00de/34550beb-3f50-5dde-8610-a846dc2d5d06" (reference "#PWR305") (unit 1)))))
+(symbol (lib_id "Switch:SW_Push") (at 93.98 147.32 0) (mirror y) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "a51f3509-236d-52e2-8d38-01b098bd9c6f") (property "Reference" "SW103" (at 93.98 138.43 0) (effects (font (size 1.27 1.27)))) (property "Value" "3. UP" (at 93.98 140.97 0) (effects (font (size 1.27 1.27)))) (property "Evidence" "[R I]" (at 93.98 143.51 0) (effects (font (size 1.0 1.0) (italic yes)))) (property "Footprint" "Button_Switch_THT:SW_PUSH_6mm" (at 93.98 147.32 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Datasheet" "" (at 93.98 147.32 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Silkscreen" "(front panel)" (at 93.98 147.32 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Source" "Read (front panel label); nets inferred" (at 93.98 147.32 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Board" "Display board" (at 93.98 147.32 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Photos" "9, 45-49" (at 93.98 147.32 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Notes" "" (at 93.98 147.32 0) (effects (font (size 1.27 1.27)) (hide yes))) (pin "1" (uuid "f255f955-897b-5d08-b40c-0b11114e0e0f")) (pin "2" (uuid "4c6e8a0e-5c1e-595b-8ed2-0037fbbea80b")) (instances (project "fan-controller" (path "/2779cfa7-1c9d-53ba-a1e3-f25c8c2b00de/34550beb-3f50-5dde-8610-a846dc2d5d06" (reference "SW103") (unit 1)))))
+(label "KEY3" (at 109.22 147.32 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "934d5da8-bca3-5862-bd96-adcc89dcdd3a"))
+(symbol (lib_id "power:GND") (at 83.82 149.86 0) (unit 1) (exclude_from_sim no) (in_bom no) (on_board no) (dnp no) (uuid "c44d4e90-0d58-55d7-9045-ad2b792bfc9b") (property "Reference" "#PWR306" (at 83.82 149.86 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Value" "GND" (at 83.82 153.67 0) (effects (font (size 1.27 1.27)))) (property "Footprint" "" (at 83.82 149.86 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Datasheet" "" (at 83.82 149.86 0) (effects (font (size 1.27 1.27)) (hide yes))) (pin "1" (uuid "be00bbd1-08e0-56a9-a1b7-340032a25fd0")) (instances (project "fan-controller" (path "/2779cfa7-1c9d-53ba-a1e3-f25c8c2b00de/34550beb-3f50-5dde-8610-a846dc2d5d06" (reference "#PWR306") (unit 1)))))
+(symbol (lib_id "Switch:SW_Push") (at 93.98 162.56 0) (mirror y) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "b827cc79-8c80-5ac4-bb35-954af5c516fc") (property "Reference" "SW104" (at 93.98 153.67 0) (effects (font (size 1.27 1.27)))) (property "Value" "4. DOWN" (at 93.98 156.21 0) (effects (font (size 1.27 1.27)))) (property "Evidence" "[R I]" (at 93.98 158.75 0) (effects (font (size 1.0 1.0) (italic yes)))) (property "Footprint" "Button_Switch_THT:SW_PUSH_6mm" (at 93.98 162.56 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Datasheet" "" (at 93.98 162.56 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Silkscreen" "(front panel)" (at 93.98 162.56 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Source" "Read (front panel label); nets inferred" (at 93.98 162.56 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Board" "Display board" (at 93.98 162.56 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Photos" "9, 45-49" (at 93.98 162.56 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Notes" "" (at 93.98 162.56 0) (effects (font (size 1.27 1.27)) (hide yes))) (pin "1" (uuid "2257cecf-7de5-57fa-9124-1d5e759ea216")) (pin "2" (uuid "ec1a470c-631a-54b9-8f57-bde36de407c8")) (instances (project "fan-controller" (path "/2779cfa7-1c9d-53ba-a1e3-f25c8c2b00de/34550beb-3f50-5dde-8610-a846dc2d5d06" (reference "SW104") (unit 1)))))
+(label "KEY4" (at 109.22 162.56 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "6b62b244-870d-509b-a4ed-9cc06411e8a5"))
+(symbol (lib_id "power:GND") (at 83.82 165.1 0) (unit 1) (exclude_from_sim no) (in_bom no) (on_board no) (dnp no) (uuid "3ff946da-03dd-542f-9e0f-39285b1cccd3") (property "Reference" "#PWR307" (at 83.82 165.1 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Value" "GND" (at 83.82 168.91 0) (effects (font (size 1.27 1.27)))) (property "Footprint" "" (at 83.82 165.1 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Datasheet" "" (at 83.82 165.1 0) (effects (font (size 1.27 1.27)) (hide yes))) (pin "1" (uuid "b70ef1a6-27e2-590d-be7e-6748c26110b7")) (instances (project "fan-controller" (path "/2779cfa7-1c9d-53ba-a1e3-f25c8c2b00de/34550beb-3f50-5dde-8610-a846dc2d5d06" (reference "#PWR307") (unit 1)))))
+(text "FRONT-PANEL BUTTONS" (exclude_from_sim no) (at 78.74 99.06 0) (effects (font (size 1.524 1.524) (bold yes)) (justify left top)) (uuid "0a802dcb-08aa-58e8-8592-83a4d811d0a5"))
+(symbol (lib_id "Connector_Generic:Conn_01x06") (at 157.48 139.7 0) (mirror y) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "8cbcc65d-4f40-5f50-8b8c-b10899c306be") (property "Reference" "J101" (at 148.59 127 0) (effects (font (size 1.27 1.27)) (justify right))) (property "Value" "ISP G K I O S V" (at 148.59 129.54 0) (effects (font (size 1.27 1.27)) (justify right))) (property "Evidence" "[R T I]" (at 148.59 132.08 0) (effects (font (size 1.0 1.0) (italic yes)) (justify right))) (property "Footprint" "Connector_PinHeader_2.54mm:PinHeader_1x06_P2.54mm_Vertical" (at 157.48 139.7 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Datasheet" "" (at 157.48 139.7 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Silkscreen" "G K I O S V" (at 157.48 139.7 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Source" "Read (labels, V is the square pad); G traced towards Q1; others inferred" (at 157.48 139.7 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Board" "Display board" (at 157.48 139.7 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Photos" "27-29" (at 157.48 139.7 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Notes" "Pin 1 = V (square pad)." (at 157.48 139.7 0) (effects (font (size 1.27 1.27)) (hide yes))) (pin "1" (uuid "7ffc45e8-5acd-5164-b039-ced1b26ca3d3")) (pin "2" (uuid "a12dc635-8883-5089-af07-31a6b4168b86")) (pin "3" (uuid "c5a58974-f2e9-5052-b1c1-070dc6708364")) (pin "4" (uuid "bacfd1cc-3d5a-5734-a439-82a7f503eb4b")) (pin "5" (uuid "69a9d98b-0e0e-542f-a31b-341a21bfe3b0")) (pin "6" (uuid "9589f70a-6e60-58d3-ad2b-d3bfe0663283")) (instances (project "fan-controller" (path "/2779cfa7-1c9d-53ba-a1e3-f25c8c2b00de/34550beb-3f50-5dde-8610-a846dc2d5d06" (reference "J101") (unit 1)))))
+(symbol (lib_id "power:VDD") (at 167.64 129.54 0) (unit 1) (exclude_from_sim no) (in_bom no) (on_board no) (dnp no) (uuid "4e4b9fbf-0cf2-5f72-b687-cb44a8eb98d1") (property "Reference" "#PWR308" (at 167.64 129.54 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Value" "VDD" (at 167.64 125.73 0) (effects (font (size 1.27 1.27)))) (property "Footprint" "" (at 167.64 129.54 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Datasheet" "" (at 167.64 129.54 0) (effects (font (size 1.27 1.27)) (hide yes))) (pin "1" (uuid "522dc562-0feb-58a1-8d21-c283f4283a88")) (instances (project "fan-controller" (path "/2779cfa7-1c9d-53ba-a1e3-f25c8c2b00de/34550beb-3f50-5dde-8610-a846dc2d5d06" (reference "#PWR308") (unit 1)))))
+(symbol (lib_id "power:GND") (at 167.64 149.86 0) (unit 1) (exclude_from_sim no) (in_bom no) (on_board no) (dnp no) (uuid "9016e159-08b4-521b-be3b-8ee50d32b4a4") (property "Reference" "#PWR309" (at 167.64 149.86 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Value" "GND" (at 167.64 153.67 0) (effects (font (size 1.27 1.27)))) (property "Footprint" "" (at 167.64 149.86 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Datasheet" "" (at 167.64 149.86 0) (effects (font (size 1.27 1.27)) (hide yes))) (pin "1" (uuid "ff0ca611-e81f-5f20-8ad4-8d502477d8ca")) (instances (project "fan-controller" (path "/2779cfa7-1c9d-53ba-a1e3-f25c8c2b00de/34550beb-3f50-5dde-8610-a846dc2d5d06" (reference "#PWR309") (unit 1)))))
+(text "V" (exclude_from_sim no) (at 153.67 134.62 0) (effects (font (size 1.27 1.27)) (justify right)) (uuid "26470999-093f-5e7c-9715-65b7321d3705"))
+(text "S" (exclude_from_sim no) (at 153.67 137.16 0) (effects (font (size 1.27 1.27)) (justify right)) (uuid "afbf2bee-917d-55e4-b1d6-991879fb0ddb"))
+(text "O" (exclude_from_sim no) (at 153.67 139.7 0) (effects (font (size 1.27 1.27)) (justify right)) (uuid "46cfc7ff-7cdd-5a86-a1d3-a149cf7281a3"))
+(text "I" (exclude_from_sim no) (at 153.67 142.24 0) (effects (font (size 1.27 1.27)) (justify right)) (uuid "e8aaf2de-1570-5984-b034-d7f699b1233f"))
+(text "K" (exclude_from_sim no) (at 153.67 144.78 0) (effects (font (size 1.27 1.27)) (justify right)) (uuid "72b701a2-2a10-56b8-8d31-e9e7992d9191"))
+(text "G" (exclude_from_sim no) (at 153.67 147.32 0) (effects (font (size 1.27 1.27)) (justify right)) (uuid "76eac8d6-fec3-5d34-9b7a-3966e45b988a"))
+(text "ISP / debug header: silkscreen G K I O S V,\nV is the square pad. Matches Sino Wealth's\n4-wire debug port (TCK, TDI, TDO, TMS)." (exclude_from_sim no) (at 116.84 160.02 0) (effects (font (size 1.27 1.27)) (justify left top)) (uuid "cef725ad-9356-54e8-bf22-a43521752659"))
+(global_label "RELAY" (shape output) (at 233.68 101.6 0) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify left)) (uuid "65382013-9d33-5581-8e5b-5b04a8769ae6") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 233.68 101.6 0) (effects (font (size 1.27 1.27)) (hide yes))))
+(global_label "BUZZER" (shape output) (at 233.68 104.14 0) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify left)) (uuid "a7eba6ee-08ff-5cc8-a315-27646295cf10") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 233.68 104.14 0) (effects (font (size 1.27 1.27)) (hide yes))))
+(global_label "HDR5" (shape bidirectional) (at 233.68 109.22 0) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify left)) (uuid "6d63a4b1-cb69-5d4f-83ad-53c23189332d") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 233.68 109.22 0) (effects (font (size 1.27 1.27)) (hide yes))))
+(global_label "HDR6" (shape bidirectional) (at 233.68 111.76 0) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify left)) (uuid "db329da3-1745-5f91-8ee6-e9225352d8ca") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 233.68 111.76 0) (effects (font (size 1.27 1.27)) (hide yes))))
+(symbol (lib_id "Device:R") (at 259.08 99.06 90) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "2eba482f-d542-58ec-94c6-d160dc77b3f2") (property "Reference" "R101" (at 259.08 91.44 90) (effects (font (size 1.27 1.27)))) (property "Value" "not read" (at 259.08 93.98 90) (effects (font (size 1.27 1.27)))) (property "Evidence" "[R I]" (at 259.08 96.52 90) (effects (font (size 1.0 1.0) (italic yes)))) (property "Footprint" "Resistor_SMD:R_0805_2012Metric" (at 259.08 99.06 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Datasheet" "" (at 259.08 99.06 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Silkscreen" "R1" (at 259.08 99.06 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Source" "Read (label); nets inferred" (at 259.08 99.06 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Board" "Display board" (at 259.08 99.06 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Photos" "27" (at 259.08 99.06 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Notes" "" (at 259.08 99.06 0) (effects (font (size 1.27 1.27)) (hide yes))) (pin "1" (uuid "41721775-3699-5484-8e95-a942c25365fc")) (pin "2" (uuid "57f9ad99-9431-5dd8-8a99-889c1dabd56f")) (instances (project "fan-controller" (path "/2779cfa7-1c9d-53ba-a1e3-f25c8c2b00de/34550beb-3f50-5dde-8610-a846dc2d5d06" (reference "R101") (unit 1)))))
+(symbol (lib_id "Transistor_BJT:Q_NPN_BEC") (at 274.32 99.06 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "3ace669e-166f-5b68-93b5-30d3e5452e18") (property "Reference" "Q101" (at 280.67 101.6 0) (effects (font (size 1.27 1.27)) (justify left))) (property "Value" "NPN? SOT-23" (at 280.67 104.14 0) (effects (font (size 1.27 1.27)) (justify left))) (property "Evidence" "[R I]" (at 280.67 106.68 0) (effects (font (size 1.0 1.0) (italic yes)) (justify left))) (property "Footprint" "Package_TO_SOT_SMD:SOT-23" (at 274.32 99.06 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Datasheet" "" (at 274.32 99.06 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Silkscreen" "Q1" (at 274.32 99.06 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Source" "Read (label); emitter towards header G seen; rest inferred" (at 274.32 99.06 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Board" "Display board" (at 274.32 99.06 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Photos" "27" (at 274.32 99.06 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Notes" "" (at 274.32 99.06 0) (effects (font (size 1.27 1.27)) (hide yes))) (pin "1" (uuid "0361c4d5-8b1a-5ea5-9656-6942e049c3f9")) (pin "3" (uuid "7e0089eb-7d4f-596d-811f-6ec3feb9b8ee")) (pin "2" (uuid "454da59d-2c51-54a1-8f00-c7af9700d5de")) (instances (project "fan-controller" (path "/2779cfa7-1c9d-53ba-a1e3-f25c8c2b00de/34550beb-3f50-5dde-8610-a846dc2d5d06" (reference "Q101") (unit 1)))))
+(symbol (lib_id "Device:LED") (at 276.86 86.36 90) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "97b4e990-14c3-5ffb-9ac0-dc7cacc7f791") (property "Reference" "D101" (at 280.67 83.82 90) (effects (font (size 1.27 1.27)) (justify right))) (property "Value" "LED?" (at 280.67 86.36 90) (effects (font (size 1.27 1.27)) (justify right))) (property "Evidence" "[R I]" (at 280.67 88.9 90) (effects (font (size 1.0 1.0) (italic yes)) (justify right))) (property "Footprint" "LED_THT:LED_D3.0mm" (at 276.86 86.36 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Datasheet" "" (at 276.86 86.36 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Silkscreen" "(round outline)" (at 276.86 86.36 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Source" "Read (footprint); LED and nets inferred" (at 276.86 86.36 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Board" "Display board" (at 276.86 86.36 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Photos" "27" (at 276.86 86.36 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Notes" "Probably the LCD backlight LED." (at 276.86 86.36 0) (effects (font (size 1.27 1.27)) (hide yes))) (pin "1" (uuid "f2726120-1faa-5556-a832-1ce55828a871")) (pin "2" (uuid "1f973382-5151-50ef-bcf2-9b3db2af80b6")) (instances (project "fan-controller" (path "/2779cfa7-1c9d-53ba-a1e3-f25c8c2b00de/34550beb-3f50-5dde-8610-a846dc2d5d06" (reference "D101") (unit 1)))))
+(symbol (lib_id "Device:R") (at 276.86 74.93 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "375b0998-6702-5731-a326-470feb5a73e5") (property "Reference" "R102" (at 279.4 72.39 0) (effects (font (size 1.27 1.27)) (justify left))) (property "Value" "68R (680)" (at 279.4 74.93 0) (effects (font (size 1.27 1.27)) (justify left))) (property "Evidence" "[R I]" (at 279.4 77.47 0) (effects (font (size 1.0 1.0) (italic yes)) (justify left))) (property "Footprint" "Resistor_SMD:R_0805_2012Metric" (at 276.86 74.93 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Datasheet" "" (at 276.86 74.93 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Silkscreen" "R2" (at 276.86 74.93 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Source" "Read (marking 680); nets inferred" (at 276.86 74.93 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Board" "Display board" (at 276.86 74.93 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Photos" "27" (at 276.86 74.93 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Notes" "" (at 276.86 74.93 0) (effects (font (size 1.27 1.27)) (hide yes))) (pin "1" (uuid "e5e3e9c9-e0e9-514b-bcb9-b5f57ffdf9c7")) (pin "2" (uuid "7e782752-efe1-5dbc-ad2d-254e6bbc0643")) (instances (project "fan-controller" (path "/2779cfa7-1c9d-53ba-a1e3-f25c8c2b00de/34550beb-3f50-5dde-8610-a846dc2d5d06" (reference "R102") (unit 1)))))
+(symbol (lib_id "power:GND") (at 276.86 104.14 0) (unit 1) (exclude_from_sim no) (in_bom no) (on_board no) (dnp no) (uuid "eb7079b0-b980-5705-8294-e759bd494856") (property "Reference" "#PWR310" (at 276.86 104.14 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Value" "GND" (at 276.86 107.95 0) (effects (font (size 1.27 1.27)))) (property "Footprint" "" (at 276.86 104.14 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Datasheet" "" (at 276.86 104.14 0) (effects (font (size 1.27 1.27)) (hide yes))) (pin "1" (uuid "ae425eb4-580b-52bd-9ebe-3520cd7b7334")) (instances (project "fan-controller" (path "/2779cfa7-1c9d-53ba-a1e3-f25c8c2b00de/34550beb-3f50-5dde-8610-a846dc2d5d06" (reference "#PWR310") (unit 1)))))
+(symbol (lib_id "power:VDD") (at 276.86 71.12 0) (unit 1) (exclude_from_sim no) (in_bom no) (on_board no) (dnp no) (uuid "84a1f963-2343-5312-9cfa-45c028ab3364") (property "Reference" "#PWR311" (at 276.86 71.12 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Value" "VDD" (at 276.86 67.31 0) (effects (font (size 1.27 1.27)))) (property "Footprint" "" (at 276.86 71.12 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Datasheet" "" (at 276.86 71.12 0) (effects (font (size 1.27 1.27)) (hide yes))) (pin "1" (uuid "15e427b7-d7f7-5750-b831-569f8d97eae3")) (instances (project "fan-controller" (path "/2779cfa7-1c9d-53ba-a1e3-f25c8c2b00de/34550beb-3f50-5dde-8610-a846dc2d5d06" (reference "#PWR311") (unit 1)))))
+(text "LCD BACKLIGHT (inferred)" (exclude_from_sim no) (at 289.56 71.12 0) (effects (font (size 1.524 1.524) (bold yes)) (justify left top)) (uuid "08b69484-78c7-5e0c-abbe-98283dfa4d53"))
+(symbol (lib_id "fan-controller:LCD_Segment_15pin") (at 256.54 134.62 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "3d032fc1-970a-5c18-9adc-fd1c87f5f086") (property "Reference" "DS101" (at 264.16 116.84 0) (effects (font (size 1.27 1.27)) (justify left))) (property "Value" "segment LCD" (at 264.16 119.38 0) (effects (font (size 1.27 1.27)) (justify left))) (property "Evidence" "[R I]" (at 264.16 121.92 0) (effects (font (size 1.0 1.0) (italic yes)) (justify left))) (property "Footprint" "Connector_PinHeader_2.54mm:PinHeader_1x15_P2.54mm_Vertical" (at 256.54 134.62 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Datasheet" "" (at 256.54 134.62 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Silkscreen" "(glass)" (at 256.54 134.62 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Source" "Read (15 pins counted); nets inferred" (at 256.54 134.62 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Board" "Display board" (at 256.54 134.62 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Photos" "14, 30, 32, 44" (at 256.54 134.62 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Notes" "Silkscreen under the glass shows JET, CLOCK and digit outlines (photo 44)." (at 256.54 134.62 0) (effects (font (size 1.27 1.27)) (hide yes))) (pin "1" (uuid "eaf8b595-fef1-5385-98f4-20693a87e199")) (pin "2" (uuid "f913bc94-9f36-5768-a27f-6b977399a652")) (pin "3" (uuid "ec4e1db3-72e0-5b5a-8ca7-24c0ecc50472")) (pin "4" (uuid "231297ae-824a-5fa0-a855-4fddf7604efe")) (pin "5" (uuid "49653b46-b4a4-594d-ba3c-c9b2914a6f28")) (pin "6" (uuid "19422f7f-4fa7-5176-88f1-9f825ed494c5")) (pin "7" (uuid "b865db8a-d8f7-5ab2-871f-ac8829eb5f55")) (pin "8" (uuid "6dc4ce5c-cb91-50b9-a847-c72349acfe95")) (pin "9" (uuid "6f31b71f-d10b-54ab-a1d3-5ce1e87419e5")) (pin "10" (uuid "22bc48c6-5f20-5fff-8180-1647a1852104")) (pin "11" (uuid "c904c7fc-06a8-5324-a799-faf834b211d2")) (pin "12" (uuid "ccc44141-fe50-56ce-914c-cbb49c25c986")) (pin "13" (uuid "e20018dc-6601-5165-a980-c346c02669d8")) (pin "14" (uuid "84c32f9d-8dfb-5c41-a979-5aa6c5674320")) (pin "15" (uuid "5b017a64-6adc-56d6-86eb-7457bfeb6730")) (instances (project "fan-controller" (path "/2779cfa7-1c9d-53ba-a1e3-f25c8c2b00de/34550beb-3f50-5dde-8610-a846dc2d5d06" (reference "DS101") (unit 1)))))
+(text "15 direct COM/SEG lines; which pins are\ncommons and which are segments is not known.\nGlass silkscreen shows JET, CLOCK and digit\noutlines (photo 44)." (exclude_from_sim no) (at 264.16 157.48 0) (effects (font (size 1.27 1.27)) (justify left top)) (uuid "ebbebd9f-6a56-51c1-8879-77b0a663299c"))
+(text "SUPPLY DECOUPLING" (exclude_from_sim no) (at 297.18 116.84 0) (effects (font (size 1.524 1.524) (bold yes)) (justify left top)) (uuid "2e07b9d0-fa16-5679-9e4e-74d3b239686c"))
+(symbol (lib_id "Device:C_Polarized") (at 307.34 134.62 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "332bafdd-6902-5bce-b384-ceaf3dfce82a") (property "Reference" "C102" (at 309.88 133.35 0) (effects (font (size 1.27 1.27)) (justify left))) (property "Value" "470uF 10V" (at 309.88 135.89 0) (effects (font (size 1.27 1.27)) (justify left))) (property "Evidence" "[R I]" (at 309.88 138.43 0) (effects (font (size 1.0 1.0) (italic yes)) (justify left))) (property "Footprint" "Capacitor_THT:CP_Radial_D6.3mm_P2.50mm" (at 307.34 134.62 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Datasheet" "" (at 307.34 134.62 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Silkscreen" "(none seen)" (at 307.34 134.62 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Source" "Read (sleeve); nets inferred" (at 307.34 134.62 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Board" "Display board" (at 307.34 134.62 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Photos" "27, 30" (at 307.34 134.62 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Notes" "" (at 307.34 134.62 0) (effects (font (size 1.27 1.27)) (hide yes))) (pin "1" (uuid "f41b7883-570e-5150-b96a-2a5cb81e95d9")) (pin "2" (uuid "bc3d13f1-ec69-5bc8-9486-761cee2844ba")) (instances (project "fan-controller" (path "/2779cfa7-1c9d-53ba-a1e3-f25c8c2b00de/34550beb-3f50-5dde-8610-a846dc2d5d06" (reference "C102") (unit 1)))))
+(symbol (lib_id "power:VDD") (at 307.34 130.81 0) (unit 1) (exclude_from_sim no) (in_bom no) (on_board no) (dnp no) (uuid "c430c3ce-24b2-5bbf-be3f-2281132ab244") (property "Reference" "#PWR312" (at 307.34 130.81 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Value" "VDD" (at 307.34 127 0) (effects (font (size 1.27 1.27)))) (property "Footprint" "" (at 307.34 130.81 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Datasheet" "" (at 307.34 130.81 0) (effects (font (size 1.27 1.27)) (hide yes))) (pin "1" (uuid "71bcb196-0b7e-53d4-b2b1-e74aaa5af8fb")) (instances (project "fan-controller" (path "/2779cfa7-1c9d-53ba-a1e3-f25c8c2b00de/34550beb-3f50-5dde-8610-a846dc2d5d06" (reference "#PWR312") (unit 1)))))
+(symbol (lib_id "power:GND") (at 307.34 138.43 0) (unit 1) (exclude_from_sim no) (in_bom no) (on_board no) (dnp no) (uuid "af7e08b9-a166-5131-a4fc-d5158998a7c8") (property "Reference" "#PWR313" (at 307.34 138.43 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Value" "GND" (at 307.34 142.24 0) (effects (font (size 1.27 1.27)))) (property "Footprint" "" (at 307.34 138.43 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Datasheet" "" (at 307.34 138.43 0) (effects (font (size 1.27 1.27)) (hide yes))) (pin "1" (uuid "05fff181-2648-539e-8cc6-e6c83ce2af4f")) (instances (project "fan-controller" (path "/2779cfa7-1c9d-53ba-a1e3-f25c8c2b00de/34550beb-3f50-5dde-8610-a846dc2d5d06" (reference "#PWR313") (unit 1)))))
+(symbol (lib_id "Device:C") (at 332.74 134.62 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "65d77f9e-2540-50e5-ad7f-4790b9361afa") (property "Reference" "C101" (at 335.28 133.35 0) (effects (font (size 1.27 1.27)) (justify left))) (property "Value" "not read" (at 335.28 135.89 0) (effects (font (size 1.27 1.27)) (justify left))) (property "Evidence" "[R I]" (at 335.28 138.43 0) (effects (font (size 1.0 1.0) (italic yes)) (justify left))) (property "Footprint" "Capacitor_SMD:C_0805_2012Metric" (at 332.74 134.62 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Datasheet" "" (at 332.74 134.62 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Silkscreen" "C1" (at 332.74 134.62 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Source" "Read (label); nets inferred" (at 332.74 134.62 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Board" "Display board" (at 332.74 134.62 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Photos" "30, 33" (at 332.74 134.62 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Notes" "" (at 332.74 134.62 0) (effects (font (size 1.27 1.27)) (hide yes))) (pin "1" (uuid "0f111697-bb92-5786-afb3-24b198989107")) (pin "2" (uuid "7e9fee9d-a671-55b3-bb80-00393e466b06")) (instances (project "fan-controller" (path "/2779cfa7-1c9d-53ba-a1e3-f25c8c2b00de/34550beb-3f50-5dde-8610-a846dc2d5d06" (reference "C101") (unit 1)))))
+(symbol (lib_id "power:VDD") (at 332.74 130.81 0) (unit 1) (exclude_from_sim no) (in_bom no) (on_board no) (dnp no) (uuid "242fb245-b879-561b-99da-faef0f8506e7") (property "Reference" "#PWR314" (at 332.74 130.81 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Value" "VDD" (at 332.74 127 0) (effects (font (size 1.27 1.27)))) (property "Footprint" "" (at 332.74 130.81 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Datasheet" "" (at 332.74 130.81 0) (effects (font (size 1.27 1.27)) (hide yes))) (pin "1" (uuid "b5a0422f-e7e0-56ff-991d-bdbead4882c2")) (instances (project "fan-controller" (path "/2779cfa7-1c9d-53ba-a1e3-f25c8c2b00de/34550beb-3f50-5dde-8610-a846dc2d5d06" (reference "#PWR314") (unit 1)))))
+(symbol (lib_id "power:GND") (at 332.74 138.43 0) (unit 1) (exclude_from_sim no) (in_bom no) (on_board no) (dnp no) (uuid "a207cbe1-3952-5298-8147-153dd63662e7") (property "Reference" "#PWR315" (at 332.74 138.43 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Value" "GND" (at 332.74 142.24 0) (effects (font (size 1.27 1.27)))) (property "Footprint" "" (at 332.74 138.43 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Datasheet" "" (at 332.74 138.43 0) (effects (font (size 1.27 1.27)) (hide yes))) (pin "1" (uuid "9939a724-b0a8-590d-8cbb-93e567f8210c")) (instances (project "fan-controller" (path "/2779cfa7-1c9d-53ba-a1e3-f25c8c2b00de/34550beb-3f50-5dde-8610-a846dc2d5d06" (reference "#PWR315") (unit 1)))))
+(text "U101: unmarked 44-lead QFP. Best guess Sino Wealth SH79F3283 (8051 with LCD driver), moderate confidence:\nthe ISP header letters match its 4-wire debug port (TCK P1.3, TDI P1.2, TDO P1.0, TMS P1.1), it comes in LQFP-44,\ndrives segment LCDs directly and has a 12-bit ADC. Pin numbers follow its LQFP-44 pinout; the ports for the relay,\nbacklight, keys, ADC and J10 pads 5 and 6 are placeholders (see tools/netlist_data.py)." (exclude_from_sim no) (at 116.84 176.53 0) (effects (font (size 1.27 1.27)) (justify left top)) (uuid "579642ea-efd7-5548-a7bd-13fd98ab02ab"))
+(label "BL_CTRL" (at 240.03 99.06 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "a4ccd75c-d8f7-5cb0-adb9-47e5145132b9"))
+(label "ISP_S" (at 165.1 137.16 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "22d0c893-e9b7-5998-9f86-02e3b386aa56"))
+(label "ISP_O" (at 165.1 139.7 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "37d827da-4d8a-5eb1-b534-fffe7ba040fe"))
+(label "ISP_I" (at 165.1 142.24 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "0972cf4b-6966-500b-aa8f-d1a6f7e003fe"))
+(label "ISP_K" (at 165.1 144.78 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "624b3d80-4ad6-5e1a-b49f-fe51bed80643"))
+(label "LCD1" (at 227.33 116.84 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "b30a8e95-fbf4-5b8e-800b-c6c6404d9088"))
+(label "LCD2" (at 227.33 119.38 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "f15ce320-0011-55f7-9c8d-d8bfddd140e4"))
+(label "LCD3" (at 227.33 121.92 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "5bad1512-c312-5cb8-b16a-3d32205f1072"))
+(label "LCD4" (at 227.33 124.46 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "b0bcefa3-2e24-5c64-8935-528fe4558f68"))
+(label "LCD5" (at 227.33 127 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "e3b49bf7-efe8-572b-b64c-1f0b508fc84c"))
+(label "LCD6" (at 227.33 129.54 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "0d41682b-8623-558a-8d66-039bd012c62f"))
+(label "LCD7" (at 227.33 132.08 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "241e7299-e31a-56ee-aaac-752ff1055237"))
+(label "LCD8" (at 227.33 134.62 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "715c5389-1be8-5c3f-80a3-e4d9a41c8d54"))
+(label "LCD9" (at 227.33 137.16 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "c9fc4059-7d07-5c00-8e32-695891b7ae09"))
+(label "LCD10" (at 227.33 139.7 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "f2d77494-4df2-58b7-a81a-a744853abc68"))
+(label "LCD11" (at 227.33 142.24 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "6458471c-a854-5252-b15f-6c5aa2ac5798"))
+(label "LCD12" (at 227.33 144.78 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "eb99ff45-ad81-528b-b08a-a68004f864d2"))
+(label "LCD13" (at 227.33 147.32 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "ad1a6f0c-8b50-5f7d-b8e5-d3d72327ba7d"))
+(label "LCD14" (at 227.33 149.86 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "f4ab0d3d-dd5e-51c0-9038-cf3583a9c547"))
+(label "LCD15" (at 227.33 152.4 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "08e7fbd9-20de-5d0b-9b54-cf15dbb05afa"))
+(wire (pts (xy 180.34 99.06) (xy 172.72 99.06)) (stroke (width 0) (type default)) (uuid "48174a53-eaaa-5024-a564-b8c449ffaaad"))
+(wire (pts (xy 172.72 99.06) (xy 172.72 93.98)) (stroke (width 0) (type default)) (uuid "8008c090-c546-517e-b743-3fd79568cc69"))
+(wire (pts (xy 180.34 152.4) (xy 172.72 152.4)) (stroke (width 0) (type default)) (uuid "0edbe3ed-7343-5712-a193-c04b7756d4b9"))
+(wire (pts (xy 172.72 152.4) (xy 172.72 157.48)) (stroke (width 0) (type default)) (uuid "068e49a8-4dcf-5164-9a9e-0dde75e9f323"))
+(wire (pts (xy 168.91 104.14) (xy 180.34 104.14)) (stroke (width 0) (type default)) (uuid "6a31561c-0974-5d07-b186-baaa7fb70c68"))
+(wire (pts (xy 161.29 104.14) (xy 152.4 104.14)) (stroke (width 0) (type default)) (uuid "6c157410-4580-579d-a56e-9c77b14e9ef8"))
+(wire (pts (xy 152.4 104.14) (xy 152.4 100.33)) (stroke (width 0) (type default)) (uuid "ac32d596-5841-54a9-816f-d7efb65c22ac"))
+(wire (pts (xy 152.4 104.14) (xy 137.16 104.14)) (stroke (width 0) (type default)) (uuid "a0ef2083-aed7-5abd-83a3-7250fa0aece8"))
+(wire (pts (xy 180.34 114.3) (xy 172.72 114.3)) (stroke (width 0) (type default)) (uuid "4652f7c5-4b81-50c5-a44a-a7f3fbc95fcf"))
+(wire (pts (xy 180.34 116.84) (xy 172.72 116.84)) (stroke (width 0) (type default)) (uuid "5076f1a1-e503-512f-b05a-e793a521ad5d"))
+(wire (pts (xy 180.34 119.38) (xy 172.72 119.38)) (stroke (width 0) (type default)) (uuid "afdaea4d-f84f-50db-816a-cf9602e5cd0d"))
+(wire (pts (xy 180.34 121.92) (xy 172.72 121.92)) (stroke (width 0) (type default)) (uuid "c6691aeb-6bf7-54b1-b54b-3ad33f0d9d04"))
+(wire (pts (xy 99.06 116.84) (xy 109.22 116.84)) (stroke (width 0) (type default)) (uuid "e5d28b0b-19ae-5f78-9218-917a14266224"))
+(wire (pts (xy 88.9 116.84) (xy 83.82 116.84)) (stroke (width 0) (type default)) (uuid "44524ef9-c138-540c-97c5-7cd326e19ea1"))
+(wire (pts (xy 83.82 116.84) (xy 83.82 119.38)) (stroke (width 0) (type default)) (uuid "33ad71e7-a3b3-576a-9320-0493537432ba"))
+(wire (pts (xy 99.06 132.08) (xy 109.22 132.08)) (stroke (width 0) (type default)) (uuid "20d992fa-5c73-5b9e-b612-76463ca4b4a6"))
+(wire (pts (xy 88.9 132.08) (xy 83.82 132.08)) (stroke (width 0) (type default)) (uuid "6aa15c6b-81e8-5299-91ed-378a0273cd44"))
+(wire (pts (xy 83.82 132.08) (xy 83.82 134.62)) (stroke (width 0) (type default)) (uuid "bdff4f12-2056-513a-8446-e4e5c3a1de36"))
+(wire (pts (xy 99.06 147.32) (xy 109.22 147.32)) (stroke (width 0) (type default)) (uuid "6da469a2-9983-5b3b-90e5-204ce15ae7b0"))
+(wire (pts (xy 88.9 147.32) (xy 83.82 147.32)) (stroke (width 0) (type default)) (uuid "e7ecb8ee-2453-5cea-b062-2bdebe1c8050"))
+(wire (pts (xy 83.82 147.32) (xy 83.82 149.86)) (stroke (width 0) (type default)) (uuid "4c406afe-9188-56f1-a1c6-6626e2d38b08"))
+(wire (pts (xy 99.06 162.56) (xy 109.22 162.56)) (stroke (width 0) (type default)) (uuid "599fa6be-f688-5600-beb2-9c3c23378075"))
+(wire (pts (xy 88.9 162.56) (xy 83.82 162.56)) (stroke (width 0) (type default)) (uuid "dd1cea37-001e-58e3-8541-3ca94a212542"))
+(wire (pts (xy 83.82 162.56) (xy 83.82 165.1)) (stroke (width 0) (type default)) (uuid "b85abee5-4553-5830-a60a-747443c4bf5b"))
+(wire (pts (xy 162.56 137.16) (xy 165.1 137.16)) (stroke (width 0) (type default)) (uuid "5d0b07c5-bc55-53ab-9f60-343a83a08a56"))
+(wire (pts (xy 165.1 137.16) (xy 180.34 137.16)) (stroke (width 0) (type default)) (uuid "bb67b4e7-a0ed-5bfd-bbf3-c0e2cc14962b"))
+(wire (pts (xy 162.56 139.7) (xy 165.1 139.7)) (stroke (width 0) (type default)) (uuid "5aa9bd7c-244d-534f-a2ab-fc711078511e"))
+(wire (pts (xy 165.1 139.7) (xy 180.34 139.7)) (stroke (width 0) (type default)) (uuid "3f982917-e8cb-5294-8ece-aca6ea88bbf5"))
+(wire (pts (xy 162.56 142.24) (xy 165.1 142.24)) (stroke (width 0) (type default)) (uuid "7dbf9452-ecda-5284-b9f9-f66ecfd6b9b3"))
+(wire (pts (xy 165.1 142.24) (xy 180.34 142.24)) (stroke (width 0) (type default)) (uuid "85036b4a-1d29-5593-93f2-b71c48ccd8fc"))
+(wire (pts (xy 162.56 144.78) (xy 165.1 144.78)) (stroke (width 0) (type default)) (uuid "c8fead3d-3b8d-5b7b-9534-a136db3ffe72"))
+(wire (pts (xy 165.1 144.78) (xy 180.34 144.78)) (stroke (width 0) (type default)) (uuid "de26182a-eadf-514e-82dc-5c4fde933b47"))
+(wire (pts (xy 162.56 134.62) (xy 167.64 134.62)) (stroke (width 0) (type default)) (uuid "379e0647-659a-500b-b071-42220742e70a"))
+(wire (pts (xy 167.64 134.62) (xy 167.64 129.54)) (stroke (width 0) (type default)) (uuid "d39b0dc8-1f56-5ebf-a905-2050e0acc47b"))
+(wire (pts (xy 162.56 147.32) (xy 167.64 147.32)) (stroke (width 0) (type default)) (uuid "5c6c99b3-99b4-5137-ad0f-db110b94c7be"))
+(wire (pts (xy 167.64 147.32) (xy 167.64 149.86)) (stroke (width 0) (type default)) (uuid "3961cf91-e648-568e-9ab8-0522d0ff7e34"))
+(wire (pts (xy 220.98 101.6) (xy 233.68 101.6)) (stroke (width 0) (type default)) (uuid "40e3edeb-488a-5286-8017-6a5b270a2635"))
+(wire (pts (xy 220.98 104.14) (xy 233.68 104.14)) (stroke (width 0) (type default)) (uuid "cd969c66-6037-5dda-b2f4-2bdcb22fee9f"))
+(wire (pts (xy 220.98 109.22) (xy 233.68 109.22)) (stroke (width 0) (type default)) (uuid "8409eba5-0810-5d9d-8dca-afa33574d5e6"))
+(wire (pts (xy 220.98 111.76) (xy 233.68 111.76)) (stroke (width 0) (type default)) (uuid "3d67215e-80d2-54d9-ba64-ad8d9b1edf03"))
+(wire (pts (xy 220.98 99.06) (xy 240.03 99.06)) (stroke (width 0) (type default)) (uuid "64aa74b1-3244-5b53-adae-e6e3dfaa513b"))
+(wire (pts (xy 240.03 99.06) (xy 255.27 99.06)) (stroke (width 0) (type default)) (uuid "19816c63-fc30-5287-802a-10aae47b3800"))
+(wire (pts (xy 262.89 99.06) (xy 269.24 99.06)) (stroke (width 0) (type default)) (uuid "0711fa48-743e-5d77-96e4-636c88dae624"))
+(wire (pts (xy 276.86 93.98) (xy 276.86 90.17)) (stroke (width 0) (type default)) (uuid "96cb5efa-2175-5774-b88d-22af4206def6"))
+(wire (pts (xy 276.86 82.55) (xy 276.86 78.74)) (stroke (width 0) (type default)) (uuid "d54de726-bd6e-5401-ba24-56aaf6a27d8d"))
+(wire (pts (xy 220.98 116.84) (xy 227.33 116.84)) (stroke (width 0) (type default)) (uuid "9868144e-4d28-50df-a076-4d9a9922c9f8"))
+(wire (pts (xy 227.33 116.84) (xy 248.92 116.84)) (stroke (width 0) (type default)) (uuid "37954d61-8f73-5be1-8833-595bdf94a18c"))
+(wire (pts (xy 220.98 119.38) (xy 227.33 119.38)) (stroke (width 0) (type default)) (uuid "ccf1cba9-9965-58ae-b7d8-0d1f8bc5dfe5"))
+(wire (pts (xy 227.33 119.38) (xy 248.92 119.38)) (stroke (width 0) (type default)) (uuid "444e9a1f-7463-540f-8f73-f887200b9725"))
+(wire (pts (xy 220.98 121.92) (xy 227.33 121.92)) (stroke (width 0) (type default)) (uuid "84e98328-fedf-5f92-b647-3dcc19514c1c"))
+(wire (pts (xy 227.33 121.92) (xy 248.92 121.92)) (stroke (width 0) (type default)) (uuid "0e52e33c-5a4a-5a5b-9ae1-4a3f97979cbc"))
+(wire (pts (xy 220.98 124.46) (xy 227.33 124.46)) (stroke (width 0) (type default)) (uuid "2ce3f480-7a75-58c1-8958-0caf6a45622e"))
+(wire (pts (xy 227.33 124.46) (xy 248.92 124.46)) (stroke (width 0) (type default)) (uuid "1e3e40e6-151f-553c-8959-f7a330feed8d"))
+(wire (pts (xy 220.98 127) (xy 227.33 127)) (stroke (width 0) (type default)) (uuid "b5fcd225-dc81-51b8-a09e-6dd5aadbdb61"))
+(wire (pts (xy 227.33 127) (xy 248.92 127)) (stroke (width 0) (type default)) (uuid "4ebe5e3d-17a1-5e56-8223-d7cb77cc99d1"))
+(wire (pts (xy 220.98 129.54) (xy 227.33 129.54)) (stroke (width 0) (type default)) (uuid "270791e1-a18d-5087-b7d2-b7d3c68b21a9"))
+(wire (pts (xy 227.33 129.54) (xy 248.92 129.54)) (stroke (width 0) (type default)) (uuid "4cd11692-dab2-571d-afd0-52da0a066f55"))
+(wire (pts (xy 220.98 132.08) (xy 227.33 132.08)) (stroke (width 0) (type default)) (uuid "215c0b0f-ef9c-59bc-aad8-383fe1c9b625"))
+(wire (pts (xy 227.33 132.08) (xy 248.92 132.08)) (stroke (width 0) (type default)) (uuid "706fb0b5-136c-5ff8-aef0-c44f3f21396e"))
+(wire (pts (xy 220.98 134.62) (xy 227.33 134.62)) (stroke (width 0) (type default)) (uuid "14501447-3e4b-58c4-addf-fd3757d8847d"))
+(wire (pts (xy 227.33 134.62) (xy 248.92 134.62)) (stroke (width 0) (type default)) (uuid "ba8602a2-c4bc-5071-b793-3ef7d010a833"))
+(wire (pts (xy 220.98 137.16) (xy 227.33 137.16)) (stroke (width 0) (type default)) (uuid "fe9d12ab-136a-5e37-9d34-c368e5bb3878"))
+(wire (pts (xy 227.33 137.16) (xy 248.92 137.16)) (stroke (width 0) (type default)) (uuid "442e1655-e0d2-501f-97e8-92b64a0132d3"))
+(wire (pts (xy 220.98 139.7) (xy 227.33 139.7)) (stroke (width 0) (type default)) (uuid "705609f1-8f40-5807-ac19-f50973043688"))
+(wire (pts (xy 227.33 139.7) (xy 248.92 139.7)) (stroke (width 0) (type default)) (uuid "10a5d1c4-561f-5997-a7a4-cf862c3b237b"))
+(wire (pts (xy 220.98 142.24) (xy 227.33 142.24)) (stroke (width 0) (type default)) (uuid "914d18a5-8c99-56b6-b165-2c0f04c257ad"))
+(wire (pts (xy 227.33 142.24) (xy 248.92 142.24)) (stroke (width 0) (type default)) (uuid "8fba1b9e-1856-5da5-838e-9b0ba9ce51d3"))
+(wire (pts (xy 220.98 144.78) (xy 227.33 144.78)) (stroke (width 0) (type default)) (uuid "2ce75b77-9ab9-503c-a0e0-d237d41168df"))
+(wire (pts (xy 227.33 144.78) (xy 248.92 144.78)) (stroke (width 0) (type default)) (uuid "e51b991e-20cc-5ee9-aabd-e79166e31a22"))
+(wire (pts (xy 220.98 147.32) (xy 227.33 147.32)) (stroke (width 0) (type default)) (uuid "5da06fcd-6ed5-53eb-8588-5990ec1e7b7e"))
+(wire (pts (xy 227.33 147.32) (xy 248.92 147.32)) (stroke (width 0) (type default)) (uuid "56f72409-e84b-513d-ac46-b021ff91970b"))
+(wire (pts (xy 220.98 149.86) (xy 227.33 149.86)) (stroke (width 0) (type default)) (uuid "af7d264c-cd05-51ab-9326-beb88062e1b0"))
+(wire (pts (xy 227.33 149.86) (xy 248.92 149.86)) (stroke (width 0) (type default)) (uuid "8f9505dd-4b94-520f-b50a-7ce9108deacc"))
+(wire (pts (xy 220.98 152.4) (xy 227.33 152.4)) (stroke (width 0) (type default)) (uuid "3307c8a2-8402-58a0-ad7c-b2827db606c4"))
+(wire (pts (xy 227.33 152.4) (xy 248.92 152.4)) (stroke (width 0) (type default)) (uuid "8d745e4e-f400-5246-ad1b-b53f6aa10d59"))
+(junction (at 152.4 104.14) (diameter 0) (color 0 0 0 0) (uuid "1d951ec0-4c9b-56ae-bfe6-a2b8ec277a17"))
 (embedded_fonts no)
 )

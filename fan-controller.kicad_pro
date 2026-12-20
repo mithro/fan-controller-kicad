@@ -8,5 +8,16 @@
     "legacy_lib_list": []
   },
   "sheets": [],
-  "text_variables": {}
+  "text_variables": {},
+  "board": {
+    "design_settings": {
+      "rules": {
+        "min_copper_edge_clearance": 0.3
+      },
+      "rule_severities": {
+        "lib_footprint_mismatch": "ignore",
+        "lib_footprint_issues": "ignore"
+      }
+    }
+  }
 }

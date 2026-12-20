@@ -1,7 +1,5 @@
 (kicad_symbol_lib (version 20241209) (generator "fan-controller-gen") (generator_version "9.0")
 (symbol "MCU_LCD_44_Unmarked"
-    (pin_numbers
-      (hide yes))
     (pin_names
       (offset 1.016))
     (exclude_from_sim no)
@@ -29,7 +27,7 @@
         (font
           (size 1.27 1.27))
         (hide yes)))
-    (property "Description" "Unmarked 44-lead QFP microcontroller with segment LCD driver. Pin names are functions; package pin numbers unknown. Best guess Sino Wealth SH79F3283."
+    (property "Description" "Unmarked 44-lead QFP microcontroller with segment LCD driver. Numbered as a Sino Wealth SH79F3283 (LQFP-44), the best guess."
       (at 0 0 0)
       (effects
         (font
@@ -52,62 +50,161 @@
           (effects
             (font
               (size 1.27 1.27))))
-        (number "VDD"
+        (number "12"
+          (effects
+            (font
+              (size 1.27 1.27)))))
+      (pin no_connect line
+        (at -20.32 25.4 0)
+        (length 2.54)
+        (name "P5.0/XTAL1"
+          (effects
+            (font
+              (size 1.27 1.27))))
+        (number "8"
           (effects
             (font
               (size 1.27 1.27)))))
       (pin input line
         (at -20.32 22.86 0)
         (length 2.54)
-        (name "ADC"
+        (name "P4.0/AN0"
           (effects
             (font
               (size 1.27 1.27))))
-        (number "ADC"
+        (number "18"
+          (effects
+            (font
+              (size 1.27 1.27)))))
+      (pin no_connect line
+        (at -20.32 20.32 0)
+        (length 2.54)
+        (name "P5.1/XTAL2"
+          (effects
+            (font
+              (size 1.27 1.27))))
+        (number "9"
+          (effects
+            (font
+              (size 1.27 1.27)))))
+      (pin no_connect line
+        (at -20.32 17.78 0)
+        (length 2.54)
+        (name "P5.2/RST"
+          (effects
+            (font
+              (size 1.27 1.27))))
+        (number "10"
+          (effects
+            (font
+              (size 1.27 1.27)))))
+      (pin no_connect line
+        (at -20.32 15.24 0)
+        (length 2.54)
+        (name "P4.4/AVREF"
+          (effects
+            (font
+              (size 1.27 1.27))))
+        (number "14"
           (effects
             (font
               (size 1.27 1.27)))))
       (pin input line
         (at -20.32 12.7 0)
         (length 2.54)
-        (name "KEY1"
+        (name "P4.1"
           (effects
             (font
               (size 1.27 1.27))))
-        (number "KEY1"
+        (number "17"
           (effects
             (font
               (size 1.27 1.27)))))
       (pin input line
         (at -20.32 10.16 0)
         (length 2.54)
-        (name "KEY2"
+        (name "P4.2"
           (effects
             (font
               (size 1.27 1.27))))
-        (number "KEY2"
+        (number "16"
           (effects
             (font
               (size 1.27 1.27)))))
       (pin input line
         (at -20.32 7.62 0)
         (length 2.54)
-        (name "KEY3"
+        (name "P4.3"
           (effects
             (font
               (size 1.27 1.27))))
-        (number "KEY3"
+        (number "15"
           (effects
             (font
               (size 1.27 1.27)))))
       (pin input line
         (at -20.32 5.08 0)
         (length 2.54)
-        (name "KEY4"
+        (name "P0.5"
           (effects
             (font
               (size 1.27 1.27))))
-        (number "KEY4"
+        (number "4"
+          (effects
+            (font
+              (size 1.27 1.27)))))
+      (pin no_connect line
+        (at -20.32 2.54 0)
+        (length 2.54)
+        (name "P0.4"
+          (effects
+            (font
+              (size 1.27 1.27))))
+        (number "3"
+          (effects
+            (font
+              (size 1.27 1.27)))))
+      (pin no_connect line
+        (at -20.32 0 0)
+        (length 2.54)
+        (name "P0.6/XTALX2"
+          (effects
+            (font
+              (size 1.27 1.27))))
+        (number "5"
+          (effects
+            (font
+              (size 1.27 1.27)))))
+      (pin no_connect line
+        (at -20.32 -2.54 0)
+        (length 2.54)
+        (name "P0.7/XTALX1"
+          (effects
+            (font
+              (size 1.27 1.27))))
+        (number "6"
+          (effects
+            (font
+              (size 1.27 1.27)))))
+      (pin no_connect line
+        (at -20.32 -5.08 0)
+        (length 2.54)
+        (name "P4.5"
+          (effects
+            (font
+              (size 1.27 1.27))))
+        (number "13"
+          (effects
+            (font
+              (size 1.27 1.27)))))
+      (pin no_connect line
+        (at -20.32 -7.62 0)
+        (length 2.54)
+        (name "P3.7"
+          (effects
+            (font
+              (size 1.27 1.27))))
+        (number "19"
           (effects
             (font
               (size 1.27 1.27)))))
@@ -118,7 +215,7 @@
           (effects
             (font
               (size 1.27 1.27))))
-        (number "ISP_S"
+        (number "28"
           (effects
             (font
               (size 1.27 1.27)))))
@@ -129,7 +226,7 @@
           (effects
             (font
               (size 1.27 1.27))))
-        (number "ISP_O"
+        (number "27"
           (effects
             (font
               (size 1.27 1.27)))))
@@ -140,7 +237,7 @@
           (effects
             (font
               (size 1.27 1.27))))
-        (number "ISP_I"
+        (number "29"
           (effects
             (font
               (size 1.27 1.27)))))
@@ -151,7 +248,29 @@
           (effects
             (font
               (size 1.27 1.27))))
-        (number "ISP_K"
+        (number "30"
+          (effects
+            (font
+              (size 1.27 1.27)))))
+      (pin no_connect line
+        (at -20.32 -20.32 0)
+        (length 2.54)
+        (name "P3.6"
+          (effects
+            (font
+              (size 1.27 1.27))))
+        (number "20"
+          (effects
+            (font
+              (size 1.27 1.27)))))
+      (pin no_connect line
+        (at -20.32 -22.86 0)
+        (length 2.54)
+        (name "P3.5"
+          (effects
+            (font
+              (size 1.27 1.27))))
+        (number "21"
           (effects
             (font
               (size 1.27 1.27)))))
@@ -162,227 +281,249 @@
           (effects
             (font
               (size 1.27 1.27))))
-        (number "VSS"
+        (number "7"
           (effects
             (font
               (size 1.27 1.27)))))
       (pin output line
         (at 20.32 27.94 180)
         (length 2.54)
-        (name "BL"
+        (name "P0.3/PWM0A"
           (effects
             (font
               (size 1.27 1.27))))
-        (number "BL"
+        (number "2"
           (effects
             (font
               (size 1.27 1.27)))))
       (pin output line
         (at 20.32 25.4 180)
         (length 2.54)
-        (name "RELAY"
+        (name "P2.7"
           (effects
             (font
               (size 1.27 1.27))))
-        (number "RLY"
+        (number "42"
           (effects
             (font
               (size 1.27 1.27)))))
       (pin output line
         (at 20.32 22.86 180)
         (length 2.54)
-        (name "BUZZER"
+        (name "P5.3/BUZ"
           (effects
             (font
               (size 1.27 1.27))))
-        (number "BUZ"
+        (number "11"
+          (effects
+            (font
+              (size 1.27 1.27)))))
+      (pin no_connect line
+        (at 20.32 20.32 180)
+        (length 2.54)
+        (name "P0.2"
+          (effects
+            (font
+              (size 1.27 1.27))))
+        (number "1"
           (effects
             (font
               (size 1.27 1.27)))))
       (pin bidirectional line
         (at 20.32 17.78 180)
         (length 2.54)
-        (name "IO5"
+        (name "P0.0"
           (effects
             (font
               (size 1.27 1.27))))
-        (number "IO5"
+        (number "43"
           (effects
             (font
               (size 1.27 1.27)))))
       (pin bidirectional line
         (at 20.32 15.24 180)
         (length 2.54)
-        (name "IO6"
+        (name "P0.1"
           (effects
             (font
               (size 1.27 1.27))))
-        (number "IO6"
+        (number "44"
+          (effects
+            (font
+              (size 1.27 1.27)))))
+      (pin no_connect line
+        (at 20.32 12.7 180)
+        (length 2.54)
+        (name "P3.4"
+          (effects
+            (font
+              (size 1.27 1.27))))
+        (number "22"
           (effects
             (font
               (size 1.27 1.27)))))
       (pin output line
         (at 20.32 10.16 180)
         (length 2.54)
-        (name "COM/SEG1"
+        (name "P3.0/COM1"
           (effects
             (font
               (size 1.27 1.27))))
-        (number "LCD1"
+        (number "26"
           (effects
             (font
               (size 1.27 1.27)))))
       (pin output line
         (at 20.32 7.62 180)
         (length 2.54)
-        (name "COM/SEG2"
+        (name "P3.1/COM2"
           (effects
             (font
               (size 1.27 1.27))))
-        (number "LCD2"
+        (number "25"
           (effects
             (font
               (size 1.27 1.27)))))
       (pin output line
         (at 20.32 5.08 180)
         (length 2.54)
-        (name "COM/SEG3"
+        (name "P3.2/COM3"
           (effects
             (font
               (size 1.27 1.27))))
-        (number "LCD3"
+        (number "24"
           (effects
             (font
               (size 1.27 1.27)))))
       (pin output line
         (at 20.32 2.54 180)
         (length 2.54)
-        (name "COM/SEG4"
+        (name "P3.3/COM4"
           (effects
             (font
               (size 1.27 1.27))))
-        (number "LCD4"
+        (number "23"
           (effects
             (font
               (size 1.27 1.27)))))
       (pin output line
         (at 20.32 0 180)
         (length 2.54)
-        (name "COM/SEG5"
+        (name "P1.4/SEG5"
           (effects
             (font
               (size 1.27 1.27))))
-        (number "LCD5"
+        (number "31"
           (effects
             (font
               (size 1.27 1.27)))))
       (pin output line
         (at 20.32 -2.54 180)
         (length 2.54)
-        (name "COM/SEG6"
+        (name "P1.5/SEG6"
           (effects
             (font
               (size 1.27 1.27))))
-        (number "LCD6"
+        (number "32"
           (effects
             (font
               (size 1.27 1.27)))))
       (pin output line
         (at 20.32 -5.08 180)
         (length 2.54)
-        (name "COM/SEG7"
+        (name "P1.6/SEG7"
           (effects
             (font
               (size 1.27 1.27))))
-        (number "LCD7"
+        (number "33"
           (effects
             (font
               (size 1.27 1.27)))))
       (pin output line
         (at 20.32 -7.62 180)
         (length 2.54)
-        (name "COM/SEG8"
+        (name "P1.7/SEG8"
           (effects
             (font
               (size 1.27 1.27))))
-        (number "LCD8"
+        (number "34"
           (effects
             (font
               (size 1.27 1.27)))))
       (pin output line
         (at 20.32 -10.16 180)
         (length 2.54)
-        (name "COM/SEG9"
+        (name "P2.0/SEG9"
           (effects
             (font
               (size 1.27 1.27))))
-        (number "LCD9"
+        (number "35"
           (effects
             (font
               (size 1.27 1.27)))))
       (pin output line
         (at 20.32 -12.7 180)
         (length 2.54)
-        (name "COM/SEG10"
+        (name "P2.1/SEG10"
           (effects
             (font
               (size 1.27 1.27))))
-        (number "LCD10"
+        (number "36"
           (effects
             (font
               (size 1.27 1.27)))))
       (pin output line
         (at 20.32 -15.24 180)
         (length 2.54)
-        (name "COM/SEG11"
+        (name "P2.2/SEG11"
           (effects
             (font
               (size 1.27 1.27))))
-        (number "LCD11"
+        (number "37"
           (effects
             (font
               (size 1.27 1.27)))))
       (pin output line
         (at 20.32 -17.78 180)
         (length 2.54)
-        (name "COM/SEG12"
+        (name "P2.3/SEG12"
           (effects
             (font
               (size 1.27 1.27))))
-        (number "LCD12"
+        (number "38"
           (effects
             (font
               (size 1.27 1.27)))))
       (pin output line
         (at 20.32 -20.32 180)
         (length 2.54)
-        (name "COM/SEG13"
+        (name "P2.4/SEG13"
           (effects
             (font
               (size 1.27 1.27))))
-        (number "LCD13"
+        (number "39"
           (effects
             (font
               (size 1.27 1.27)))))
       (pin output line
         (at 20.32 -22.86 180)
         (length 2.54)
-        (name "COM/SEG14"
+        (name "P2.5/SEG14"
           (effects
             (font
               (size 1.27 1.27))))
-        (number "LCD14"
+        (number "40"
           (effects
             (font
               (size 1.27 1.27)))))
       (pin output line
         (at 20.32 -25.4 180)
         (length 2.54)
-        (name "COM/SEG15"
+        (name "P2.6/SEG15"
           (effects
             (font
               (size 1.27 1.27))))
-        (number "LCD15"
+        (number "41"
           (effects
             (font
               (size 1.27 1.27))))))
