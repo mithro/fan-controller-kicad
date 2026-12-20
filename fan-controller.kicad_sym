@@ -1,0 +1,600 @@
+(kicad_symbol_lib (version 20241209) (generator "fan-controller-gen") (generator_version "9.0")
+(symbol "MCU_LCD_44_Unmarked"
+    (pin_numbers
+      (hide yes))
+    (pin_names
+      (offset 1.016))
+    (exclude_from_sim no)
+    (in_bom yes)
+    (on_board yes)
+    (property "Reference" "U"
+      (at 0 22.86 0)
+      (effects
+        (font
+          (size 1.27 1.27))))
+    (property "Value" "MCU_LCD_44_Unmarked"
+      (at 0 -22.86 0)
+      (effects
+        (font
+          (size 1.27 1.27))))
+    (property "Footprint" ""
+      (at 0 0 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (hide yes)))
+    (property "Datasheet" ""
+      (at 0 0 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (hide yes)))
+    (property "Description" "Unmarked 44-lead QFP microcontroller with segment LCD driver. Pin names are functions; package pin numbers unknown."
+      (at 0 0 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (hide yes)))
+    (symbol "MCU_LCD_44_Unmarked_0_1"
+      (rectangle
+        (start -20.32 21.59)
+        (end 20.32 -21.59)
+        (stroke
+          (width 0.254)
+          (type default))
+        (fill
+          (type background))))
+    (symbol "MCU_LCD_44_Unmarked_1_1"
+      (pin power_in line
+        (at -22.86 19.05 0)
+        (length 2.54)
+        (name "VDD"
+          (effects
+            (font
+              (size 1.27 1.27))))
+        (number "VDD"
+          (effects
+            (font
+              (size 1.27 1.27)))))
+      (pin input line
+        (at -22.86 16.51 0)
+        (length 2.54)
+        (name "ADC (NTC)"
+          (effects
+            (font
+              (size 1.27 1.27))))
+        (number "ADC"
+          (effects
+            (font
+              (size 1.27 1.27)))))
+      (pin output line
+        (at -22.86 13.97 0)
+        (length 2.54)
+        (name "RELAY OUT"
+          (effects
+            (font
+              (size 1.27 1.27))))
+        (number "RLY"
+          (effects
+            (font
+              (size 1.27 1.27)))))
+      (pin output line
+        (at -22.86 11.43 0)
+        (length 2.54)
+        (name "BUZZER OUT"
+          (effects
+            (font
+              (size 1.27 1.27))))
+        (number "BUZ"
+          (effects
+            (font
+              (size 1.27 1.27)))))
+      (pin output line
+        (at -22.86 8.89 0)
+        (length 2.54)
+        (name "BACKLIGHT"
+          (effects
+            (font
+              (size 1.27 1.27))))
+        (number "BL"
+          (effects
+            (font
+              (size 1.27 1.27)))))
+      (pin input line
+        (at -22.86 6.35 0)
+        (length 2.54)
+        (name "KEY1 CLOCK SET"
+          (effects
+            (font
+              (size 1.27 1.27))))
+        (number "KEY1"
+          (effects
+            (font
+              (size 1.27 1.27)))))
+      (pin input line
+        (at -22.86 3.81 0)
+        (length 2.54)
+        (name "KEY2 TEMP SET"
+          (effects
+            (font
+              (size 1.27 1.27))))
+        (number "KEY2"
+          (effects
+            (font
+              (size 1.27 1.27)))))
+      (pin input line
+        (at -22.86 1.27 0)
+        (length 2.54)
+        (name "KEY3 UP"
+          (effects
+            (font
+              (size 1.27 1.27))))
+        (number "KEY3"
+          (effects
+            (font
+              (size 1.27 1.27)))))
+      (pin input line
+        (at -22.86 -1.27 0)
+        (length 2.54)
+        (name "KEY4 DOWN"
+          (effects
+            (font
+              (size 1.27 1.27))))
+        (number "KEY4"
+          (effects
+            (font
+              (size 1.27 1.27)))))
+      (pin bidirectional line
+        (at -22.86 -3.81 0)
+        (length 2.54)
+        (name "ISP K"
+          (effects
+            (font
+              (size 1.27 1.27))))
+        (number "ISP_K"
+          (effects
+            (font
+              (size 1.27 1.27)))))
+      (pin bidirectional line
+        (at -22.86 -6.35 0)
+        (length 2.54)
+        (name "ISP I"
+          (effects
+            (font
+              (size 1.27 1.27))))
+        (number "ISP_I"
+          (effects
+            (font
+              (size 1.27 1.27)))))
+      (pin bidirectional line
+        (at -22.86 -8.89 0)
+        (length 2.54)
+        (name "ISP O"
+          (effects
+            (font
+              (size 1.27 1.27))))
+        (number "ISP_O"
+          (effects
+            (font
+              (size 1.27 1.27)))))
+      (pin bidirectional line
+        (at -22.86 -11.43 0)
+        (length 2.54)
+        (name "ISP S"
+          (effects
+            (font
+              (size 1.27 1.27))))
+        (number "ISP_S"
+          (effects
+            (font
+              (size 1.27 1.27)))))
+      (pin bidirectional line
+        (at -22.86 -13.97 0)
+        (length 2.54)
+        (name "IO (hdr pad 5)"
+          (effects
+            (font
+              (size 1.27 1.27))))
+        (number "IO5"
+          (effects
+            (font
+              (size 1.27 1.27)))))
+      (pin bidirectional line
+        (at -22.86 -16.51 0)
+        (length 2.54)
+        (name "IO (hdr pad 6)"
+          (effects
+            (font
+              (size 1.27 1.27))))
+        (number "IO6"
+          (effects
+            (font
+              (size 1.27 1.27)))))
+      (pin power_in line
+        (at -22.86 -19.05 0)
+        (length 2.54)
+        (name "VSS"
+          (effects
+            (font
+              (size 1.27 1.27))))
+        (number "VSS"
+          (effects
+            (font
+              (size 1.27 1.27)))))
+      (pin output line
+        (at 22.86 19.05 180)
+        (length 2.54)
+        (name "LCD1"
+          (effects
+            (font
+              (size 1.27 1.27))))
+        (number "LCD1"
+          (effects
+            (font
+              (size 1.27 1.27)))))
+      (pin output line
+        (at 22.86 16.51 180)
+        (length 2.54)
+        (name "LCD2"
+          (effects
+            (font
+              (size 1.27 1.27))))
+        (number "LCD2"
+          (effects
+            (font
+              (size 1.27 1.27)))))
+      (pin output line
+        (at 22.86 13.97 180)
+        (length 2.54)
+        (name "LCD3"
+          (effects
+            (font
+              (size 1.27 1.27))))
+        (number "LCD3"
+          (effects
+            (font
+              (size 1.27 1.27)))))
+      (pin output line
+        (at 22.86 11.43 180)
+        (length 2.54)
+        (name "LCD4"
+          (effects
+            (font
+              (size 1.27 1.27))))
+        (number "LCD4"
+          (effects
+            (font
+              (size 1.27 1.27)))))
+      (pin output line
+        (at 22.86 8.89 180)
+        (length 2.54)
+        (name "LCD5"
+          (effects
+            (font
+              (size 1.27 1.27))))
+        (number "LCD5"
+          (effects
+            (font
+              (size 1.27 1.27)))))
+      (pin output line
+        (at 22.86 6.35 180)
+        (length 2.54)
+        (name "LCD6"
+          (effects
+            (font
+              (size 1.27 1.27))))
+        (number "LCD6"
+          (effects
+            (font
+              (size 1.27 1.27)))))
+      (pin output line
+        (at 22.86 3.81 180)
+        (length 2.54)
+        (name "LCD7"
+          (effects
+            (font
+              (size 1.27 1.27))))
+        (number "LCD7"
+          (effects
+            (font
+              (size 1.27 1.27)))))
+      (pin output line
+        (at 22.86 1.27 180)
+        (length 2.54)
+        (name "LCD8"
+          (effects
+            (font
+              (size 1.27 1.27))))
+        (number "LCD8"
+          (effects
+            (font
+              (size 1.27 1.27)))))
+      (pin output line
+        (at 22.86 -1.27 180)
+        (length 2.54)
+        (name "LCD9"
+          (effects
+            (font
+              (size 1.27 1.27))))
+        (number "LCD9"
+          (effects
+            (font
+              (size 1.27 1.27)))))
+      (pin output line
+        (at 22.86 -3.81 180)
+        (length 2.54)
+        (name "LCD10"
+          (effects
+            (font
+              (size 1.27 1.27))))
+        (number "LCD10"
+          (effects
+            (font
+              (size 1.27 1.27)))))
+      (pin output line
+        (at 22.86 -6.35 180)
+        (length 2.54)
+        (name "LCD11"
+          (effects
+            (font
+              (size 1.27 1.27))))
+        (number "LCD11"
+          (effects
+            (font
+              (size 1.27 1.27)))))
+      (pin output line
+        (at 22.86 -8.89 180)
+        (length 2.54)
+        (name "LCD12"
+          (effects
+            (font
+              (size 1.27 1.27))))
+        (number "LCD12"
+          (effects
+            (font
+              (size 1.27 1.27)))))
+      (pin output line
+        (at 22.86 -11.43 180)
+        (length 2.54)
+        (name "LCD13"
+          (effects
+            (font
+              (size 1.27 1.27))))
+        (number "LCD13"
+          (effects
+            (font
+              (size 1.27 1.27)))))
+      (pin output line
+        (at 22.86 -13.97 180)
+        (length 2.54)
+        (name "LCD14"
+          (effects
+            (font
+              (size 1.27 1.27))))
+        (number "LCD14"
+          (effects
+            (font
+              (size 1.27 1.27)))))
+      (pin output line
+        (at 22.86 -16.51 180)
+        (length 2.54)
+        (name "LCD15"
+          (effects
+            (font
+              (size 1.27 1.27))))
+        (number "LCD15"
+          (effects
+            (font
+              (size 1.27 1.27))))))
+    (embedded_fonts no))
+(symbol "LCD_Segment_15pin"
+    (pin_names
+      (offset 1.016))
+    (exclude_from_sim no)
+    (in_bom yes)
+    (on_board yes)
+    (property "Reference" "DS"
+      (at 0 21.59 0)
+      (effects
+        (font
+          (size 1.27 1.27))))
+    (property "Value" "LCD_Segment_15pin"
+      (at 0 -21.59 0)
+      (effects
+        (font
+          (size 1.27 1.27))))
+    (property "Footprint" ""
+      (at 0 0 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (hide yes)))
+    (property "Datasheet" ""
+      (at 0 0 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (hide yes)))
+    (property "Description" "Segment LCD glass, 15 metal pins, layout unknown"
+      (at 0 0 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (hide yes)))
+    (symbol "LCD_Segment_15pin_0_1"
+      (rectangle
+        (start -5.08 20.32)
+        (end 5.08 -20.32)
+        (stroke
+          (width 0.254)
+          (type default))
+        (fill
+          (type background))))
+    (symbol "LCD_Segment_15pin_1_1"
+      (pin passive line
+        (at -7.62 17.78 0)
+        (length 2.54)
+        (name "P1"
+          (effects
+            (font
+              (size 1.27 1.27))))
+        (number "1"
+          (effects
+            (font
+              (size 1.27 1.27)))))
+      (pin passive line
+        (at -7.62 15.24 0)
+        (length 2.54)
+        (name "P2"
+          (effects
+            (font
+              (size 1.27 1.27))))
+        (number "2"
+          (effects
+            (font
+              (size 1.27 1.27)))))
+      (pin passive line
+        (at -7.62 12.7 0)
+        (length 2.54)
+        (name "P3"
+          (effects
+            (font
+              (size 1.27 1.27))))
+        (number "3"
+          (effects
+            (font
+              (size 1.27 1.27)))))
+      (pin passive line
+        (at -7.62 10.16 0)
+        (length 2.54)
+        (name "P4"
+          (effects
+            (font
+              (size 1.27 1.27))))
+        (number "4"
+          (effects
+            (font
+              (size 1.27 1.27)))))
+      (pin passive line
+        (at -7.62 7.62 0)
+        (length 2.54)
+        (name "P5"
+          (effects
+            (font
+              (size 1.27 1.27))))
+        (number "5"
+          (effects
+            (font
+              (size 1.27 1.27)))))
+      (pin passive line
+        (at -7.62 5.08 0)
+        (length 2.54)
+        (name "P6"
+          (effects
+            (font
+              (size 1.27 1.27))))
+        (number "6"
+          (effects
+            (font
+              (size 1.27 1.27)))))
+      (pin passive line
+        (at -7.62 2.54 0)
+        (length 2.54)
+        (name "P7"
+          (effects
+            (font
+              (size 1.27 1.27))))
+        (number "7"
+          (effects
+            (font
+              (size 1.27 1.27)))))
+      (pin passive line
+        (at -7.62 0 0)
+        (length 2.54)
+        (name "P8"
+          (effects
+            (font
+              (size 1.27 1.27))))
+        (number "8"
+          (effects
+            (font
+              (size 1.27 1.27)))))
+      (pin passive line
+        (at -7.62 -2.54 0)
+        (length 2.54)
+        (name "P9"
+          (effects
+            (font
+              (size 1.27 1.27))))
+        (number "9"
+          (effects
+            (font
+              (size 1.27 1.27)))))
+      (pin passive line
+        (at -7.62 -5.08 0)
+        (length 2.54)
+        (name "P10"
+          (effects
+            (font
+              (size 1.27 1.27))))
+        (number "10"
+          (effects
+            (font
+              (size 1.27 1.27)))))
+      (pin passive line
+        (at -7.62 -7.62 0)
+        (length 2.54)
+        (name "P11"
+          (effects
+            (font
+              (size 1.27 1.27))))
+        (number "11"
+          (effects
+            (font
+              (size 1.27 1.27)))))
+      (pin passive line
+        (at -7.62 -10.16 0)
+        (length 2.54)
+        (name "P12"
+          (effects
+            (font
+              (size 1.27 1.27))))
+        (number "12"
+          (effects
+            (font
+              (size 1.27 1.27)))))
+      (pin passive line
+        (at -7.62 -12.7 0)
+        (length 2.54)
+        (name "P13"
+          (effects
+            (font
+              (size 1.27 1.27))))
+        (number "13"
+          (effects
+            (font
+              (size 1.27 1.27)))))
+      (pin passive line
+        (at -7.62 -15.24 0)
+        (length 2.54)
+        (name "P14"
+          (effects
+            (font
+              (size 1.27 1.27))))
+        (number "14"
+          (effects
+            (font
+              (size 1.27 1.27)))))
+      (pin passive line
+        (at -7.62 -17.78 0)
+        (length 2.54)
+        (name "P15"
+          (effects
+            (font
+              (size 1.27 1.27))))
+        (number "15"
+          (effects
+            (font
+              (size 1.27 1.27))))))
+    (embedded_fonts no))
+)
