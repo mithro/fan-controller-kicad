@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# SPDX-License-Identifier: Apache-2.0
 """Draw the LF5390B fan controller schematic (revision B) from tools/netlist_data.py.
 
 The connections come only from netlist_data.py. This script decides where

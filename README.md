@@ -345,4 +345,5 @@ unit is for 110 V mains only.
 
 ## Licence
 
-No licence has been chosen yet.
+Everything in this repository is licensed under the
+[Apache License 2.0](LICENSE).

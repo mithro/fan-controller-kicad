@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: Apache-2.0
 import re
 TOK = re.compile(r'\s*(\(|\)|"(?:\\.|[^"\\])*"|[^\s()"]+)')
 def parse(s):

@@ -1,4 +1,5 @@
 #!/bin/sh
+# SPDX-License-Identifier: Apache-2.0
 # Makes the plots and README images from the KiCad files:
 #   fan-controller.pdf, fan-controller-pcb.pdf, docs/svg/*.svg and docs/images/*.png
 # Needs kicad-cli (KiCad 9), pdftoppm and pdfunite (poppler) and Python 3 with Pillow.

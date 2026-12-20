@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: Apache-2.0
 """Where every part sits on the two photographed boards.
 
 Power board: positions are measured on photo 9 (solder side) after

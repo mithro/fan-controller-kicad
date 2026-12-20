@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# SPDX-License-Identifier: Apache-2.0
 """Build fan-controller.kicad_pcb: the power board and the display board as photographed.
 
 Inputs:

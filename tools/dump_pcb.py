@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: Apache-2.0
 """Dump the PCB's copper and parts to tools/pcb_geometry.json for gen_overlay.py.
 
 Runs inside KiCad's Python (pcbnew), for example with the official image:

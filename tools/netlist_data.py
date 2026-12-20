@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: Apache-2.0
 """Traced netlist of the LF5390B fan controller: the single source of truth.
 
 Every part carries Source / Silkscreen / Photos / Notes, and every net a
