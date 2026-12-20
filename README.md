@@ -31,9 +31,10 @@ two boards:
 
 ![Power board schematic](docs/images/schematic-power.png)
 
-The power board sheet is above. The [display board sheet](docs/images/schematic-display.png)
-and an overview sheet are in [fan-controller.pdf](fan-controller.pdf), and the
-KiCad sources are `fan-controller.kicad_sch`, `power.kicad_sch` and
+Above is the power board sheet; the display board is on
+[its own sheet](docs/images/schematic-display.png). All three sheets (overview,
+power board, display board) are in [fan-controller.pdf](fan-controller.pdf).
+The KiCad sources are `fan-controller.kicad_sch`, `power.kicad_sch` and
 `display.kicad_sch`.
 
 ## PCB
