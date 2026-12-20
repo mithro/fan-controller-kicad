@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: Apache-2.0
 """Overlay the KiCad PCB on the photos and name every visible track and part.
 
 Reads the straightened and cropped photos in docs/photos, the copper traced from

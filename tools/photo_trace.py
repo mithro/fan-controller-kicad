@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: Apache-2.0
 """Trace the copper of the power board from the straightened solder-side photo (photo 9).
 
 Copper under the green solder mask shows lighter than bare board, so a colour
