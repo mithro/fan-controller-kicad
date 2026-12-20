@@ -84,3 +84,46 @@ pass disagrees with the tables above, it wins; the changes are listed in
 | Loop round P3 | GND: from the frame, under R6, round the buzzer, to Q3's emitter, under R4 and D4, to U2's middle lead and C1 |
 | J10 pad + | The band along the bottom edge from D4's cathode to the VDD area with E5 +, R1 and the P2 tab |
 | J10 pads 5 and 6 | No track |
+
+## Revision F: display board top copper (photos 27, 28, 31, 32)
+
+Each LCD track was followed from the LCD pin to the U101 lead on photo 32 (and
+checked on photo 31). U101's pin 1 is the corner with the package dimple. The
+LCD glass's own pin numbering is not known; here pin 1 is the end furthest
+from R4.
+
+| LCD pin | Net | U101 pin | Port (SH79F3283) | Edge of U101 |
+|---|---|---|---|---|
+| 1 | LCD1 | 44 | P0.1/SEG18 | facing the LCD, nearest the pin-1 corner |
+| 2 | LCD2 | 43 | P0.0/SEG17 | same edge |
+| 3 | LCD3 | 42 | P2.7/SEG16 | same edge |
+| 4 | LCD4 | 41 | P2.6/SEG15 | same edge |
+| 5 | LCD5 | 40 | P2.5/SEG14 | same edge |
+| 6 | LCD6 | 39 | P2.4/SEG13 | same edge |
+| 7 | LCD7 | 38 | P2.3/SEG12 | same edge |
+| 8 | LCD8 | 26 | P3.0/COM1 | other edge facing the LCD |
+| 9 | LCD9 | 25 | P3.1/COM2 | same edge |
+| 10 | LCD10 | 24 | P3.2/COM3 | same edge |
+| 11 | LCD11 | 23 | P3.3/COM4 | same edge, by the corner |
+| 12 | LCD12 | 22 | P3.4/COM5/SEG28 | round the corner, on the edge away from the LCD |
+| 13 | LCD13 | 21 | P3.5/COM6/SEG27 | same edge |
+| 14 | LCD14 | 20 | P3.6/COM7/SEG26 | same edge |
+| 15 | LCD15 | 19 | P3.7/COM8/SEG25 | same edge |
+
+Other top-side copper (photos 27, 28, 31, 32):
+
+| Seen | Net |
+|---|---|
+| U101 pins 27, 28, 29 each to a via | ISP_O, ISP_S, ISP_I |
+| Three vias about 1 mm outside U101's leads near pins 14-17 | not known: which pins they join isn't clear |
+| U101 pins 31-37 | no track on top |
+| Track from R101 pad 2 along the board edge, outside the LCD pins, back across to a via at U101's pin-1 corner (the white dot) | BL_CTRL |
+| Track from R103 pad 1 past R3 and R4 to a via beside LCD pin 15 | NTC_SENSE |
+| Via between R103 and R104 | ADC_NTC |
+| R104 pad 2 to J101 G, and on to Q101's emitter | GND |
+| R104 pad 2 diagonally away from the LCD to C102's pad | GND |
+| Wide track from J101 V round the left of the LED to D101 pad 2 | VDD |
+| R102 pad 1 to D101 pad 1 (copper area) | BL_K |
+| R102 pad 2 to Q101's collector | BL_C |
+| Q101's base to R101 pad 1 | Q101_B |
+| Tracks from U101 pins 17 and 18 heading toward the relay end | not followed; out of the photos' view |

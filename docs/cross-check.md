@@ -1,6 +1,6 @@
 # Cross-check: PCB, schematic and photos
 
-Revision E, 20 Dec 2026.
+Revision F, 21 Dec 2026.
 
 The PCB (`fan-controller.kicad_pcb`) is built from pad positions measured on
 the photos (`tools/pcb_data.py`) and, on the power board's solder side, from
@@ -17,12 +17,13 @@ top-left corner.
 |---|---|
 | Schematic parity (`kicad-cli pcb drc --schematic-parity`) | 0 issues |
 | Copper DRC (clearance, shorts, edge clearance) | 0 errors |
-| Unconnected items | 57: 50 on the display board and 7 between the boards. The power board has none |
+| Unconnected items | 40: 33 on the display board, whose underside isn't drawn, and 7 between the boards. The power board has none |
+| Vias | 6 warnings for vias that end on the display board's underside, which isn't drawn |
 | Courtyards | No overlaps |
-| Silkscreen | 8 warnings: 5 where the relay outline crosses the routed isolation slot (as on the real board), 2 text overlaps and 1 text over a pad on the display board |
+| Silkscreen | 12 warnings: 5 where the relay outline crosses the routed isolation slot (as on the real board), and 7 text overlaps or text over pads around the small parts on the display board |
 
-The display board's underside was never photographed, so its connections are
-ratsnest lines. The 7 between the boards (RELAY, BUZZER, NTC_SENSE, HDR5,
+The display board's underside can't be photographed (the boards are soldered
+together), so connections that pass through it are ratsnest lines. The 7 between the boards (RELAY, BUZZER, NTC_SENSE, HDR5,
 HDR6, VDD, GND) count because the two boards are separate outlines in the
 file; on the unit they are joined only by the 7-pin header J10 (P1 and P2 are unfitted, photos 34, 35, 37).
 
@@ -93,7 +94,7 @@ round the buzzer to Q3's emitter, under R4 and D4, to U2's middle lead.
 | Q101 | Pin 3 on the wrong side | One pad on one side, two on the other (photo 27) | Turned so that pin 3 is the single pad |
 | R101, R102, R103, R104 | 0805 footprints; R103 and R104 about 1 mm off | All four are 1206 parts (photos 27 and 28) | 1206 footprints at the photographed positions |
 | C102 | Pads drawn on bare board | It lies on its side and its leads are hidden (photos 27 and 28) | Left as a placeholder, with no pads drawn on the photos |
-| Backlight nets | VDD, R102, LED, Q101 collector; Q101 pin 1 as base | Top-side copper: LED cathode to R102, R102 to Q101 pad 3, Q101 pad 1 to header G, R101 to Q101 pad 2 (photo 27) | VDD, LED, R102, Q101 to GND; Q101 pad 1 is the emitter (Q_NPN_EBC) |
+| Backlight nets | VDD, R102, LED, Q101 collector; Q101 pin 1 as base | Top-side copper: LED cathode to R102, R102 to Q101's collector, Q101's emitter to header G, R101 to Q101's base (photo 27) | VDD, LED, R102, Q101 to GND. Since revision F, with the board no longer mirrored, the pads read as a standard SOT-23: 1 base, 2 emitter, 3 collector (Q_NPN_BEC) |
 | R104 nets | VDD to NTC_SENSE (pull-up) | A track from its outer pad to header G (photos 27, 28); its inner pad shares R103's silkscreen outline | R104 runs from the ADC node to GND |
 | J101 value | "ISP G K I O S V" | Left to right from pin 1 the letters read V S O I K G | "ISP V S O I K G" |
 
@@ -115,9 +116,37 @@ A meter on the real board would settle 1 and 2.
    marking often used for capacitors and no part on this side. It may be the
    backlight LED fitted from the LCD side, or an unfitted part.
 5. **Display board.** Only the MCU end of the component side was
-   photographed, at an angle. The far end, C101 and the four buttons are
-   placeholders, none of its copper is known, and which MCU port drives the
-   relay, backlight, keys, ADC and J10 pads 5 and 6 is a placeholder.
+   photographed, and its underside can't be, because the boards are soldered
+   together. The far end and the four buttons are placeholders. Which MCU
+   port drives the relay, backlight, keys, ADC and J10 pads 5 and 6 is a
+   placeholder; the continuity checks listed in the README's Open questions
+   would settle them.
 
-Photos that would settle the rest: the display board's underside, and a ruler
-next to the power board for scale.
+A ruler next to the power board would firm up its scale.
+
+## 4. Revision F: display board top copper
+
+Which U101 lead goes to each LCD pin was traced on photos 31 and 32, where
+every track is visible end to end. The routes were then read off photo 28 and
+mapped onto the board with the same fit the overlays use. An independent
+review of the overlays against the photos (with no hints about what to
+expect) confirmed all 15 lead-to-pin connections, and found the first routes
+sitting up to a track's width off the copper; they were redrawn. A second
+review then found the points in the last rows below, which were fixed. What it
+still notes: U101's drawn pads sit about 0.5 mm towards the chip from the lead
+toes (the board's lands are longer than the LQFP-44 footprint's), and near the
+chip on photo 27, which is in shadow, the overlay is off by up to about 15 px.
+
+| Found | Fix |
+|---|---|
+| The display board was drawn as a mirror image: photo 27 shows the LCD pins, chip and Q1 in the opposite handedness to the PCB, and the hand-picked U101 leads ran clockwise | Display coordinates now draw +Y upwards; footprint rotations redone. U101's pin 1 moved to the corner with the package dimple, and the lead picks renumbered |
+| Read the right way round, Q101's pads are base 1, emitter 2, collector 3 | Q101 is Q_NPN_BEC with base on pad 1 and the emitter to GND |
+| LCD tracks land on U101 pins 19-26 and 38-44, not the inferred 23-26 and 31-41 | Netlist, symbol and PCB follow the traced pins; LCD glass pin 1 is the end furthest from R4 |
+| U101 pins 27-29 each go to a via (photo 32) | Drawn as vias on ISP_O, ISP_S and ISP_I |
+| Placeholder ports for RELAY, HDR5 and HDR6 sat on traced LCD pins 42-44 | Moved to pins 1, 3 and 13 (still placeholders) |
+| Visible top copper not drawn: BL_CTRL along the board edge to a via at U101's pin-1 corner, NTC_SENSE to a via by LCD pin 15, GND from R104 to J101 G and Q101 and a second GND track to C102, VDD round the LED, BL_K, BL_C, Q101_B, a via between R103 and R104, three vias outside U101's leads near pins 14-17 | Drawn as tracks and vias. Which pins the three vias near pins 14-17 join isn't clear, so they have no net |
+| R2 (R102) is about 5.5-6 mm end to end, longer than a 1206 | Drawn as a 2010 part, centred between its two ends on photo 27 |
+| C102's GND pad shows where R104's second GND track ends | C102 placed with that pad there; its other lead is still hidden |
+| The white dot at U101's pin-1 corner is where the BL_CTRL track ends, so it is a via, not a pin-1 marker | Pin 1 rests on the package dimple and on the traced LCD and via pins fitting the SH79F3283 pinout |
+| C1, the two capacitors in the C3 outline, and two plated holes beside them (photo 31) | Added as C101, C103, C104 and an inferred 32.768 kHz crystal Y101 on the underside |
+

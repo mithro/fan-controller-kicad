@@ -61,7 +61,8 @@ def pw(xb, yb):
 
 
 def dw(x, y):
-    return (DX0 + x, DY0 + y)
+    """Display-board coordinates (Y away from the LCD pins) -> board coordinates, +Y drawn upwards."""
+    return (DX0 + x, DY0 + PD.DISP_H - y)
 
 
 # ---------------------------------------------------------------------------
@@ -345,7 +346,7 @@ for i, (x, y, note) in enumerate(PD.POWER_HOLES):
 # --- display board ------------------------------------------------------------
 for ref, d in PD.DISPLAY.items():
     x, y = dw(d["x"], d["y"])
-    place_lib(ref, d["lib"], "F", x, y, d["rot"], "display")
+    place_lib(ref, d["lib"], d.get("side", "F"), x, y, d["rot"], "display")
 for i, (x, y, note) in enumerate(PD.DISPLAY_HOLES):
     mounting_hole(11 + i, *dw(x, y), note)
 
@@ -378,7 +379,7 @@ gr("rect", "Edge.Cuts", (DX0, DY0), (DX0 + PD.DISP_W, DY0 + PD.DISP_H), width=0.
 sx1, sy1, sx2, sy2 = PD.DISPLAY_SEEN
 gr("rect", "Cmts.User", dw(sx2, sy1 + 0.5), dw(PD.DISP_W - 0.5, sy2 - 0.5), width=0.2, extra="dash")
 text("Not photographed: outline length and these\npositions are placeholders", *dw(sx2 + 2, sy2 - 5), "Cmts.User", 1.0, just="left")
-text("DISPLAY BOARD (component side). Only the end shown in photos 27-28 is measured.\nUnderside not photographed: no copper drawn; ratsnest lines are the inferred connections.",
+text("DISPLAY BOARD (component side). Only the end shown in photos 27-32 is measured.\nTop copper drawn where photos 27, 28, 31 and 32 show it. The underside can't be photographed\n(soldered to the power board); ratsnest lines are the inferred connections.",
      DX0, DY0 + PD.DISP_H + 3, "Cmts.User", 1.2, just="left")
 text("POWER BOARD LF5390B (component-side view). Solder-side copper traced from photo 9 (tools/photo_trace.py);\nratsnest lines are joins the photo does not show. Size about +-5 %.",
      PX0, PY0 + PD.BOARD_H + 3, "Cmts.User", 1.2, just="left")
@@ -393,6 +394,22 @@ for (a, b, via, wdt, _basis) in PD.POWER_TRACKS:
     pts = [PADPOS[a]] + [pw(*p) for p in via] + [PADPOS[b]]
     for (x1, y1), (x2, y2) in zip(pts, pts[1:]):
         TRACKS.append(f'(segment (start {f(x1)} {f(y1)}) (end {f(x2)} {f(y2)}) (width {f(wdt)}) (layer "B.Cu") (net {NETNUM[na]}) (uuid {q(nuid())}))')
+VIAS = []
+for _name, _x, _y, _net, _basis in PD.DISPLAY_VIAS:
+    _vn = SHORT2NET.get(_net, _net) if _net else None
+    if _vn is not None and _vn not in NETNUM:
+        raise SystemExit(f"via {_name} net {_net} not in the netlist")
+    PADPOS[("VIA", _name)] = dw(_x, _y)
+    PADNET[("VIA", _name)] = _vn
+    _vx, _vy = dw(_x, _y)
+    VIAS.append(f'(via (at {f(_vx)} {f(_vy)}) (size 0.8) (drill 0.4) (layers "F.Cu" "B.Cu") (net {NETNUM[_vn] if _vn else 0}) (uuid {q(nuid())}))')
+for (a, b, via, wdt, _basis) in PD.DISPLAY_TRACKS + PD.DISPLAY_TRACKS_OTHER:
+    na, nb = net_of(*a), net_of(*b)
+    if na != nb or na is None:
+        raise SystemExit(f"track {a}-{b} joins {na} and {nb}")
+    pts = [PADPOS[a]] + [dw(*p) for p in via] + [PADPOS[b]]
+    for (x1, y1), (x2, y2) in zip(pts, pts[1:]):
+        TRACKS.append(f'(segment (start {f(x1)} {f(y1)}) (end {f(x2)} {f(y2)}) (width {f(wdt)}) (layer "F.Cu") (net {NETNUM[na]}) (uuid {q(nuid())}))')
 # wire links: the wire on the component side is drawn as an F.Cu track between the two pads
 for ref, d in PD.POWER.items():
     if d["kind"] == "link":
@@ -425,12 +442,12 @@ LAYERS = '''(layers (0 "F.Cu" signal) (2 "B.Cu" signal) (9 "F.Adhes" user "F.Adh
  (31 "F.CrtYd" user "F.Courtyard") (29 "B.CrtYd" user "B.Courtyard") (35 "F.Fab" user) (33 "B.Fab" user))'''
 hdr = ['(kicad_pcb (version 20241229) (generator "pcbnew") (generator_version "9.0")',
        '(general (thickness 1.6) (legacy_teardrops no))', '(paper "A3")',
-       '(title_block (title "LF5390B fan controller boards, as photographed") (date "2026-12-20") (rev "E") '
-       '(company "Tim \'mithro\' Ansell") (comment 1 "Pads measured on photos 9, 27 and 28. Solder-side copper traced from photo 9.") '
+       '(title_block (title "LF5390B fan controller boards, as photographed") (date "2026-12-21") (rev "F") '
+       '(company "Tim \'mithro\' Ansell") (comment 1 "Pads measured on photos 9, 27, 28, 31 and 32. Solder-side copper traced from photo 9; display top copper from photos 27-32.") '
        '(comment 2 "Reverse-engineered from photos; not measured with calipers or checked with a meter."))',
        LAYERS, '(setup (pad_to_mask_clearance 0) (allow_soldermask_bridges_in_footprints no) (tenting front back))',
        '(net 0 "")'] + [f'(net {NETNUM[n]} {q(n)})' for n in NETS]
-doc = hdr + FOOTPRINTS + BODY + TRACKS + ZONES + ['(embedded_fonts no)', ')']
+doc = hdr + FOOTPRINTS + BODY + TRACKS + VIAS + ZONES + ['(embedded_fonts no)', ')']
 open(os.path.join(OUT, PROJECT + ".kicad_pcb"), "w").write("\n".join(doc) + "\n")
 
 pretty = os.path.join(OUT, PROJECT + ".pretty")

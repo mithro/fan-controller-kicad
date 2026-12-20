@@ -453,12 +453,12 @@ DISP_MATCH = {
 # half a lead-foot outside the bright lead shoulder), and Q101's, R103's and R104's pads on photo 27. They pin
 # the mapping down around the chip, where J101 and the LCD pins alone leave it loose.
 DISP_EXTRA = {
-    "27": [(("U101", "1"), (254, 140)), (("U101", "8"), (211, 95)), (("U101", "25"), (289, 15)),
-           (("U101", "33"), (337, 61)), (("U101", "34"), (339, 77)), (("U101", "44"), (278, 140)),
-           (("Q101", "3"), (320, 562)), (("Q101", "1"), (349.5, 549.5)), (("Q101", "2"), (350, 572.5)),
+    "27": [(("U101", "22"), (254, 140)), (("U101", "15"), (211, 95)), (("U101", "42"), (289, 15)),
+           (("U101", "34"), (337, 61)), (("U101", "33"), (339, 77)), (("U101", "23"), (278, 140)),
+           (("Q101", "3"), (320, 562)), (("Q101", "2"), (349.5, 549.5)), (("Q101", "1"), (350, 572.5)),
            (("R103", "1"), (188, 262)), (("R103", "2"), (218, 262)), (("R104", "1"), (245, 263)), (("R104", "2"), (276, 263))],
-    "28": [(("U101", "1"), (295, 468)), (("U101", "11"), (230, 407)), (("U101", "23"), (316, 315)),
-           (("U101", "33"), (381, 373)), (("U101", "34"), (381, 401)), (("U101", "44"), (317, 467))],
+    "28": [(("U101", "22"), (295, 468)), (("U101", "12"), (230, 407)), (("U101", "44"), (316, 315)),
+           (("U101", "34"), (381, 373)), (("U101", "33"), (381, 401)), (("U101", "23"), (317, 467))],
 }
 for _w, _pts in DISP_EXTRA.items():
     DISP_MATCH[_w] += _pts
@@ -504,12 +504,35 @@ def display(which):
     edge = [M((x0 + (x1 - x0) * t / 40, y0 + (y1 - y0) * t / 40))
             for (x0, y0), (x1, y1) in zip(corners, corners[1:]) for t in range(41)]
     cv.dashed(edge, (255, 255, 255, 200), 2)
+    # top-side tracks seen in the photos, drawn under the pads
+    KN2SHORT = {p_["net"]: pad_net(p_["ref"], p_["num"]) for p_ in G["pads"] if p_.get("net")}
+    segs = {}
+    for t in G["tracks"]:
+        if t["a"][1] < DY0 - 10 or t["layer"] != "F.Cu":
+            continue
+        net = KN2SHORT.get(t["net"], t["net"].split("/")[-1])
+        q1, q2 = P(*t["a"]), P(*t["b"])
+        if not (inside(q1) or inside(q2)):
+            continue
+        cv.d.line([q1, q2], fill=rgb(colour(net)), width=int(round(t["w"] * 9)) + 2)
+        segs.setdefault(net, []).append((q1, q2))
+    for net, lst in segs.items():
+        q1, q2 = max(lst, key=lambda s_: (s_[0][0] - s_[1][0]) ** 2 + (s_[0][1] - s_[1][1]) ** 2)
+        cv.label(net, (q1[0] + q2[0]) / 2, (q1[1] + q2[1]) / 2, colour(net), 13)
+    # vias seen on the top side
+    for _name, vx, vy, vnet, _basis in PD.DISPLAY_VIAS:
+        q = M((vx, PD.DISP_H - vy))
+        if not inside(q):
+            continue
+        r = 0.4 * 2 * k * 5.5
+        cv.d.ellipse([q[0] - r, q[1] - r, q[0] + r, q[1] + r], outline=rgb(colour(vnet or "?")), width=3)
     shown = {}
     for p in G["pads"]:
         if p["y"] < DY0 - 10 or p["layer"] != "F.Cu":
             continue
-        if "placeholder" in PD.DISPLAY.get(p["ref"], {}).get("basis", ""):
-            continue   # not in the photographed part of the board
+        basis = PD.DISPLAY.get(p["ref"], {}).get("basis", "")
+        if "placeholder" in basis or basis.startswith("photo 31"):
+            continue   # not in the photographed part of the board, or hidden here (C1, C3 and Y101 show only in photo 31)
         pts = [P(*q) for q in p["polys"][0]]
         if not all(inside(q) for q in pts):
             continue
@@ -540,16 +563,17 @@ def display(which):
         cv.label(txt, sum(xs) / len(xs), sum(ys) / len(ys), "#ffffff", 17)
     img = cv.done(0.9)
     rows = [("pad", "#ffffff", "KiCad pad, coloured by net, mapped onto the photo"),
+            ("line", "#ffffff", "top-side track or via seen in the photos, named by net"),
             ("part", "#ffffff", "part: reference and value"),
             ("dash", "#ffffff", "edge of the display board in the PCB")]
     leg = legend_strip(img.width, f"Display board: photo {which} with the KiCad PCB on top", rows,
-                       "Labels on pads name the net of the track that leaves the pad. On this board the\n"
-                       "tracks run on both sides and the far side was not photographed, so where they go\n"
-                       "between the MCU and the pins is inferred from the SH79F3283 pinout, not traced.\n"
+                       "Labels on pads name the net of the track that leaves the pad. Tracks and vias follow\n"
+                       "the copper seen on photos 27, 28, 31 and 32. The underside can't be photographed (the\n"
+                       "boards are soldered together), so where the vias go is inferred.\n"
                        f"Mapped with {len(src)} points ({MATCH_NOTE[which]}):\n"
                        f"a plain homography misses them by {mean:.1f} px on average ({worst:.1f} px worst); a spline\n"
                        f"correction then passes through them, so pads between points can still be a little off.\n"
-                       "LCD pin numbering is inferred.", size=15)
+                       "LCD pin 1 is the end furthest from R4; the glass's own pin numbering is not known.", size=15)
     return stack(img, leg)
 
 

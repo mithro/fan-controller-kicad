@@ -37,9 +37,9 @@ order. The album itself is not public; the photos in `docs/photos/` and
 | 27 | 19:50:19 | Controller | Display board, header G K I O S V | Display board pads and top-side copper; overlay |
 | 28 | 19:50:24 | Controller | Display board, IC1 | Display board pads; overlay |
 | 29 | 19:50:31 | Controller | IC1 close-up, R3 and R4 | R3 = 473, R4 = 103 |
-| 30 | 19:50:34 | Controller | IC1, LCD pin row, C1 | Display board parts C1 and C3 (not yet in the PCB) |
-| 31 | 19:50:39 | Controller | IC1 from above with all four lead rows, C1, C3 | U101's pin-1 dot is visible (not yet used) |
-| 32 | 19:50:44 | Controller | IC1, R3 and R4, 15-pad LCD row | R3/R4 markings; the chip-to-LCD tracks are clear here (not yet traced) |
+| 30 | 19:50:34 | Controller | IC1, LCD pin row, C1 | Display board parts C1 and C3 |
+| 31 | 19:50:39 | Controller | IC1 from above with all four lead rows, C1, C3 | U101's pin-1 dimple; C1, C3 and the crystal holes placed from it |
+| 32 | 19:50:44 | Controller | IC1, R3 and R4, 15-pad LCD row | R3/R4 markings; which IC1 lead goes to each LCD pin (traced here) |
 | 33 | 19:50:54 | Controller | Display board far end, E3, C3 | No parts on the display board's top at the far end |
 | 34 | 19:50:59 | Controller | Unfitted 3-pin pad P1 (blurry) | P1 is unfitted |
 | 35 | 19:51:05 | Controller | Unfitted 3-pin pad P1 | P1 holes are empty, so the display board is not soldered there |

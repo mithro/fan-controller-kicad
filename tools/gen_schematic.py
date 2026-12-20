@@ -97,8 +97,8 @@ def custom_symbol(name, ref, left, right, width, desc, hide_numbers=False):
     return parse("\n".join(lines))[0]
 
 
-LEFT_ROWS = ["12", "8", "18", "9", "10", "14", "17", "16", "15", "4", "3", "5", "6", "13", "19", "28", "27", "29", "30", "20", "21", "7"]
-RIGHT_ROWS = ["2", "42", "11", "1", "43", "44", "22", "26", "25", "24", "23"] + [str(n) for n in range(31, 42)]
+LEFT_ROWS = ["12", "8", "18", "9", "10", "14", "17", "16", "15", "4", "31", "6", "5", "32", "33", "28", "27", "29", "30", "34", "35", "7"]
+RIGHT_ROWS = ["2", "1", "11", "36", "3", "13", "37"] + [n for n, _ in D.LCD_TRACE]
 assert sorted(LEFT_ROWS + RIGHT_ROWS, key=int) == [str(n) for n in range(1, 45)]
 
 
@@ -359,7 +359,7 @@ def overlap(a, b):
     return False
 
 
-TB_COMMON = "Reverse-engineered from photos (20 Dec 2026). Not checked with a meter."
+TB_COMMON = "Reverse-engineered from photos (20-21 Dec 2026). Not checked with a meter."
 LEGEND = ("Tag under each part: [R] read off the board (marking, label or silkscreen), [T] copper traced in a photo, [I] inferred.\n"
           "Hidden symbol fields Silkscreen, Source, Photos and Notes hold the detail; docs/netlist.md gives every net's confidence.")
 
@@ -453,7 +453,7 @@ for ref, x in (("P1", 299.72), ("P2", 337.82)):
 
 # --- D: relay driver and fan output ------------------------------------------------
 S.box(15.24, 93.98, 152.4, 180.34, "RELAY DRIVER AND FAN OUTPUT",
-      "MCU RELAY pin > Q3 > K1 coil (12 V). K1 contact switches the live through to P4 (fans)")
+      "MCU RELAY pin > Q3 > K1 coil (12 V). K1 switches the live to P4: four 110 VAC fans in parallel, about 0.8 A")
 S.place("K1", 68.58, 129.54, mirror="x", fld=("R", 10.16, -2.54))
 S.place("Q3", 60.96, 157.48, fld=("R", 6.35, -2.54))
 S.place("R4", 45.72, 157.48, rot=90, fld=("C", 0, -7.62))
@@ -532,10 +532,10 @@ S.text("1. Board: LF5390B 1405 V1.0 20150302 (\"Laifa ELECTRON\"). Photos are nu
 # DISPLAY BOARD
 # ===========================================================================
 Dd = Sheet("display", "display.kicad_sch", "LF5390B fan controller: display board", 3,
-           ["Only the top side was photographed: every connection on this sheet is inferred.",
+           ["Only the top side can be photographed (the boards are soldered together); nets not traced on photos 27, 28 and 32 are inferred.",
             "U101 is unmarked; best guess Sino Wealth SH79F3283 (see README).", TB_COMMON])
 Dd.box(15.24, 58.42, 405.13, 200.66, "DISPLAY BOARD (FRONT PANEL)",
-       "Underside not photographed, so all nets here are inferred from the parts, the ISP silkscreen and the power board")
+       "Underside can't be photographed (soldered to the power board): LCD, backlight and probe nets traced on top; the rest inferred")
 MX, MY = 200.66, 127.0
 Dd.place("U101", MX, MY, fld=("C", 0, -38.1))
 # supply
@@ -587,8 +587,8 @@ Dd.place("Q101", 274.32, 99.06, fld=("R", 6.35, 2.54))
 Dd.place("D101", 276.86, 74.93, rot=90, fld=("R", 3.81, -2.54))
 Dd.place("R102", 276.86, 86.36, fld=("R", 2.54, -2.54))
 Dd.w(("U101", U_NUM["BL_CTRL"]), ("R101", "2"))
-Dd.w(("R101", "1"), ("Q101", "2"))
-Dd.power("GND", *Dd.P("Q101", "1"))
+Dd.w(("R101", "1"), ("Q101", "1"))
+Dd.power("GND", *Dd.P("Q101", "2"))
 Dd.w(("Q101", "3"), ("R102", "2"))
 Dd.w(("R102", "1"), ("D101", "1"))
 Dd.power("VDD", *Dd.P("D101", "2"))
@@ -597,16 +597,32 @@ Dd.text("LCD BACKLIGHT (traced on photo 27)", 289.56, 71.12, 1.524, True)
 Dd.place("DS101", 256.54, 134.62, fld=("R", 7.62, -17.78))
 for i in range(1, 16):
     Dd.w(("U101", U_NUM[f"LCD{i}"]), ("DS101", str(i)))
-Dd.text("15 direct COM/SEG lines; which pins are\ncommons and which are segments is not known.\nGlass silkscreen shows JET, CLOCK and digit\noutlines (photo 44).", 264.16, 157.48, 1.27)
+Dd.text("15 direct lines, each traced on the top copper\n(photo 32): COM1-4, P3.4-P3.7 (COM5-8 or SEG25-28)\nand SEG12-18. Glass silkscreen shows JET, CLOCK\nand digit outlines (photo 44).", 264.16, 157.48, 1.27)
 # decoupling
 Dd.text("SUPPLY DECOUPLING", 297.18, 116.84, 1.524, True)
 for ref, x in (("C102", 307.34), ("C101", 332.74)):
     Dd.place(ref, x, 134.62, fld=("R", 2.54, -1.27))
     Dd.power("VDD", *Dd.P(ref, "1"))
     Dd.power("GND", *Dd.P(ref, "2"))
+# 32 kHz crystal and the C3 pair (inferred: two plated holes beside C3, photo 31)
+for net in ("XTALX1", "XTALX2"):
+    x, y = Dd.P("U101", U_NUM[net])
+    Dd.w((x, y), (180.34, y))
+    Dd.label(net, 180.34, y, "L")
+Dd.text("WATCH CRYSTAL (INFERRED)", 355.6, 106.68, 1.524, True)
+Dd.place("Y101", 370.84, 124.46, fld=("C", 0, -8.89))
+Dd.place("C103", 360.68, 132.08, fld=("L", -8.89, 0))
+Dd.place("C104", 381.0, 132.08, fld=("R", 2.54, 0))
+Dd.w(("Y101", "1"), (360.68, 124.46), ("C103", "1"))
+Dd.w(("Y101", "2"), (381.0, 124.46), ("C104", "1"))
+Dd.label("XTALX1", 360.68, 124.46)
+Dd.label("XTALX2", 381.0, 124.46)
+for ref in ("C103", "C104"):
+    Dd.power("GND", *Dd.P(ref, "2"))
+Dd.text("C103 and C104 are the two parts in the C3\noutline; Y101's two holes sit beside them with\nno part on top, so the crystal is assumed to\nbe on the underside (photo 31).", 355.6, 144.78, 1.27)
 Dd.text("U101: unmarked 44-lead QFP. Best guess Sino Wealth SH79F3283 (8051 with LCD driver), moderate confidence:\n"
         "the ISP header letters match its 4-wire debug port (TCK P1.3, TDI P1.2, TDO P1.0, TMS P1.1), it comes in LQFP-44,\n"
-        "drives segment LCDs directly and has a 12-bit ADC. Pin numbers follow its LQFP-44 pinout; the ports for the relay,\nbacklight, keys, ADC and J10 pads 5 and 6 are placeholders (see tools/netlist_data.py).",
+        "drives segment LCDs directly and has a 12-bit ADC. Pin 1 is at the corner with the package dimple (photo 32); the traced LCD and via pins fit its LQFP-44\npinout; the ports for the relay, backlight, keys, ADC and J10 pads 5 and 6 are placeholders (see tools/netlist_data.py).",
         116.84, 176.53, 1.27)
 
 # --- net names on the drawn wires (so KiCad's netlist uses the documented names) ---
@@ -709,12 +725,12 @@ def lib_block(used):
 
 def title_block(title, rev, comments):
     c = " ".join(f"(comment {i + 1} {q(t)})" for i, t in enumerate(comments))
-    return f'(title_block (title {q(title)}) (date "2026-12-20") (rev {q(rev)}) (company "Tim \'mithro\' Ansell") {c})'
+    return f'(title_block (title {q(title)}) (date "2026-12-21") (rev {q(rev)}) (company "Tim \'mithro\' Ansell") {c})'
 
 
 HEADER = ["(kicad_sch", "(version 20250114)", '(generator "eeschema")', '(generator_version "9.0")']
 for sh in SHEETS:
-    doc = HEADER + [f"(uuid {q(sh.uuid)})", '(paper "A3")', title_block(sh.title, "E", sh.comments),
+    doc = HEADER + [f"(uuid {q(sh.uuid)})", '(paper "A3")', title_block(sh.title, "F", sh.comments),
                     "(lib_symbols", *lib_block(sh.used), ")", *sh.final, "(embedded_fonts no)", ")"]
     open(os.path.join(OUT, sh.fname), "w").write("\n".join(doc) + "\n")
 
@@ -751,7 +767,7 @@ R.text("LEGEND", 25.4, 148.59, 1.778, True)
 R.text(LEGEND + "\nSee README.md for the MCU identification, the header pin tables and the photos that would settle open questions.",
        25.4, 152.4, 1.524)
 root = HEADER + [f"(uuid {q(ROOT_UUID)})", '(paper "A3")',
-                 title_block("LF5390B fan controller: overview", "E",
+                 title_block("LF5390B fan controller: overview", "F",
                              ["Sheet 2: power board. Sheet 3: display board.", TB_COMMON]),
                  "(lib_symbols)", *R.body, '(sheet_instances (path "/" (page "1")))', "(embedded_fonts no)", ")"]
 open(os.path.join(OUT, PROJECT + ".kicad_sch"), "w").write("\n".join(root) + "\n")

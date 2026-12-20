@@ -11,9 +11,11 @@ measured with a meter yet.
 <img src="docs/photos/photo-37-assembly.jpg" height="230" alt="Power board with the relay, transformer and screw terminals, and the display board in front of it">
 </p>
 
-**Status:** revision E, 20 Dec 2026. The power board is traced from photos and
-is fairly complete. The display board's underside was not photographed, so most
-of its wiring is inferred. See [Open questions](#open-questions).
+**Status:** revision F, 21 Dec 2026. The power board is traced from photos and
+is fairly complete. On the display board, the top-side copper is traced where
+the photos show it, including all 15 LCD lines. Its underside can't be
+photographed, because the two boards are soldered together, so the nets that
+pass through it are inferred. See [Open questions](#open-questions).
 
 > [!WARNING]
 > Parts of both boards carry 110 VAC mains. See [Safety](#safety).
@@ -42,7 +44,8 @@ two boards:
   78L05 regulator, a Ni-MH backup cell, the relay, a buzzer and the probe input.
 - **Display board** (front panel): an unmarked 44-lead microcontroller,
   probably a Sino Wealth SH79F3283, driving a 15-pin segment LCD with an LED
-  backlight, four buttons and an unfitted 6-pin programming header.
+  backlight, four buttons, an unfitted 6-pin programming header and, inferred,
+  a 32.768 kHz watch crystal.
 
 ## How it works
 
@@ -55,7 +58,8 @@ two boards:
 3. The probe on P3 is fed from VDD through R6 and wire link JP1. C4 filters
    the signal, which goes to the display board as NTC_SENSE.
 4. On the display board, R103 and R104 divide NTC_SENSE down into the
-   microcontroller's ADC. The microcontroller drives the LCD directly, reads
+   microcontroller's ADC. The microcontroller drives the LCD directly on its
+   COM and SEG pins (each line traced on photo 32), reads
    the four buttons, and switches the LCD backlight through Q101: VDD feeds the
    LED D101, then R102 (68 ohm), then Q101 to GND.
    CLOCK SET sets its clock, which probably runs from a 32.768 kHz crystal.
@@ -145,33 +149,44 @@ on the solder side, and the wire links are drawn as component-side tracks. The
 routed isolation slot around the relay is in the board outline.
 
 The display board is about 125 × 32 mm. Its microcontroller end is measured
-from two photos; the far end, C101 and the buttons are placeholders. No copper
-is drawn on it, so its connections show as ratsnest lines.
+from photos 27 and 28; C1, C3 and the crystal holes are placed from photo 31,
+about ±1 mm; the far end and the buttons are placeholders. Its top-side copper
+is drawn where the photos show it: the 15 LCD tracks, the backlight, VDD, GND
+and probe tracks, and 9 vias. Two independent reviews of the overlays against
+the photos found the drawn copper sitting on the real copper, apart from small
+offsets near the chip where the photos are in shadow. The underside can't be photographed, so the vias
+end there and the remaining connections show as ratsnest lines.
 
 [docs/cross-check.md](docs/cross-check.md) compares the PCB, the schematic and
 the photos. In short:
 
 - The schematic and the PCB agree (no parity issues), and ERC reports nothing.
-- DRC finds no copper errors. It reports 57 unconnected pads: 50 on the display
-  board, which has no copper drawn, and 7 between the two boards, which are
-  joined by solder rather than copper. It also gives 8 silkscreen warnings.
+- DRC finds no copper errors. It reports 40 unconnected items: 33 on the display
+  board, whose underside isn't drawn, and 7 between the two boards, which are
+  joined by solder rather than copper. It also warns about the 6 vias that end
+  on that underside, and gives 12 silkscreen warnings.
 
 ## The microcontroller
 
 U101 is an unmarked LQFP-44. The best guess is a **Sino Wealth SH79F3283**
 ([datasheet, in Chinese](https://datasheet.lcsc.com/datasheet/pdf/26cf5e8bcce345e4a5a802bbc5cd96f6.pdf)),
-an 8051 with a segment LCD driver. Confidence is moderate:
+an 8051 with a segment LCD driver. Confidence is good:
 
 - The header letters G K I O S V match the chip's 4-wire debug port: TCK, TDI,
   TDO and TMS on P1.3, P1.2, P1.0 and P1.1, plus power.
+- With pin 1 at the corner marked by the package dimple, the copper fits its
+  pinout: the 15 LCD tracks land on COM1-8 (P3.0-P3.7) and SEG12-18, and
+  P1.0-P1.2 each go to a via, on their way to the header.
 - The datasheet lists it in LQFP-44, with a segment LCD driver, a 12-bit ADC
   for the probe, a 2.0-5.5 V supply and a 32.768 kHz crystal oscillator.
 
 Runners-up are other Sino Wealth SH79F parts with an LCD driver in 44 leads.
 The symbol and footprint are numbered by the SH79F3283 pinout. VDD, VSS, the
-debug pins, BUZ and the COM/SEG pins follow its datasheet. Which ports drive
-the relay, backlight, keys and ADC are placeholders (`U101_PINS` in
-`tools/netlist_data.py`).
+debug pins, BUZ and the COM/SEG pins follow its datasheet, and the LCD pins are
+traced. Which ports drive the relay, backlight, keys and ADC are placeholders
+(`U101_PINS` in `tools/netlist_data.py`). The LCD uses COM1-4 on P3.0-P3.3;
+P3.4-P3.7 are either COM5-8 or SEG25-28, depending on how the firmware sets
+them up.
 
 ### Reading the firmware
 
@@ -202,30 +217,36 @@ The main ones, with the details in [docs/cross-check.md](docs/cross-check.md):
 
 - R6 is marked 101 (100 ohm), which is low for feeding an NTC probe. A meter
   reading of R6 and of the probe would settle it.
-- The display board's wiring: a photo of its underside would replace most of
-  the inferred nets. C102's leads are hidden under its body, so its pads are
-  not placed.
+- The display board's underside can't be photographed, because the two boards
+  are soldered together. Continuity checks with a meter, mains unplugged and
+  BT1 disconnected, would settle the inferred nets instead:
+  - each J101 pin to U101: S to pin 28, O to 27, I to 29, K to 30;
+  - the via at U101's pin-1 corner (BL_CTRL) to the U101 pin that drives the
+    backlight;
+  - the via between R103 and R104 (ADC_NTC) to its U101 pin;
+  - each button to its U101 pin, and the J10 pads for RELAY, BUZZER and pads 5
+    and 6 to U101;
+  - the two holes beside C3 to U101 pins 5 and 6 (the inferred crystal).
+- C102's leads are hidden under its body, so its pads are not placed.
 - The microcontroller: a photo of U101 from straight above in low-angle light
   might show a faint marking. The two photos of it disagree on its angle by a
   few degrees, so the PCB assumes 45°.
-- The tracks from U101 to the LCD pins are clear in photo 32 but not yet
-  traced, so which chip pin drives which LCD pin is still inferred. Photo 31
-  shows U101's pin-1 dot, which would fix the pin numbering.
-- The display board's C1 and C3 (photos 30, 31) are not yet in the PCB.
+- C1's and C3's values aren't readable, and their nets are inferred.
 - U2's type: a photo of its flat face.
 - Scale: a ruler beside the power board would firm up the board size.
 
 ### Contributing
 
 If you have one of these units, please open an issue with meter readings or
-photos, especially of the display board's underside.
+photos, especially continuity readings on the display board.
 
 ## Fans
 
-P4 switches 110 V AC, so the fan it drives is a 110-120 V AC fan: the Jinyuda
-(Kingsky) FD1238A1HS, 120 mm, 0.19 A. [docs/fans.md](docs/fans.md) has its
-label ratings and a photo, and says what the photos don't settle (the wiring
-and how many fans share P4).
+P4 switches 110 V AC to four fans wired in parallel on its two terminals. The
+one photographed is a Jinyuda (Kingsky) FD1238A1HS, 120 mm, 0.197 A; the other
+three are assumed to match. Together they draw about 0.8 A, well inside the
+relay's 10 A rating. [docs/fans.md](docs/fans.md) has the fan's label ratings,
+a photo and the load figures with their sources.
 
 ## Photo overlays
 
@@ -256,8 +277,8 @@ for. The album is not public; the photos used most are in `docs/photos/`:
 | `photo-10-component-side-straightened.png` | Power board, component side, straightened |
 | `photo-27-display-board.png`, `photo-28-display-board.png` | Display board, microcontroller end |
 | `photo-29-display-board.jpg` | Display board: R3 (473) and R4 (103) readable |
-| `photo-31-display-board-chip.jpg` | U101 from above, with its pin-1 dot, and the display board's C1 and C3 |
-| `photo-32-display-board-chip-and-lcd-pins.jpg` | U101 and the tracks from it to the LCD pins |
+| `photo-31-display-board-chip.jpg` | U101 from above, with its pin-1 dimple, and the display board's C1 and C3 |
+| `photo-32-display-board-chip-and-lcd-pins.jpg` | U101 and the tracks from it to the LCD pins (traced) |
 | `photo-35-p1-unfitted.jpg` | P1's empty holes |
 | `photo-37-assembly.jpg` | Both boards in the case |
 | `photo-45-front-panel.jpg`, `photo-46-front-panel.jpg` | Front panel |
@@ -277,7 +298,7 @@ for. The album is not public; the photos used most are in `docs/photos/`:
 | `docs/netlist.md` | Every net and part, with how it was established |
 | `docs/cross-check.md` | PCB vs schematic vs photos, with the open questions |
 | `docs/trace-log.md` | How each connection was found, photo by photo |
-| `docs/fans.md`, `docs/fans/` | The fan this controller drives, with its specs and photo |
+| `docs/fans.md`, `docs/fans/` | The fans this controller drives: specs, photo and load |
 | `docs/photo-index.md` | Every photo in the album and what it was used for |
 | `docs/sinowealth-debug-protocol.md` | The SH79F3283's debug and programming interface, and how to read its flash |
 | `docs/datasheets/` | Datasheets for the identifiable parts (with an English translation of the SH79F3283's), and links for the rest |
@@ -322,6 +343,15 @@ short a net.
 
 ## Changelog
 
+- **F** (21 Dec 2026): the 15 LCD tracks are traced on photos 31 and 32
+  (COM1-8 and SEG12-18) and drawn on the PCB along the copper in photo 28,
+  with the backlight, VDD, GND and probe tracks and 9 vias, checked twice by
+  an independent review of the overlays. R102 is drawn as a 2010 part. The display board
+  was drawn as a mirror image of the real one, and is now the right way round.
+  That moves U101's pin 1 to the corner with the package dimple and makes Q101
+  a standard base-emitter-collector SOT-23. C1, C3 (two capacitors) and the
+  inferred crystal are added from photo 31. Placeholder ports for the relay
+  and J10 pads 5 and 6 moved off the traced LCD pins.
 - **E, fans** (21 Dec 2026): the fans page now covers only the fan this controller
   drives (the 110 V AC Jinyuda FD1238A1HS); the album's 12 V DC fans were removed.
 - **E, update** (21 Dec 2026): every album photo checked. P1 and P2 are unfitted

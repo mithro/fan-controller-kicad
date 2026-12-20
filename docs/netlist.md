@@ -19,9 +19,9 @@ Transistor pins: 1 = base, 2 = emitter, 3 = collector (SOT-23 order).
 | BUZZER | Traced | J10.4, R5.1, U101.11 | Header pin B (pad 4) to R5, photo 9. |
 | BUZ_N | Traced | BZ1.2, Q4.3 | Q4 collector to buzzer pad, photo 9. |
 | FAN_L_SW | Traced | K1.1, P4.2 | P4 pin 2 to K1 COM (the pin inside the routed isolation slot), photo 9. |
-| GND | Traced | BD1.2, BT1.2, C1.2, C4.2, C101.2, C102.2, E3.2, E5.2, J10.7, J101.6, P3.2, Q3.2, Q4.2, Q101.1, R7.1, R104.2, SW101.2, SW102.2, SW103.2, SW104.2, U2.2, U101.7 | Photo 9: the wide frame (P3 pin 2, C4, battery -, E5 -, Q4 emitter, J10 G) and a track that loops round the P3 sensor pad, passes under R6, round the buzzer, to the Q3 emitter, under R4 and D4 to U2's middle lead, C1 and E3 -. BD1 - and R7 join it at a silkscreen edge (probable). The battery - pad is under glue. |
-| HDR5 | Inferred | J10.5, U101.43 | Unlabelled J10 pad 5. No track leaves it on the solder side (photo 9); it may be unused. |
-| HDR6 | Inferred | J10.6, U101.44 | Unlabelled J10 pad 6. No track leaves it on the solder side (photo 9); it may be unused. |
+| GND | Traced | BD1.2, BT1.2, C1.2, C4.2, C101.2, C102.2, C103.2, C104.2, E3.2, E5.2, J10.7, J101.6, P3.2, Q3.2, Q4.2, Q101.2, R7.1, R104.2, SW101.2, SW102.2, SW103.2, SW104.2, U2.2, U101.7 | Photo 9: the wide frame (P3 pin 2, C4, battery -, E5 -, Q4 emitter, J10 G) and a track that loops round the P3 sensor pad, passes under R6, round the buzzer, to the Q3 emitter, under R4 and D4 to U2's middle lead, C1 and E3 -. BD1 - and R7 join it at a silkscreen edge (probable). The battery - pad is under glue. |
+| HDR5 | Inferred | J10.5, U101.3 | Unlabelled J10 pad 5. No track leaves it on the solder side (photo 9); it may be unused. |
+| HDR6 | Inferred | J10.6, U101.13 | Unlabelled J10 pad 6. No track leaves it on the solder side (photo 9); it may be unused. |
 | ISP_I | Inferred | J101.4, U101.29 | Programming header I to IC1. |
 | ISP_K | Inferred | J101.5, U101.30 | Programming header K to IC1. |
 | ISP_O | Inferred | J101.3, U101.27 | Programming header O to IC1. |
@@ -30,31 +30,33 @@ Transistor pins: 1 = base, 2 = emitter, 3 = collector (SOT-23 order).
 | KEY2 | Inferred | SW102.1, U101.16 | Button 2 TEMP SET to IC1. |
 | KEY3 | Inferred | SW103.1, U101.15 | Button 3 UP to IC1. |
 | KEY4 | Inferred | SW104.1, U101.4 | Button 4 DOWN to IC1. |
-| LCD1 | Inferred | DS101.1, U101.26 | LCD glass pin 1 to IC1 (direct segment drive; COM/SEG split not known). |
-| LCD2 | Inferred | DS101.2, U101.25 | LCD glass pin 2 to IC1 (direct segment drive; COM/SEG split not known). |
-| LCD3 | Inferred | DS101.3, U101.24 | LCD glass pin 3 to IC1 (direct segment drive; COM/SEG split not known). |
-| LCD4 | Inferred | DS101.4, U101.23 | LCD glass pin 4 to IC1 (direct segment drive; COM/SEG split not known). |
-| LCD5 | Inferred | DS101.5, U101.31 | LCD glass pin 5 to IC1 (direct segment drive; COM/SEG split not known). |
-| LCD6 | Inferred | DS101.6, U101.32 | LCD glass pin 6 to IC1 (direct segment drive; COM/SEG split not known). |
-| LCD7 | Inferred | DS101.7, U101.33 | LCD glass pin 7 to IC1 (direct segment drive; COM/SEG split not known). |
-| LCD8 | Inferred | DS101.8, U101.34 | LCD glass pin 8 to IC1 (direct segment drive; COM/SEG split not known). |
-| LCD9 | Inferred | DS101.9, U101.35 | LCD glass pin 9 to IC1 (direct segment drive; COM/SEG split not known). |
-| LCD10 | Inferred | DS101.10, U101.36 | LCD glass pin 10 to IC1 (direct segment drive; COM/SEG split not known). |
-| LCD11 | Inferred | DS101.11, U101.37 | LCD glass pin 11 to IC1 (direct segment drive; COM/SEG split not known). |
-| LCD12 | Inferred | DS101.12, U101.38 | LCD glass pin 12 to IC1 (direct segment drive; COM/SEG split not known). |
-| LCD13 | Inferred | DS101.13, U101.39 | LCD glass pin 13 to IC1 (direct segment drive; COM/SEG split not known). |
-| LCD14 | Inferred | DS101.14, U101.40 | LCD glass pin 14 to IC1 (direct segment drive; COM/SEG split not known). |
-| LCD15 | Inferred | DS101.15, U101.41 | LCD glass pin 15 to IC1 (direct segment drive; COM/SEG split not known). |
+| LCD1 | Traced | DS101.1, U101.44 | LCD glass pin 1 to IC1 pin 44: one top-side track (photo 32; glass pin 1 is the end furthest from R4). |
+| LCD2 | Traced | DS101.2, U101.43 | LCD glass pin 2 to IC1 pin 43: one top-side track (photo 32; glass pin 1 is the end furthest from R4). |
+| LCD3 | Traced | DS101.3, U101.42 | LCD glass pin 3 to IC1 pin 42: one top-side track (photo 32; glass pin 1 is the end furthest from R4). |
+| LCD4 | Traced | DS101.4, U101.41 | LCD glass pin 4 to IC1 pin 41: one top-side track (photo 32; glass pin 1 is the end furthest from R4). |
+| LCD5 | Traced | DS101.5, U101.40 | LCD glass pin 5 to IC1 pin 40: one top-side track (photo 32; glass pin 1 is the end furthest from R4). |
+| LCD6 | Traced | DS101.6, U101.39 | LCD glass pin 6 to IC1 pin 39: one top-side track (photo 32; glass pin 1 is the end furthest from R4). |
+| LCD7 | Traced | DS101.7, U101.38 | LCD glass pin 7 to IC1 pin 38: one top-side track (photo 32; glass pin 1 is the end furthest from R4). |
+| LCD8 | Traced | DS101.8, U101.26 | LCD glass pin 8 to IC1 pin 26: one top-side track (photo 32; glass pin 1 is the end furthest from R4). |
+| LCD9 | Traced | DS101.9, U101.25 | LCD glass pin 9 to IC1 pin 25: one top-side track (photo 32; glass pin 1 is the end furthest from R4). |
+| LCD10 | Traced | DS101.10, U101.24 | LCD glass pin 10 to IC1 pin 24: one top-side track (photo 32; glass pin 1 is the end furthest from R4). |
+| LCD11 | Traced | DS101.11, U101.23 | LCD glass pin 11 to IC1 pin 23: one top-side track (photo 32; glass pin 1 is the end furthest from R4). |
+| LCD12 | Traced | DS101.12, U101.22 | LCD glass pin 12 to IC1 pin 22: one top-side track (photo 32; glass pin 1 is the end furthest from R4). |
+| LCD13 | Traced | DS101.13, U101.21 | LCD glass pin 13 to IC1 pin 21: one top-side track (photo 32; glass pin 1 is the end furthest from R4). |
+| LCD14 | Traced | DS101.14, U101.20 | LCD glass pin 14 to IC1 pin 20: one top-side track (photo 32; glass pin 1 is the end furthest from R4). |
+| LCD15 | Traced | DS101.15, U101.19 | LCD glass pin 15 to IC1 pin 19: one top-side track (photo 32; glass pin 1 is the end furthest from R4). |
 | MAINS_L | Traced | K1.3, P5.1, T1.1 | P5 pin 1, T1 primary pin, K1 NO pin: one wide copper area with an exposed (tinned) strip, photo 9 solder side. Which P5 wire is live is not marked on the board; L/N naming is inferred. |
 | MAINS_N | Traced | P4.1, P5.2, T1.2 | P5 pin 2, P4 pin 1, T1 other primary pin: one copper area, photo 9. |
 | NTC_SENSE | Traced | C4.1, J10.3, P3.1, R6.1, R103.1 | P3 pin 1 (probe), R6, C4 and a track round the buzzer to J10 pad N, photo 9. |
 | Q3_B | Traced | Q3.1, R4.2 | Q3 base to R4, photo 9. |
 | Q4_B | Traced | Q4.1, R5.2 | R5 to Q4 base, photo 9. |
-| Q101_B | Partly traced | Q101.2, R101.1 | R101 pad 1 to Q101 pad 2 (base): a short track from under Q101's body (photo 27; the end under the body is hidden). |
-| RELAY | Traced | J10.2, R4.1, U101.42 | J10 pad R to R4, photo 9. |
+| Q101_B | Partly traced | Q101.1, R101.1 | R101 pad 1 to Q101 pad 1 (base): a short track from under Q101's body (photo 27; the end under the body is hidden). |
+| RELAY | Traced | J10.2, R4.1, U101.1 | J10 pad R to R4, photo 9. |
 | RLY_DRV | Traced | D5.2, K1.5, Q3.3 | K1 coil pin (next to the slot), D5 one end, Q3 collector, photo 9. |
 | VDD | Traced | C101.1, C102.1, D4.1, D101.2, E5.1, J10.1, J101.1, JP1.1, JP1.2, P2.1, P2.2, P2.3, R1.1, R6.2, U101.12 | Photo 9: D4 cathode, J10 pad +, a band along the bottom edge, the copper area with E5 +, R1 and the unfitted P2 footprint, and on up the right side to wire link JP1, whose other end feeds R6. The display-board side is inferred. |
 | V_RAW | Traced | BD1.1, BZ1.1, C1.1, D5.1, E3.1, JP2.1, JP2.2, JP3.1, JP3.2, K1.2, P1.1, P1.2, P1.3, R7.2, U2.3 | Unregulated DC rail (about 12-16 V from a 12 VAC secondary). Photo 9: BD1 + lead, R7, E3 + and the unfitted P1 footprint share the copper area at the bottom-left corner; a strip runs on to C1 and the U2 input; wire link JP2 takes it to K1 coil pin 2, and wire link JP3 on to D5 and the buzzer + pad (that last join is a narrow neck, probable). |
+| XTALX1 | Inferred | C103.1, U101.6, Y101.1 | IC1 pin 6 (XTALX1) to one plated hole beside C3 and one C3 capacitor (photo 31). The crystal itself would be on the underside, which can't be seen. |
+| XTALX2 | Inferred | C104.1, U101.5, Y101.2 | IC1 pin 5 (XTALX2) to the other plated hole beside C3 and the other C3 capacitor (photo 31). |
 
 ## Parts
 
@@ -63,7 +65,7 @@ Transistor pins: 1 = base, 2 = emitter, 3 = collector (SOT-23 order).
 | P5 | Power board LF5390B | P5 | MAINS IN 110VAC | LF5390B_P5_terminal | R T | Read (terminal); use given by the owner; pin roles traced | 9, 10, 20, 37, 41 | Two grey wires (photos 37, 41). The owner says the terminals go to the sensor, the fans and mains; tracing shows this one feeds the transformer, so it is the mains input. |
 | T1 | Power board LF5390B | (none) | TDB-1-10 110V:12V 1W | LF5390B_T1_transformer | R T | Read (label); pins traced | 9, 10, 23-26 | Cixi City Xiangshun Electric Appliances Factory. Rated 110-130 VAC, which matches the 110 V supply. |
 | K1 | Power board LF5390B | J2 (read upside down, low confidence) | SRD-12VDC-SL-A | Relay_SPST_SANYOU_SRD_Series_Form_A | R T | Read (part); contact and coil pins traced | 9, 10, 13, 19 | COM pin sits inside a routed isolation slot. Contacts 10 A 250 VAC. Pin 1 COM, pin 3 NO, pins 2/5 coil. Pin 2 is the coil pin in line with NO (footprint geometry), which puts V_RAW on pin 2 and Q3 on pin 5. |
-| P4 | Power board LF5390B | P4 | FAN OUT 110VAC | LF5390B_P4_terminal | R T | Read (terminal); pin roles traced | 9, 10, 20 | Brown and blue wires. Switched by K1. |
+| P4 | Power board LF5390B | P4 | FAN OUT 110VAC | LF5390B_P4_terminal | R T | Read (terminal); pin roles traced | 9, 10, 20 | Brown and blue wires. Switched by K1. Four 110 VAC fans share these two terminals (owner). The one photographed is a Jinyuda FD1238A1HS, 0.197 A at 50 Hz on its label; if all four match, P4 carries about 0.79 A, far below K1's 10 A 125 VAC contact rating (relay label). |
 | BD1 | Power board LF5390B | BD1 | MB10F? | LF5390B_BD1_smd4 | R T | Read (label, marking low confidence); all four leads traced | 9 | 4-lead SMD bridge soldered straight onto the transformer secondary pins. The DC lead on the big copper area with E3 + is taken as +; the other goes to R7 and GND. |
 | R7 | Power board LF5390B | not read (faint label below the part) | not read | R_1206_3216Metric | R T I | Read (part present); value not read; V_RAW end traced, GND end probable | 9 | SMD resistor right below BD1. One pad sits on the V_RAW copper area, the other next to BD1's - lead, so it reads as a bleeder across V_RAW. |
 | E3 | Power board LF5390B | E3 | not read | LF5390B_E3_radial | R I | Read (label); value and nets inferred | 10, 18 | Radial electrolytic next to the transformer. Bulk reservoir capacitor (inferred). |
@@ -88,11 +90,14 @@ Transistor pins: 1 = base, 2 = emitter, 3 = collector (SOT-23 order).
 | P2 | Power board LF5390B | P2 | unfitted | LF5390B_P2_tab | R T | Read (label); copper traced to E5 and PR | 9, 10, 22, 37, 38 | Unfitted 3-pin footprint: its holes are empty (photos 37, 38). |
 | JP3 | Power board LF5390B | J3 (read upside down) | wire link | LF5390B_JP3_link | R T | Read (wire link); both pads traced | 9, 10 | Carries V_RAW from the K1 coil feed to D5 and the buzzer. |
 | JP2 | Power board LF5390B | not read | wire link | LF5390B_JP2_link | R T | Read (wire link beside U2); both pads traced | 9, 10 | Vertical wire next to U2 on the component side. Joins the U2 input / E3 + land to the K1 coil feed. |
-| U101 | Display board | IC1 | SH79F3283? (inferred) | LQFP-44_10x10mm_P0.8mm | R I | Read (44 leads, no marking); part number and all pin functions inferred | 15, 27-33 | Unmarked LQFP-44, mounted at 45 degrees. Best guess Sino Wealth SH79F3283 (8051 with LCD driver): the ISP header G K I O S V matches its 4-wire debug port TCK/TDI/TDO/TMS (P1.3/P1.2/P1.0/P1.1). Pin numbers follow its LQFP-44 pinout; see U101_PINS for which are placeholders. |
-| DS101 | Display board | (glass) | segment LCD | PinHeader_1x15_P2.54mm_Vertical | R I | Read (15 pins counted); nets inferred | 14, 30, 32, 44 | Silkscreen under the glass shows JET, CLOCK and digit outlines (photo 44). |
+| U101 | Display board | IC1 | SH79F3283? (inferred) | LQFP-44_10x10mm_P0.8mm | R I | Read (44 leads, no marking); part number and all pin functions inferred | 15, 27-33 | Unmarked LQFP-44, mounted at 45 degrees. Best guess Sino Wealth SH79F3283 (8051 with LCD driver): the ISP header G K I O S V matches its 4-wire debug port TCK/TDI/TDO/TMS (P1.3/P1.2/P1.0/P1.1). Pin numbers follow its LQFP-44 pinout, with pin 1 at the corner marked by the package dimple (photo 32). The 15 LCD tracks land on its COM1-8 and SEG12-18 pins and P1.0-P1.2 go to vias, which fits this pinout; see U101_PINS for which pins are still placeholders. |
+| DS101 | Display board | (glass) | segment LCD | PinHeader_1x15_P2.54mm_Vertical | R T | Read (15 pins counted); every pin traced to IC1 on photo 32 | 14, 30, 32, 44 | Silkscreen under the glass shows JET, CLOCK and digit outlines (photo 44). |
 | J101 | Display board | G K I O S V | ISP V S O I K G | PinHeader_1x06_P2.54mm_Vertical | R T I | Read (labels, V is the square pad); G traced towards Q1; others inferred | 27-29 | Pin 1 = V (square pad). |
 | C102 | Display board | (none seen) | 470uF 10V | CP_Radial_D6.3mm_P2.50mm | R I | Read (sleeve); nets inferred | 27, 30 |  |
-| C101 | Display board | C1 | not read | C_0805_2012Metric | R I | Read (label); nets inferred | 30, 33 |  |
+| C101 | Display board | C1 | not read | C_0805_2012Metric | R I | Read (label; small dark part between the joint pads and the relay); nets inferred | 30, 31, 33 |  |
+| C103 | Display board | C3 | not read | C_0603_1608Metric | R I | Read (one of two 0603-size parts inside the C3 outline); nets inferred | 31, 32 | Probably a crystal load capacitor: it sits next to the two plated holes that would hold a 32.768 kHz crystal. |
+| C104 | Display board | C3 | not read | C_0603_1608Metric | R I | Read (the second 0603-size part inside the C3 outline); nets inferred | 31, 32 | Probably the other crystal load capacitor. |
+| Y101 | Display board | (none seen) | 32.768 kHz? (not seen) | Crystal_C26-LF_D2.1mm_L6.5mm_Vertical | I | Inferred: two plated holes beside C3 with solder and no part on top (photo 31) | 31 | A clock product needs a watch crystal; the part would be on the underside, which can't be seen. |
 | R104 | Display board | R4 | 10k (103) | R_1206_3216Metric | R T | Read (marking 103, clear in photos 29 and 32); pad 2 traced to header G | 27, 28, 29, 32 | Lower leg of the probe divider: pad 2 has a track to J101 G (photos 27, 28). |
 | R103 | Display board | R3 | 47k (473) | R_1206_3216Metric | R I | Read (marking 473); nets inferred | 27, 29, 31 | Series resistor into the ADC pin (inferred). |
 | SW101 | Display board | (front panel) | 1 CLOCK SET | SW_PUSH_6mm | R I | Read (front panel label); nets inferred | 9, 45-49 |  |
@@ -100,6 +105,6 @@ Transistor pins: 1 = base, 2 = emitter, 3 = collector (SOT-23 order).
 | SW103 | Display board | (front panel) | 3. UP | SW_PUSH_6mm | R I | Read (front panel label); nets inferred | 9, 45-49 |  |
 | SW104 | Display board | (front panel) | 4. DOWN | SW_PUSH_6mm | R I | Read (front panel label); nets inferred | 9, 45-49 |  |
 | R101 | Display board | R1 | 5.6k? (562) | R_1206_3216Metric | R T | Read (marking 562, upside down, so possibly 295); pads traced | 27 |  |
-| Q101 | Display board | Q1 | NPN? SOT-23 | SOT-23 | R T I | Read (label); pad 1 traced to header G, pads 2 and 3 traced; NPN inferred | 27 |  |
-| R102 | Display board | R2 | 68R (680) | R_1206_3216Metric | R T | Read (marking 680); pads traced | 27 | Current limit for the backlight LED, between its cathode and Q101. |
+| Q101 | Display board | Q1 | NPN? SOT-23 | SOT-23 | R T I | Read (label); pad 2 (emitter) traced to header G, pads 1 and 3 traced; NPN inferred | 27 |  |
+| R102 | Display board | R2 | 68R (680) | R_2010_5025Metric | R T | Read (marking 680); pads traced | 27 | Current limit for the backlight LED, between its cathode and Q101. |
 | D101 | Display board | (round outline) | LED? | LED_D3.0mm | R T | Read (footprint); cathode traced to R102, anode to VDD probable (flux hides part of the copper) | 27 | Probably the LCD backlight LED. |
