@@ -456,8 +456,8 @@ DISP_EXTRA = {
            (("U101", "33"), (337, 61)), (("U101", "34"), (339, 77)), (("U101", "44"), (278, 140)),
            (("Q101", "3"), (320, 562)), (("Q101", "1"), (349.5, 549.5)), (("Q101", "2"), (350, 572.5)),
            (("R103", "1"), (188, 262)), (("R103", "2"), (218, 262)), (("R104", "1"), (245, 263)), (("R104", "2"), (276, 263))],
-    "28": [(("U101", "1"), (299, 472)), (("U101", "11"), (234, 411)), (("U101", "23"), (316, 315)),
-           (("U101", "33"), (381, 373)), (("U101", "34"), (377, 405)), (("U101", "44"), (313, 471))],
+    "28": [(("U101", "1"), (295, 468)), (("U101", "11"), (230, 407)), (("U101", "23"), (316, 315)),
+           (("U101", "33"), (381, 373)), (("U101", "34"), (381, 401)), (("U101", "44"), (317, 467))],
 }
 for _w, _pts in DISP_EXTRA.items():
     DISP_MATCH[_w] += _pts
@@ -488,8 +488,6 @@ def display(which):
         du, dv = warp(np.array([p]))[0]
         return (u + du, v + dv)
 
-    after = [math.dist(M(p), q) for p, q in zip(src, dst)]
-    mean, worst = float(np.mean(after)), float(max(after))
     cv = Canvas(photo, k)
 
     def P(x, y):
@@ -525,11 +523,15 @@ def display(which):
                 txt = f"{J101_PIN[p['num']]}: {net}"
             elif ref == "DS101":
                 txt = f"LCD pin {p['num']}"
-            elif ref == "U101":
-                continue
+            elif ref == "U101" or ref.startswith("H"):
+                continue   # U101's pins are too close to label; mounting holes have no net
             else:
                 txt = net
-            cv.label(txt, ax, ay, colour(net), 15)
+            tries = None
+            if ref == "J101":   # alternate above and below so each label sits on its own hole
+                up = int(p["num"]) % 2
+                tries = [(0, -34 if up else 34), (0, -60 if up else 60)]
+            cv.label(txt, ax, ay, colour(net), 15, tries=tries)
     for ref, lst in shown.items():
         xs = [q[1][0] for q in lst]
         ys = [q[1][1] for q in lst]
@@ -544,7 +546,9 @@ def display(which):
                        "tracks run on both sides and the far side was not photographed, so where they go\n"
                        "between the MCU and the pins is inferred from the SH79F3283 pinout, not traced.\n"
                        f"Mapped with {len(src)} points ({MATCH_NOTE[which]}):\n"
-                       f"{mean:.1f} px mean error, {worst:.1f} px worst. LCD pin numbering is inferred.", size=15)
+                       f"a plain homography misses them by {mean:.1f} px on average ({worst:.1f} px worst); a spline\n"
+                       f"correction then passes through them, so pads between points can still be a little off.\n"
+                       "LCD pin numbering is inferred.", size=15)
     return stack(img, leg)
 
 

@@ -93,6 +93,8 @@ round the buzzer to Q3's emitter, under R4 and D4, to U2's middle lead.
 | Q101 | Pin 3 on the wrong side | One pad on one side, two on the other (photo 27) | Turned so that pin 3 is the single pad |
 | R101, R102, R103, R104 | 0805 footprints; R103 and R104 about 1 mm off | All four are 1206 parts (photos 27 and 28) | 1206 footprints at the photographed positions |
 | C102 | Pads drawn on bare board | It lies on its side and its leads are hidden (photos 27 and 28) | Left as a placeholder, with no pads drawn on the photos |
+| Backlight nets | VDD, R102, LED, Q101 collector; Q101 pin 1 as base | Top-side copper: LED cathode to R102, R102 to Q101 pad 3, Q101 pad 1 to header G, R101 to Q101 pad 2 (photo 27) | VDD, LED, R102, Q101 to GND; Q101 pad 1 is the emitter (Q_NPN_EBC) |
+| R104 nets | VDD to NTC_SENSE (pull-up) | A track from its outer pad to header G (photos 27, 28); its inner pad shares R103's silkscreen outline | R104 runs from the ADC node to GND |
 | J101 value | "ISP G K I O S V" | Left to right from pin 1 the letters read V S O I K G | "ISP V S O I K G" |
 
 ## 3. Open questions

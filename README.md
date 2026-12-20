@@ -54,9 +54,10 @@ two boards:
    the clock and settings through power cuts.
 3. The probe on P3 is fed from VDD through R6 and wire link JP1. C4 filters
    the signal, which goes to the display board as NTC_SENSE.
-4. On the display board, R104 and R103 bring NTC_SENSE to the
+4. On the display board, R103 and R104 divide NTC_SENSE down into the
    microcontroller's ADC. The microcontroller drives the LCD directly, reads
-   the four buttons, and switches the LCD backlight LED D101 through Q101.
+   the four buttons, and switches the LCD backlight through Q101: VDD feeds the
+   LED D101, then R102 (68 ohm), then Q101 to GND.
    CLOCK SET sets its clock, which probably runs from a 32.768 kHz crystal.
 5. When the probe reads above the set temperature, the microcontroller drives
    RELAY high. That turns on Q3 and the relay, which switches P5's live through
@@ -299,7 +300,9 @@ short a net.
   leads are in the photos, and the display board overlays are mapped on more
   points with a correction for lens distortion, so pads land on the
   photographed leads. D101, Q101 and R101 to R104 are placed and turned as
-  photographed, and R101 to R104 are 1206 parts.
+  photographed, and R101 to R104 are 1206 parts. The display board's
+  top-side copper corrects the backlight wiring (VDD, LED, R102, Q101, GND)
+  and makes R104 the lower leg of the probe divider.
 - **D** (20 Dec 2026): the power board's solder-side copper is traced from the
   photo as copper areas. The connections around BD1, R7, C1 and R6 are
   corrected, the wire link JP2 is added, and the photo overlays are added.

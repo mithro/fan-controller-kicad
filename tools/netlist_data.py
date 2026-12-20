@@ -26,7 +26,7 @@ NETS = {
     "HDR5": ("Inferred", "Unlabelled J10 pad 5. No track leaves it on the solder side (photo 9); it may be unused."),
     "HDR6": ("Inferred", "Unlabelled J10 pad 6. No track leaves it on the solder side (photo 9); it may be unused."),
     # display board
-    "ADC_NTC": ("Inferred", "Display board: R103 (silkscreen R3, 47k) to IC1. Display-board underside not photographed."),
+    "ADC_NTC": ("Partly traced", "Display board: R103 (silkscreen R3, 47k) and R104 (R4) meet inside one silkscreen outline with continuous solder (photos 27, 28), so the two resistors form a divider. The track on to IC1 is inferred."),
     "ISP_K": ("Inferred", "Programming header K to IC1."),
     "ISP_I": ("Inferred", "Programming header I to IC1."),
     "ISP_O": ("Inferred", "Programming header O to IC1."),
@@ -35,10 +35,10 @@ NETS = {
     "KEY2": ("Inferred", "Button 2 TEMP SET to IC1."),
     "KEY3": ("Inferred", "Button 3 UP to IC1."),
     "KEY4": ("Inferred", "Button 4 DOWN to IC1."),
-    "BL_CTRL": ("Inferred", "IC1 to R101 (silkscreen R1) to Q101 base."),
-    "Q101_B": ("Inferred", "R101 to Q101 base."),
-    "BL_A": ("Inferred", "R102 (silkscreen R2, 68 ohm) to LED anode."),
-    "BL_K": ("Inferred", "LED cathode to Q101 collector."),
+    "BL_CTRL": ("Partly traced", "R101 pad 2 to the long track along the display board's edge (photo 27). Which IC1 pin it reaches is inferred."),
+    "Q101_B": ("Partly traced", "R101 pad 1 to Q101 pad 2 (base): a short track from under Q101's body (photo 27; the end under the body is hidden)."),
+    "BL_K": ("Traced", "D101 square pad (cathode, the half-filled side of its silkscreen) to R102 pad 1: one copper area (photo 27)."),
+    "BL_C": ("Traced", "R102 pad 2 to Q101 pad 3 (collector): a copper wedge (photo 27)."),
 }
 for i in range(1, 16):
     NETS[f"LCD{i}"] = ("Inferred", f"LCD glass pin {i} to IC1 (direct segment drive; COM/SEG split not known).")
@@ -184,9 +184,9 @@ part("C102", "Device", "C_Polarized", 375.92, 210.82, "470uF 10V",
      {"1": "VDD", "2": "GND"}, "Read (sleeve); nets inferred", silk="(none seen)", photos="27, 30", board=DB)
 part("C101", "Device", "C", 396.24, 210.82, "not read",
      {"1": "VDD", "2": "GND"}, "Read (label); nets inferred", silk="C1", photos="30, 33", board=DB)
-part("R104", "Device", "R", 375.92, 160.02, "10k (103)",
-     {"1": "VDD", "2": "NTC_SENSE"}, "Read (marking 103); nets inferred", silk="R4", photos="29, 31", board=DB,
-     notes="Pull-up for the NTC divider (inferred).")
+part("R104", "Device", "R", 375.92, 160.02, "10k? (103)",
+     {"1": "ADC_NTC", "2": "GND"}, "Read (marking unclear: 103, or possibly 100); pad 2 traced to header G", silk="R4", photos="27, 28", board=DB,
+     notes="Lower leg of the probe divider: pad 2 has a track to J101 G (photos 27, 28).")
 part("R103", "Device", "R", 391.16, 172.72, "47k (473)",
      {"1": "NTC_SENSE", "2": "ADC_NTC"}, "Read (marking 473); nets inferred", silk="R3", photos="27, 29, 31", board=DB,
      notes="Series resistor into the ADC pin (inferred).")
@@ -194,14 +194,15 @@ for i, (lab, net) in enumerate([("1 CLOCK SET", "KEY1"), ("2. TEMP SET", "KEY2")
     part(f"SW10{i+1}", "Switch", "SW_Push", 487.68, 172.72 + i * 12.7, lab,
          {"1": net, "2": "GND"}, "Read (front panel label); nets inferred",
          silk="(front panel)", photos="9, 45-49", board=DB)
-part("R101", "Device", "R", 508.0, 236.22, "not read",
-     {"1": "BL_CTRL", "2": "Q101_B"}, "Read (label); nets inferred", silk="R1", photos="27", board=DB)
-part("Q101", "Transistor_BJT", "Q_NPN_BEC", 538.48, 236.22, "NPN? SOT-23",
-     {"1": "Q101_B", "3": "BL_K", "2": "GND"}, "Read (label); emitter towards header G seen; rest inferred",
+part("R101", "Device", "R", 508.0, 236.22, "5.6k? (562)",
+     {"1": "Q101_B", "2": "BL_CTRL"}, "Read (marking 562, upside down, so possibly 295); pads traced", silk="R1", photos="27", board=DB)
+part("Q101", "Transistor_BJT", "Q_NPN_EBC", 538.48, 236.22, "NPN? SOT-23",
+     {"1": "GND", "2": "Q101_B", "3": "BL_C"}, "Read (label); pad 1 traced to header G, pads 2 and 3 traced; NPN inferred",
      silk="Q1", photos="27", board=DB)
 part("R102", "Device", "R", 563.88, 198.12, "68R (680)",
-     {"1": "VDD", "2": "BL_A"}, "Read (marking 680); nets inferred", silk="R2", photos="27", board=DB)
+     {"1": "BL_K", "2": "BL_C"}, "Read (marking 680); pads traced", silk="R2", photos="27", board=DB,
+     notes="Current limit for the backlight LED, between its cathode and Q101.")
 part("D101", "Device", "LED", 563.88, 223.52, "LED?",
-     {"2": "BL_A", "1": "BL_K"}, "Read (footprint); LED and nets inferred", silk="(round outline)", photos="27", board=DB,
+     {"2": "VDD", "1": "BL_K"}, "Read (footprint); cathode traced to R102, anode to VDD probable (flux hides part of the copper)", silk="(round outline)", photos="27", board=DB,
      notes="Probably the LCD backlight LED.")
 
