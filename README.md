@@ -175,6 +175,11 @@ the relay, backlight, keys and ADC are placeholders (`U101_PINS` in
 
 ### Reading the firmware
 
+[docs/sinowealth-debug-protocol.md](docs/sinowealth-debug-protocol.md)
+collects what is known about the chip's debug and programming interface, with
+the steps to read the flash. The datasheets for the identifiable parts are in
+[docs/datasheets/](docs/datasheets/README.md).
+
 - Sino Wealth's own debugger and ProWriter software use this header.
 - [gashtaan/sinowealth-8051-dumper](https://github.com/gashtaan/sinowealth-8051-dumper)
   is an open-source dumper that runs on an ATmega328P (such as an Arduino)
@@ -276,6 +281,8 @@ for. The album is not public; the photos used most are in `docs/photos/`:
 | `docs/trace-log.md` | How each connection was found, photo by photo |
 | `docs/fans.md`, `docs/fans/` | The fans in the album, with their specs and photos |
 | `docs/photo-index.md` | Every photo in the album and what it was used for |
+| `docs/sinowealth-debug-protocol.md` | The SH79F3283's debug and programming interface, and how to read its flash |
+| `docs/datasheets/` | Datasheets for the identifiable parts (with an English translation of the SH79F3283's), and links for the rest |
 | `docs/related-work.md` | What was searched for online, and related projects |
 | `docs/erc.rpt`, `docs/drc.rpt`, `docs/fan-controller.net` | KiCad ERC and DRC reports and the exported netlist |
 | `tools/` | Python scripts that generate the schematic, PCB, overlays and images |

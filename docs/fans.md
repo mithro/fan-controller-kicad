@@ -12,7 +12,8 @@ photographed). The others are 12 V DC fans.
 Ratings come from the fan labels. Performance figures come from the maker's
 datasheet for the exact model where one exists; otherwise from the closest
 model the maker publishes, or from a reseller, as the **Specs from** row says.
-Blank cells mean nothing was found.
+Blank cells mean nothing was found. Links to the fan datasheets are in
+[datasheets/README.md](datasheets/README.md).
 
 ## Summary
 
