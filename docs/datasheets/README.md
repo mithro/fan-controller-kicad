@@ -52,14 +52,15 @@ Notes:
 ## Translation
 
 The SH79F3283 datasheet is only published in Chinese. An unofficial English
-machine translation (Claude Fable 5.2, page by page from the PDF's text layer)
-is provided as:
+machine translation (Claude Fable 5.2) is provided as:
 
-- [`sh79f3283-sinowealth-en.pdf`](sh79f3283-sinowealth-en.pdf) — the translation
-  rendered to a paginated PDF, to sit alongside the original.
-- [`sh79f3283-sinowealth-en.txt`](sh79f3283-sinowealth-en.txt) — the same text,
-  the source the PDF is rendered from.
+- [`sh79f3283-sinowealth-en.pdf`](sh79f3283-sinowealth-en.pdf) — the original PDF
+  with its Chinese text replaced **in place** by the English translation, so the
+  pages, figures, tables and layout match the original. Each line is translated
+  on its own and shrunk to fit, so line sizes vary and wrapped sentences read as
+  separate fragments. Text baked into bitmap figures stays in Chinese.
+- [`sh79f3283-sinowealth-en.txt`](sh79f3283-sinowealth-en.txt) — the plain text
+  extracted from that PDF, for searching.
 
-It follows the original line by line, so tables and formulas are in the PDF's
-text-extraction order and source typos are carried over; it is an aid to reading
-the original, not a replacement for it.
+It is an aid to reading the original, not a replacement for it; datasheet typos
+and the odd fragment are carried over.
